@@ -81,15 +81,9 @@
         <nav aria-label="Company"><h3>Company</h3><a href="about.html">About</a><a href="letters.html">Letters</a><a href="mailto:info@tryartifice.com">Contact</a><a href="redeem.html">Redeem a code</a></nav>
         <nav aria-label="Trust"><h3>Trust</h3><a href="privacy-and-data.html">Privacy and data</a><a href="how-we-count.html">How we count</a><a href="legal.html#privacy">Privacy policy</a><a href="legal.html">Terms</a></nav>
       </div>
-      <div class="footer-ask"><span class="q">Ask an AI about Artifice</span><a href="#" data-ask="claude">Open in Claude</a><a href="#" data-ask="chatgpt">Open in ChatGPT</a><a href="llms.txt">llms.txt</a></div>
       <div class="footer-base">
         <span>© 2026 Artifice</span>
         <span>This site sets no cookies and has no tracking.</span>
-        <span class="end"><span class="theme" role="group" aria-label="Appearance">
-          <button type="button" data-theme-set="light" aria-label="Light">${icon('sun')}</button>
-          <button type="button" data-theme-set="auto" aria-label="Match my computer">${icon('auto')}</button>
-          <button type="button" data-theme-set="dark" aria-label="Dark">${icon('moon')}</button>
-        </span></span>
       </div>
     </div>
   </footer>
@@ -225,4 +219,65 @@
     addEventListener('resize', () => set(pill.classList.contains('open')));
   });
   window.SITE.ready = true;
+})();
+
+// ---------- theme switch (P-053, 2026-11-28): a floating control at the top right. Far from the cursor, a tiny orb in the mode's look;
+// near, a round glass button; hover (or tap), Light · Auto · Dark. The shared theme handler above applies the choice. ----------
+(function () {
+  const root = document.documentElement;
+  const I = { light: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+              auto: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+              dark: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>' };
+  const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+  const cur = () => root.dataset.theme || 'auto';
+  const f = document.createElement('div');
+  f.className = 'thF'; f.setAttribute('role', 'group'); f.setAttribute('aria-label', 'Appearance');
+  f.innerHTML = `<i class="thF-shell" aria-hidden="true"></i><div class="thF-opts">${[['light', 'Light', 'Light'], ['auto', 'Auto', 'Match my computer'], ['dark', 'Dark', 'Dark']].map(([k, l, a], i) =>
+      `<button type="button" data-theme-set="${k}" aria-pressed="${k === cur()}" aria-label="${a}" style="--i:${i}">${svg(k)}<span>${l}</span></button>`).join('')}</div>
+    <button type="button" class="thF-cur" aria-expanded="false" aria-label="Appearance"><i class="thF-orb" aria-hidden="true"></i><span class="thF-ic">${svg(cur())}</span></button>`;
+  // touch screens have no cursor to come near: start as the button, with no bloom at load
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) { f.classList.add('near', 'instant'); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.remove('instant'))); }
+  document.body.appendChild(f);
+  f.dataset.mode = cur();
+  const btn = f.querySelector('.thF-cur'), ic = f.querySelector('.thF-ic');
+  const set = open => { f.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', () => set(!f.classList.contains('open')));            // tap on phones
+  f.addEventListener('mouseenter', () => matchMedia('(hover: hover)').matches && set(true));
+  f.addEventListener('mouseleave', () => matchMedia('(hover: hover)').matches && set(false));
+  f.addEventListener('focusout', e => { if (!f.contains(e.relatedTarget)) set(false); });
+  document.addEventListener('click', e => { if (!f.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && f.classList.contains('open')) { set(false); btn.focus(); } });
+  f.addEventListener('click', e => { const b = e.target.closest('[data-theme-set]'); if (!b) return;
+    setTimeout(() => { ic.innerHTML = svg(cur()); f.dataset.mode = cur(); set(false); }); });   // the site applies the theme; then show it and close
+
+  // ---- far: a tiny orb; near (cursor within ~130px) it grows into the button; hover opens it further ----
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let near = false, px = -1e4, py = -1e4, pend = 0;
+  const setNear = v => { if (v === near) return; near = v; f.classList.toggle('near', v); };
+  const check = () => { pend = 0; if (!fine.matches) return setNear(true);
+    const r = btn.getBoundingClientRect(), cx = r.right - 18, cy = r.top + r.height / 2, d = Math.hypot(px - cx, py - cy);
+    setNear(f.classList.contains('open') || f.contains(document.activeElement) || (near ? d < 175 : d < 130)); };   // a little hysteresis: no flicker at the edge
+  document.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!pend) pend = requestAnimationFrame(check); }, { passive: true });
+  document.addEventListener('pointerleave', () => { px = py = -1e4; check(); });
+  f.addEventListener('focusin', () => setNear(true)); f.addEventListener('focusout', () => setTimeout(check));
+  fine.addEventListener?.('change', check); check();
+
+  // ---- the float: Perlin noise, like p5.js's noise(), two octaves per axis, so it wanders and never repeats ----
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const perm = new Uint8Array(512); { const p = [...Array(256).keys()]; let s = 1337; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) perm[i] = p[i & 255]; }
+    const fade = t => t * t * t * (t * (t * 6 - 15) + 10);                     // Perlin's quintic ease
+    const grad = (h, x) => ((h & 1) ? -1 : 1) * (1 + (h & 7) / 7) * x;          // a random slope at each lattice point
+    const noise = x => { const i = Math.floor(x), f = x - i, a = grad(perm[i & 255], f), b = grad(perm[(i + 1) & 255], f - 1); return a + fade(f) * (b - a); };   // about −1…1
+    const fbm = (x, seed) => noise(x + seed) * .72 + noise(x * 2.3 + seed * 1.7) * .28;   // a slow drift plus a smaller, livelier one
+    let amp = 0, last = performance.now(), t = Math.random() * 100, raf = 0;
+    const step = now => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt * .32;            // time through the noise: slow
+      amp += ((f.classList.contains('open') ? 0 : 1) - amp) * Math.min(1, dt * 3.5);      // ease out of the float when open, back in when closed
+      const y = fbm(t, 11.3) * 7.5 * amp, x = fbm(t * .8, 47.9) * 4 * amp, r = fbm(t * .6, 83.1) * 1.2 * amp;
+      f.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg)`;
+      raf = requestAnimationFrame(step);
+    };
+    const go = () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(step); } };
+    document.addEventListener('visibilitychange', go); go();
+  }
 })();

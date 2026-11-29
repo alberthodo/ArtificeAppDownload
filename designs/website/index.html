@@ -1513,6 +1513,29 @@
     .bz-vis.lib { grid-template-columns: 1fr; } .bz-vis.lib .hub::before, .bz-vis.lib .hub::after { display: none; }
     .bz-vis.lib .teams, .bz-vis.lib .ais { grid-template-columns: 1fr 1fr; }
   }
+
+  /* Home page spacing (P-051, 2026-11-28): more room between and inside sections (after apple.com, cal.com, linear.app, stripe.com)
+     between sections 208 / 160 / 136 / 112 · page top to hero 128 / 104 / 64 · hero to video 104 / 88 / 64 · heading to content 72 / 64 / 48 · final 232+208 */
+  .hero { padding-top: 128px; }
+  .stage { margin-top: 104px; }
+  .section, .section.tight { padding-top: 208px; }
+  .bz .bz-tabs.pro-ch { margin-bottom: 72px; }
+  .bz-panel .cx-grid { margin-top: 72px; }
+  .bm { margin-top: 72px; }
+  .final { padding: 232px 0 208px; }
+  @media (max-width: 1080px) {
+    .hero { padding-top: 104px; } .stage { margin-top: 88px; }
+    .section, .section.tight { padding-top: 160px; }
+    .bz .bz-tabs.pro-ch { margin-bottom: 64px; } .bz-panel .cx-grid, .bm { margin-top: 64px; }
+    .final { padding: 176px 0 160px; }
+  }
+  @media (max-width: 860px) { .section, .section.tight { padding-top: 136px; } }
+  @media (max-width: 640px) {
+    .hero { padding-top: 64px; } .stage { margin-top: 64px; }
+    .section, .section.tight { padding-top: 112px; }
+    .bz .bz-tabs.pro-ch { margin-bottom: 48px; } .bz-panel .cx-grid, .bm { margin-top: 48px; }
+    .final { padding: 120px 0 112px; }
+  }
 </style>
 </head>
 <body data-page="home">
