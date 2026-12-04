@@ -12,7 +12,7 @@
   /* ---------- the bare payment page (opened from the app) ---------- */
   .ck-top { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .ck-top .logo { font-size: 17px; }
-  .ck-top .logo img { width: 24px; height: 24px; }
+  .ck-top .logo .wm { height: 17px; }
   .ck-who { font-size: 14px; color: var(--ink-3); overflow-wrap: anywhere; text-align: right; }
   .ck-who b { color: var(--ink-2); font-weight: 500; }
   .ck { max-width: 1040px; margin: 0 auto; padding: 56px 32px 96px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 80px; align-items: start; }
@@ -106,7 +106,7 @@
 </head>
 <body data-bare data-page="checkout">
 <header class="ck-top">
-  <a class="logo" href="index.html"><img src="assets/mark.svg" alt="">Artifice</a>
+  <a class="logo" href="index.html" aria-label="Artifice home"><img src="assets/mark.svg" alt=""><span data-wordmark></span></a>
   <p class="ck-who"><span>For </span><b>maya@acme.com</b></p>
 </header>
 

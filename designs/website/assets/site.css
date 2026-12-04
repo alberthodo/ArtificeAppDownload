@@ -6,6 +6,7 @@
 
 :root {
   --bg: #FAFAF9; --surface: #FFFFFF; --sunken: #F2F2F0; --raised: #FFFFFF; --selected: #E6E6E3; --line: #E5E5E2; --line-2: #D9D9D5;
+  --logo-dot: #6B1A2B;   /* wine: the first i of the wordmark */
   --ink: #1C1C1B; --ink-2: #5A5A57; --ink-3: #71716C; --on-ink: #FFFFFF;
   --ox: #6B232A; --gold: #8F6416; --gold-fill: #F7ECD6; --ready: #3E7B4F; --attn: #A65E12; --attn-band: #FBF0E2; --err: #B3261E;
   --cream: #F5EAD6; --gold-brand: #E6B04A;
@@ -23,6 +24,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #18181A; --surface: #202022; --sunken: #1D1D1F; --raised: #29292B; --selected: #323234; --line: #2E2E30; --line-2: #3A3A3D;
+    --logo-dot: #A3304A;   /* wine, lifted to read on dark */
     --ink: #ECECEA; --ink-2: #AEAEAA; --ink-3: #8C8C88; --on-ink: #18181A;
     --ox: #E39AA0; --gold: #E6B04A; --gold-fill: #3A3020; --ready: #7FBF8E; --attn: #E9A25B; --attn-band: #33271B; --err: #F08A80;
     --shadow-s: 0 1px 2px rgba(0,0,0,.4);
@@ -33,6 +35,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #18181A; --surface: #202022; --sunken: #1D1D1F; --raised: #29292B; --selected: #323234; --line: #2E2E30; --line-2: #3A3A3D;
+  --logo-dot: #A3304A;
   --ink: #ECECEA; --ink-2: #AEAEAA; --ink-3: #8C8C88; --on-ink: #18181A;
   --ox: #E39AA0; --gold: #E6B04A; --gold-fill: #3A3020; --ready: #7FBF8E; --attn: #E9A25B; --attn-band: #33271B; --err: #F08A80;
   --shadow-s: 0 1px 2px rgba(0,0,0,.4);
@@ -125,6 +128,8 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 /* ---------- logo ---------- */
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
 .logo img { width: 26px; height: 26px; border-radius: 7px; }
+.logo .wm { display: block; height: 17px; width: auto; }   /* the drawn wordmark (its ™ included) */
+.footer .logo .wm { height: 24px; }
 
 /* ---------- navigation: the condensing island ----------
    Open and airy at the top of the page. Once you scroll, it gathers into a compact floating island
@@ -482,3 +487,8 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 @media (max-width: 860px) { .thF { top: 84px; right: 10px; } }   /* under the right end of the nav pill */
 .thF.instant, .thF.instant * { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .thF-shell, .thF-ic, .thF-orb, .thF-opts, .thF-opts button, .thF-cur { transition: none !important; } .thF-orb, .thF-orb::after { animation: none !important; } }
+
+/* the appearance switch, in the footer (2026-12-04): the same control (P-053), placed at the end of the bottom row instead of floating */
+.footer-base .thF-slot { margin-left: auto; display: flex; justify-content: flex-end; min-width: 44px; }
+.thF-slot .thF { position: relative; top: auto; right: auto; z-index: 1; }
+@media (max-width: 640px) { .footer-base .thF-slot { margin-left: 0; } }
