@@ -4,30 +4,10 @@ import { useEffect, useMemo } from 'react';
 import { marked } from 'marked';
 import { Link, useRoute, routeLinks } from '../lib/router.jsx';
 
-const FILES = import.meta.glob('../docs/*.md', { query: '?raw', import: 'default', eager: true });
-const md = slug => FILES[`../docs/${slug}.md`];
+import { md, SECTIONS, ALL, slugify } from '../lib/docs.js';
+import { SearchButton } from '../lib/DocsSearch.jsx';
 
-export const SECTIONS = [
-  { title: 'Using Artifice', pages: [
-    ['getting-started', 'Getting started'],
-    ['the-app', 'The app'],
-    ['projects', 'Projects'],
-    ['ai-tools', 'Connecting AI tools'],
-    ['memory-and-playbooks', 'Memory and playbooks'],
-    ['account', 'Your account'],
-    ['privacy-and-data', 'Privacy and your data'],
-    ['updates-and-uninstalling', 'Updates and uninstalling'],
-    ['troubleshooting', 'Troubleshooting'],
-  ] },
-  { title: 'Command line', pages: [
-    ['cli', 'Command line'],
-    ['cli-reference', 'Command reference'],
-  ] },
-];
-const ALL = SECTIONS.flatMap(s => s.pages);
-
-/// Headings get ids from their text, so pages can link to a section (#playbooks).
-const slugify = t => t.replace(/<[^>]+>/g, '').toLowerCase().replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export { SECTIONS };
 const withIds = html => html.replace(/<h([23])>(.*?)<\/h\1>/g, (_, n, t) => `<h${n} id="${slugify(t)}">${t}</h${n}>`);
 
 export default function Docs() {
@@ -42,6 +22,7 @@ export default function Docs() {
   const prev = ALL[i - 1], next = ALL[i + 1];
   return (
     <div className="docs">
+      <SearchButton className="docs-find-m" />
       <details className="docs-menu" key={slug}>
         <summary>{found ? ALL[i][1] : 'Docs'}<span aria-hidden="true">▾</span></summary>
         {SECTIONS.map(s => (
@@ -52,6 +33,7 @@ export default function Docs() {
         ))}
       </details>
       <aside className="docs-nav" aria-label="Docs">
+        <SearchButton />
         {SECTIONS.map(s => (
           <div key={s.title}>
             <div className="lh">{s.title}</div>

@@ -17,7 +17,7 @@ Connect each AI tool once, and it works in every project you add. Artifice adds 
 
 ## Connecting
 
-Open **AI tools** in the sidebar. Each tool installed on your computer has a **Connect** button. After connecting, restart the tool or start a new session, as shown in the table above.
+Open **AI tools** in the sidebar. Each tool installed on your computer has a **Connect** button. Tools that aren't installed are listed underneath; install one and it appears, ready to connect. After connecting, restart the tool or start a new session, as shown in the table above.
 
 From a terminal, run this:
 
@@ -31,16 +31,16 @@ Running `artifice connect` on its own shows what's connected.
 
 Ask your AI about your project as usual, such as "What's our travel policy for hotels?" or "Where do we round invoice totals?". Your AI asks Artifice for a briefing and answers from your files. In Claude Code, briefings arrive with each prompt on their own.
 
-Your AI can also save what it learns to Memory, and run your playbooks.
+Your AI can also save what it learns to Memory and, in most tools, run your playbooks.
 
 ## Other apps
 
-Any app that supports MCP servers can use Artifice. Open **AI tools › Details** to copy the definition, or run `artifice connect generic`.
+Any app that supports MCP servers can use Artifice. At the bottom of **AI tools**, next to "Using an AI app that isn't listed?", click **Connect it…**. **Step by step** shows the name, command and arguments to copy into the app's settings, or the settings as JSON. **Let your AI do it** gives you a sentence to paste into an AI app that can change its own settings. From a terminal, `artifice connect generic` prints the same settings.
 
 ## Disconnecting and repairing
 
-- **Disconnect** removes Artifice from that tool only.
-- **Repair** appears if a tool points to an old copy of Artifice, for example after moving the app. One click fixes it.
-- To remove Artifice from every tool at once, uninstall it properly. See [Updates and uninstalling](/docs/updates-and-uninstalling).
+- To disconnect a tool, point at it, click **⋯** and choose **Disconnect…**. This removes Artifice from that tool only.
+- **Repair** appears, on AI tools and at the top of Home, if a tool points to an old copy of Artifice, for example after moving the app. One click fixes it.
+- To remove Artifice from every tool at once, use **Settings › Uninstall Artifice…**. See [Updates and uninstalling](/docs/updates-and-uninstalling).
 
 Before changing a tool's settings file, Artifice keeps a copy of it.

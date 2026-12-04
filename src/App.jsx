@@ -10,6 +10,7 @@ import Pricing from './pages/Pricing.jsx';
 import Student from './pages/Student.jsx';
 import Redeem from './pages/Redeem.jsx';
 import Checkout from './pages/Checkout.jsx';
+import DocsSearch from './lib/DocsSearch.jsx';
 
 const PAGES = {
   '/': { el: Home, title: 'Artifice', bare: true },
@@ -40,9 +41,10 @@ export default function App() {
     if (page && !docs) document.title = page.title;
   }, [path]);
 
-  if (!page) return <Frame><NotFound /></Frame>;
+  if (!page) return <><Frame><NotFound /></Frame><DocsSearch /></>;
   const El = page.el;
-  return page.bare ? <El /> : <Frame wide={docs}><El /></Frame>;
+  // ⌘K opens the docs search from any page
+  return <>{page.bare ? <El /> : <Frame wide={docs}><El /></Frame>}<DocsSearch /></>;
 }
 
 export function Mark({ size = 28 }) {
