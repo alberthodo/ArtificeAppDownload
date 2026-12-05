@@ -186,8 +186,9 @@
     const pre = b.parentElement.querySelector('pre:not([hidden])');
     const text = pre ? [...pre.childNodes].map(n => n.nodeType === 3 ? n.textContent : n.classList && (n.classList.contains('c') || n.classList.contains('p')) ? '' : n.textContent).join('').replace(/^\s*\n/gm, '').trim() : '';
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.resolve()).finally(() => {
-      b.classList.add('done'); b.innerHTML = icon('check') + 'Copied';
-      setTimeout(() => { b.classList.remove('done'); b.innerHTML = icon('copy') + 'Copy'; }, 1600);
+      const ic = !!b.querySelector('svg');   // buttons drawn without an icon stay text only
+      b.classList.add('done'); b.innerHTML = (ic ? icon('check') : '') + 'Copied';
+      setTimeout(() => { b.classList.remove('done'); b.innerHTML = (ic ? icon('copy') : '') + 'Copy'; }, 1600);
     });
   });
 

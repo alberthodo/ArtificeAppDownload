@@ -343,6 +343,7 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 .note { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 16px 18px; border-radius: var(--r-m); background: var(--sunken); font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
 .note svg { width: 18px; height: 18px; margin-top: 2px; color: var(--ink-2); }
 .note strong { color: var(--ink); }
+.note:not(:has(> svg)) { display: block; }   /* a note without an icon: text only, no empty column */
 
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
