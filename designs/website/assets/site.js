@@ -37,7 +37,7 @@
   const LINKS = [['why-artifice.html', 'Why Artifice', 'why'], ['pricing.html', 'Pricing', 'pricing'], ['docs.html', 'Docs', 'docs'], ['changelog.html', "What's new", 'changelog']];
   const dlHref = 'download.html';
   // A new release gets a small gold dot on Changelog for 14 days (gold = "Artifice helped", as in the app).
-  const LATEST = { version: '0.1.9', date: '2026-11-18' };
+  const LATEST = { version: '0.1.8', date: '2026-11-10' };
   const fresh = (Date.now() - new Date(LATEST.date + 'T00:00:00Z')) / 864e5 <= 14;
   const linkHtml = (h, t, id) => {
     const isNew = fresh && id === 'changelog';
@@ -55,7 +55,7 @@
       <nav class="nav-links" aria-label="Main">${LINKS.map(l => linkHtml(...l)).join('')}</nav>
       <div class="nav-end">
         <a class="btn ghost sm sales" href="mailto:info@tryartifice.com?subject=Artifice%20for%20my%20team"><span class="who" aria-hidden="true"><img src="assets/avatar-placeholder.jpg" alt=""></span>Talk to sales</a>
-        <a class="btn primary sm" href="${dlHref}" data-dl>${icon(OS.icon)}<span>${onComputer ? OS.label : 'Download'}</span></a>
+        ${page === 'download' ? '' : `<a class="btn primary sm" href="${dlHref}" data-dl>${icon(OS.icon)}<span>${onComputer ? OS.label : 'Download'}</span></a>`}
       </div>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet" data-menu>${icon('menu')}</button>
     </div>
@@ -64,7 +64,7 @@
     <nav class="menu-list" aria-label="Main">${LINKS.map(l => linkHtml(...l)).join('')}</nav>
     <div class="menu-end">
       ${onComputer ? `<a class="btn primary lg block" href="${dlHref}">${icon(OS.icon)}<span>${OS.label}</span></a>`
-                   : `<a class="btn primary lg block" href="download.html#send">${icon('mail')}<span>Send me the download link</span></a><p>Artifice runs on Mac and Windows.</p>`}
+                   : `<a class="btn primary lg block" href="download.html#send">${icon('mail')}<span>Get the download link</span></a><p>Artifice runs on Mac and Windows.</p>`}
       <a class="btn lg block" href="mailto:info@tryartifice.com?subject=Artifice%20for%20my%20team" style="margin-top:10px">Talk to sales</a>
     </div>
   </div>`;
