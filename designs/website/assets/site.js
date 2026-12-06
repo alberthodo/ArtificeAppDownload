@@ -255,7 +255,7 @@
 
 // ---------- theme switch (P-053, 2026-11-28): a floating control at the top right. Far from the cursor, a tiny orb in the mode's look;
 // near, a round glass button; hover (or tap), Light · Auto · Dark. The shared theme handler above applies the choice. ----------
-// 2026-12-04: it lives at the end of the footer's bottom row (.thF-slot), with the same look and motion; pages without a footer keep it floating.
+// 2026-12-04: it lives at the end of the footer's bottom row (.thF-slot), with the same look and motion; pages without a footer (checkout, sign-in) leave it out.
 (function () {
   const root = document.documentElement;
   const I = { light: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
@@ -270,7 +270,9 @@
     <button type="button" class="thF-cur" aria-expanded="false" aria-label="Appearance"><i class="thF-orb" aria-hidden="true"></i><span class="thF-ic">${svg(cur())}</span></button>`;
   // touch screens have no cursor to come near: start as the button, with no bloom at load
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) { f.classList.add('near', 'instant'); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.remove('instant'))); }
-  (document.querySelector('.thF-slot') || document.body).appendChild(f);
+  // pages without a footer (checkout, sign-in) don't show it: nothing should float over a payment or sign-in form
+  const slot = document.querySelector('.thF-slot'); if (!slot) return;
+  slot.appendChild(f);
   f.dataset.mode = cur();
   const btn = f.querySelector('.thF-cur'), ic = f.querySelector('.thF-ic');
   const set = open => { f.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };

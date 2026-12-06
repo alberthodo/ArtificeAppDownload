@@ -55,8 +55,8 @@
   .ck-renew b { color: var(--ink-2); font-weight: 500; }
   .ck-inc { margin-top: 40px; }
   .ck-inc .label { display: block; margin-bottom: 6px; }
-  .ck-inc .check-list li { font-size: 15px; padding: 7px 0; }
-  .ck-inc .check-list li svg { width: 16px; height: 16px; margin-top: 3px; color: var(--ready); }
+  .ck-inc .inc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .ck-inc .inc li { font-size: 15px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
 
   /* payment form, in the shape of Stripe's Payment Element */
   .ck-pay { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow-m); padding: 32px; }
@@ -74,13 +74,10 @@
   .ck-in { position: relative; }
   .ck-in input, .ck-in select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font: 15px var(--sans); box-shadow: var(--shadow-s); transition: border-color .16s var(--ease), box-shadow .16s var(--ease); -webkit-appearance: none; appearance: none; }
   .ck-in input::placeholder { color: var(--ink-3); }
-  .ck-in.card input { padding-right: 52px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-  .ck-in.card svg { position: absolute; right: 12px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
-  .ck-in.sel select { padding-right: 36px; cursor: pointer; }
-  .ck-in.sel svg { position: absolute; right: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+  .ck-in.cardno input { padding-right: 12px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+    .ck-sec { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
   .ck-pay .btn.primary { width: 100%; margin-top: 24px; --h: 50px; font-size: 16px; border-radius: 12px; }
-  .ck-secure { display: grid; grid-template-columns: 16px 1fr; gap: 10px; margin-top: 16px; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
-  .ck-secure svg { width: 15px; height: 15px; margin-top: 2px; }
+  .ck-secure { margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
   .ck-legal { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; color: var(--ink-3); }
   .ck-legal a { color: var(--ink-2); }
 
@@ -89,7 +86,7 @@
   .ck-done-card { width: 100%; max-width: 440px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow-m); padding: 44px 40px 36px; }
   .ck-badge { width: 48px; height: 48px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; background: var(--sunken); color: var(--ready); }
   .ck-badge svg { width: 22px; height: 22px; }
-  .ck-done-card h1 { font-family: var(--display); font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin-top: 22px; }
+  .ck-done-card h1 { font-family: var(--display); font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin-top: 0; }
   .ck-done-card .sub { margin-top: 10px; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
   .ck-done-card .btn { width: 100%; margin-top: 28px; --h: 48px; }
   .ck-receipt { margin-top: 24px; border-top: 1px solid var(--line); text-align: left; font-size: 14.5px; }
@@ -127,11 +124,11 @@
   <div class="ck" data-view="pay">
     <section class="ck-sum" aria-labelledby="ck-h">
       <h1 id="ck-h">Artifice Pro</h1>
-      <p class="lede">Everything in Artifice for one person: every project and AI tool, documents and scans, Memory, Playbooks and Activity.</p>
+      <p class="lede">Everything in Artifice, for one person.</p>
 
       <div class="ck-periods" role="radiogroup" aria-label="How often to pay">
-        <button type="button" class="ck-period" role="radio" aria-checked="true" data-period="yearly"><b>Yearly</b><span>$59 a year</span><span class="save">About 18% less</span></button>
-        <button type="button" class="ck-period" role="radio" aria-checked="false" data-period="monthly"><b>Monthly</b><span>$5.99 a month</span><span class="save" style="visibility:hidden" aria-hidden="true">About 18% less</span></button>
+        <button type="button" class="ck-period" role="radio" aria-checked="true" data-period="yearly"><b>Yearly</b><span>$59 a year</span><span class="save">Two months free</span></button>
+        <button type="button" class="ck-period" role="radio" aria-checked="false" data-period="monthly"><b>Monthly</b><span>$5.99 a month</span><span class="save" style="visibility:hidden" aria-hidden="true">Two months free</span></button>
       </div>
 
       <div class="ck-price"><span class="v" data-price>$59</span><span class="per" data-per>a year</span></div>
@@ -139,21 +136,21 @@
 
       <div class="ck-lines">
         <div><span data-line>Artifice Pro, yearly</span><span data-sub>$59.00</span></div>
-        <div><span>Tax</span><span>Calculated at payment</span></div>
+        <div data-discount-row hidden><span>Discount</span><span data-discount>−$0.00</span></div>
+        <div><span>Tax</span><span data-tax>From your billing address</span></div>
         <div class="total"><span>Total due today</span><span data-total>$59.00</span></div>
       </div>
-      <p class="ck-renew">Renews every <span data-unit>year</span> until you cancel. <b>Cancel anytime in Account › Plan</b>; Pro stays on until the end of what you paid for.</p>
+      <p class="ck-renew">The total, with tax, shows here before you pay. Renews every <span data-unit>year</span> until you cancel. <b>Cancel anytime in Account › Plan › Manage billing</b>; Pro stays on until the end of what you paid for.</p>
 
       <div class="ck-inc">
         <span class="label">What's included</span>
-        <ul class="check-list">
-          <li><svg data-i="check"></svg>Every project, with no limit</li>
-          <li><svg data-i="check"></svg>Claude Code, Claude, Cursor, Codex, Gemini CLI, Antigravity, Windsurf, VS Code and any MCP app</li>
-          <li><svg data-i="check"></svg>Reads Word, PDF, Excel, PowerPoint, emails and diagrams, and text in scans on a Mac</li>
-          <li><svg data-i="check"></svg>Memory, Playbooks and Activity</li>
-          <li><svg data-i="check"></svg>Up to 3 computers, Mac and Windows</li>
-          <li><svg data-i="check"></svg>The command line, the MCP server and signed automatic updates</li>
-          <li><svg data-i="check"></svg>Email support</li>
+        <ul class="inc">
+          <li>Every project, with no limit</li>
+          <li>Every AI tool you use</li>
+          <li>Reads your documents, and scans on a Mac</li>
+          <li>Memory, Playbooks and Activity</li>
+          <li>Up to 3 computers, Mac and Windows</li>
+          <li>Updates and email support</li>
         </ul>
       </div>
     </section>
@@ -170,7 +167,7 @@
       <form class="ck-fields" id="ck-form" novalidate>
         <div class="ck-f">
           <label for="ck-card">Card number</label>
-          <div class="ck-in card"><input id="ck-card" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234"><svg data-i="card"></svg></div>
+          <div class="ck-in cardno"><input id="ck-card" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234"></div>
         </div>
         <div class="ck-row">
           <div class="ck-f"><label for="ck-exp">Expiry</label><div class="ck-in"><input id="ck-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY"></div></div>
@@ -180,21 +177,17 @@
           <label for="ck-name">Name on card</label>
           <div class="ck-in"><input id="ck-name" autocomplete="cc-name" placeholder="Full name"></div>
         </div>
+        <p class="ck-sec">Billing address</p>
+        <div class="ck-f"><label for="ck-addr">Address</label><div class="ck-in"><input id="ck-addr" autocomplete="address-line1" placeholder="Street and number"></div></div>
         <div class="ck-row">
-          <div class="ck-f">
-            <label for="ck-country">Country</label>
-            <div class="ck-in sel">
-              <select id="ck-country" autocomplete="country">
-                <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Ireland</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Switzerland</option><option>Sweden</option><option>Australia</option><option>India</option><option>Japan</option>
-              </select>
-              <svg data-i="down"></svg>
-            </div>
-          </div>
+          <div class="ck-f"><label for="ck-city">City</label><div class="ck-in"><input id="ck-city" autocomplete="address-level2" placeholder="City"></div></div>
           <div class="ck-f"><label for="ck-post">Postcode</label><div class="ck-in"><input id="ck-post" autocomplete="postal-code" placeholder="10001"></div></div>
         </div>
+        <div class="ck-f"><label for="ck-country">Country</label><div class="ck-in"><input id="ck-country" autocomplete="country-name" placeholder="Country" value="United States"></div></div>
 
         <button class="btn primary" type="submit" data-pay>Subscribe · $59</button>
-        <p class="ck-secure"><svg data-i="lock"></svg><span>Payments are handled by Stripe. Artifice never sees your card number.</span></p>
+        <p class="ck-secure">Payments are handled by Stripe. Artifice never sees your card number.</p>
+        <p class="ck-secure">In the EU and UK, you can cancel within 14 days of paying for a full refund.</p>
         <p class="ck-legal">By subscribing you agree to the <a href="legal.html">Terms</a>. Pro renews until you cancel; see the <a href="legal.html#privacy">Privacy policy</a> for how payment details are handled.</p>
       </form>
     </section>
@@ -203,16 +196,15 @@
   <!-- ======================= DONE ======================= -->
   <div class="ck-done" data-view="done" hidden>
     <div class="ck-done-card" aria-live="polite">
-      <div class="ck-badge"><svg data-i="check"></svg></div>
       <h1>You're on Pro</h1>
-      <p class="sub">Thank you. Go back to Artifice: it switches to Pro by itself in a few seconds.</p>
+      <p class="sub">Thank you. Go back to Artifice: it switches to Pro by itself in a few seconds. If it isn't open, just open it.</p>
       <a class="btn primary" href="artifice://">Return to Artifice</a>
       <div class="ck-receipt">
         <div><span>Plan</span><span data-done-plan>Artifice Pro, yearly</span></div>
         <div><span>Paid today</span><span data-done-paid>$59.00</span></div>
         <div><span>Renews</span><span data-done-renew>Every year, until you cancel</span></div>
       </div>
-      <p class="note">Your receipt is on its way by email. Manage Pro anytime in Artifice, under Account › Plan.</p>
+      <p class="note">Your receipt is on its way by email. Manage Pro anytime in Artifice, under Account › Plan › Manage billing.</p>
     </div>
   </div>
 </main>
@@ -228,14 +220,20 @@
       monthly: { price: '$5.99', per: 'a month', note: 'Billed every month. Switch to yearly anytime.', line: 'Artifice Pro, monthly', sub: '$5.99', pay: 'Subscribe · $5.99', unit: 'month' },
     };
     const set = (sel, v) => document.querySelectorAll(sel).forEach(e => { e.textContent = v; });
+    const pct = Math.max(0, Math.min(100, parseInt(q.get('discount') || '0', 10) || 0));   // a discount code redeemed in the app
+    const money = n => '$' + n.toFixed(2);
+    const amount = { yearly: 59, monthly: 5.99 };
     let period = q.get('period') === 'monthly' ? 'monthly' : 'yearly';
     const choose = per => {
       period = per; const p = P[per];
       document.querySelectorAll('[data-period]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.period === per)));
       set('[data-price]', p.price); set('[data-per]', p.per); set('[data-note]', p.note);
-      set('[data-line]', p.line); set('[data-sub]', p.sub); set('[data-total]', p.sub);
-      set('[data-pay]', p.pay); set('[data-unit]', p.unit);
-      set('[data-done-plan]', p.line); set('[data-done-paid]', p.sub); set('[data-done-renew]', `Every ${p.unit}, until you cancel`);
+      const off = Math.round(amount[per] * pct) / 100, total = money(amount[per] - off);
+      document.querySelector('[data-discount-row]').hidden = !pct;
+      set('[data-discount]', '\u2212' + money(off) + ' (' + pct + '%)');
+      set('[data-line]', p.line); set('[data-sub]', p.sub); set('[data-total]', total);
+      set('[data-pay]', 'Subscribe \u00b7 ' + total.replace('.00', '')); set('[data-unit]', p.unit);
+      set('[data-done-plan]', p.line); set('[data-done-paid]', total); set('[data-done-renew]', `Every ${p.unit}, until you cancel`);
     };
     choose(period);
     document.querySelectorAll('[data-period]').forEach(b => b.addEventListener('click', () => choose(b.dataset.period)));
