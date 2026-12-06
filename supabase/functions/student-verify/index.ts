@@ -1,6 +1,6 @@
 // Student check, step 2: the code from the school email turns on the student
-// plan for a year. The school address is deleted once checked; only its
-// domain is kept (for the yearly re-check).
+// plan for a year. The school address is kept with the account (for the yearly re-check
+// and account security); the code is cleared once used.
 //
 // Deploy: supabase functions deploy student-verify
 import { admin, config, DAY, ensureEntitlement, paying, token, who, reply, fail } from "../_shared/plans.ts";
@@ -26,7 +26,7 @@ Deno.serve(async (req: Request) => {
   }
   const cfg = await config(db);
   const until = new Date(Date.now() + cfg.student_years * 365 * DAY * 1000).toISOString();
-  await db.from("student_checks").update({ school_email: null, code_hash: null, verified_at: new Date().toISOString(), next_check: until }).eq("user_id", user.id);
+  await db.from("student_checks").update({ code_hash: null, verified_at: new Date().toISOString(), next_check: until }).eq("user_id", user.id);
   const e = await ensureEntitlement(db, user.id);
   if (!paying(e)) {
     await db.from("entitlements").update({ plan: "student", source: "student", status: "active", starts_at: new Date().toISOString(), ends_at: until, renews: null, price_label: null, updated_at: new Date().toISOString() }).eq("user_id", user.id);

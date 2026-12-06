@@ -55,7 +55,7 @@
       <nav class="nav-links" aria-label="Main">${LINKS.map(l => linkHtml(...l)).join('')}</nav>
       <div class="nav-end">
         <a class="btn ghost sm sales" href="mailto:info@tryartifice.com?subject=Artifice%20for%20my%20team"><span class="who" aria-hidden="true"><img src="assets/avatar-placeholder.jpg" alt=""></span>Talk to sales</a>
-        ${page === 'download' ? '' : `<a class="btn primary sm" href="${dlHref}" data-dl>${icon(OS.icon)}<span>${onComputer ? OS.label : 'Download'}</span></a>`}
+        ${page === 'download' || page === 'redeem' ? '' : `<a class="btn primary sm" href="${dlHref}" data-dl>${icon(OS.icon)}<span>${onComputer ? OS.label : 'Download'}</span></a>`}
       </div>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet" data-menu>${icon('menu')}</button>
     </div>
@@ -178,6 +178,32 @@
   document.addEventListener('click', e => {
     if (e.target.closest('[data-search]')) openSearch();
     else if (e.target === sheet) closeSearch();
+  });
+
+  // ---------- the server, and the monthly letter: one form, wherever it appears (Letters, each letter, What's new) ----------
+  // Sends the address to the letter-join function, which emails a confirm link; nothing is added until it's clicked.
+  // The live React site reads the same address from VITE_SUPABASE_URL.
+  const API = 'https://zfsvffszirpiracrwegw.supabase.co/functions/v1';
+  window.SITE.api = API;   // the Redeem page looks codes up here too
+  $$('form[data-letter-join]').forEach(form => {
+    const input = form.querySelector('input[type=email]'), btn = form.querySelector('button[type=submit]'), note = form.querySelector('.lj-note');
+    const label = btn.textContent;
+    const say = (state, text) => { form.dataset.state = state; note.textContent = text; };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!input.value || !input.checkValidity()) { input.focus(); say('error', 'That email address doesn\u2019t look right.'); return; }
+      btn.disabled = true; btn.textContent = 'Sending\u2026'; say('sending', '');
+      try {
+        const r = await fetch(API + '/letter-join', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: input.value, source: form.dataset.letterJoin || 'letters' }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.already) say('done', 'You\u2019re already on the list. The next letter is on its way.');
+        else if (r.ok && j.sent) { say('done', 'Check your inbox and click the link to confirm. Then the next letter is yours.'); input.value = ''; }
+        else say('error', (j.message || 'We couldn\u2019t sign you up just now.') + ' You can also email info@tryartifice.com.');
+      } catch (err) {
+        say('error', 'We couldn\u2019t reach our server. Try again, or email info@tryartifice.com.');
+      }
+      btn.disabled = false; btn.textContent = label;
+    });
   });
 
   // ---------- copy buttons ----------

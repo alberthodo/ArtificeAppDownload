@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redeem a code: free time on Artifice Pro | Artifice</title>
-<meta name="description" content="Redeem an Artifice access code in the app, in Account › Plan › Have a code?, or with artifice plan code. Codes give free time on everything in Pro.">
+<meta name="description" content="Got an Artifice code? See what it gives you, then open it in Artifice with one click. Codes give free time on everything in Pro.">
 <link rel="icon" href="assets/mark.svg?v=ti2" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=ti2">
@@ -12,229 +12,182 @@
 <meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="Artifice">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Redeem a code: free time on Artifice Pro">
-<meta property="og:description" content="Redeem an Artifice access code in the app, in Account › Plan › Have a code?, or with artifice plan code. Codes give free time on everything in Pro.">
+<meta property="og:title" content="Redeem your Artifice code">
+<meta property="og:description" content="See what your code gives you, then open it in Artifice with one click.">
 <meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Artifice: get more out of your AI plan.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/product.css">
 <style>
-  /* without JavaScript there's no code from the link: show the box to type one */
-  .no-js [data-has-code] { display: none; }
-  [data-has-code][hidden], [data-no-code][hidden] { display: none !important; }
+  /* ---------- head: the code, what it gives, and one button ---------- */
+  .rd-head .container { display: grid; grid-template-columns: 6fr 6fr; gap: 64px; align-items: center; }
+  .rd-head .container > div:first-child { align-self: start; }
+  .rd-head .display { max-width: 11.5em; font-size: 64px; }
 
-  /* ---------- hero: the code, and the sheet it goes into ---------- */
-  .rd-hero { padding: 96px 0 0; }
-  .rd-hero-in { display: grid; grid-template-columns: 6fr 6fr; gap: 64px; align-items: center; }
-  .rd-hero .h1 { margin-top: 16px; max-width: 11em; }
-  .rd-hero .lead { margin-top: 20px; max-width: 30em; }
+  .the-code { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .the-code b { font: 600 30px var(--mono); letter-spacing: .06em; color: var(--ink); }
+  .the-code .copy-code { padding: 0; border: 0; background: none; font: 500 14.5px var(--sans); color: var(--ink-2); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+  .the-code .copy-code:hover { color: var(--ink); text-decoration-color: currentColor; }
+  .status { margin-top: 10px; font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+  .status:empty { display: none; }
+  /* the good news arrives with a small lift, once */
+  .status.ok { animation: rd-in .6s var(--fade) both; }
+  @keyframes rd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .status b { color: var(--ink); font-weight: 600; }
+  .status.bad { color: var(--ox, #6B232A); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .status.bad { color: #D07A82; } }
+  :root[data-theme="dark"] .status.bad { color: #D07A82; }
 
-  .code-card { margin-top: 36px; padding: 24px; border-radius: var(--r-xl); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-m); max-width: 480px; }
-  .code-card .label { display: block; margin-bottom: 10px; }
-  .code-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .the-code { font: 600 26px/1.2 var(--mono); letter-spacing: .06em; color: var(--ink); word-break: break-all; }
-  .code-line .copy { position: static; height: 32px; padding: 0 11px; font-size: 13px; }
-  .code-card .small { margin-top: 14px; }
-  .code-in { display: flex; gap: 10px; }
-  .code-in input { flex: 1; min-width: 0; height: 50px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: 500 18px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-  .code-in input::placeholder { color: var(--ink-3); text-transform: none; letter-spacing: .04em; font-weight: 400; }
-  .code-in input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
-  .code-err { margin-top: 10px; font-size: 14px; color: var(--err); min-height: 1.4em; }
+  .rd-go { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .rd-fine { margin-top: 16px; font-size: 14.5px; color: var(--ink-3); max-width: 34em; }
+  .rd-hint { display: none; margin-top: 18px; font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 34em; }
+  .rd-hint.on { display: block; }
+  .rd-other { display: block; margin-top: 20px; padding: 0; border: 0; background: none; font: 500 14.5px var(--sans); color: var(--ink-2); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+  .rd-other:hover { color: var(--ink); text-decoration-color: currentColor; }
 
-  /* the app with the code sheet open */
-  .veiled { position: relative; }
-  .veiled .app { height: 440px; }
-  .veiled .app-page { animation: none; padding: 32px 40px 28px 48px; }
-  .veiled .veil { position: absolute; inset: 0; background: color-mix(in srgb, var(--sunken) 62%, transparent); -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); display: flex; justify-content: center; align-items: flex-start; padding: 80px 24px 24px; }
-  .ash { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-l); padding: 22px 24px 18px; font: 13px/1.5 var(--sans); color: var(--ink); text-align: left; }
-  .ash h3 { font-size: 17px; line-height: 24px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.008em; }
-  .ash .sub { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); margin: 0 0 14px; }
-  .ash .in { display: block; width: 100%; border-bottom: 1px solid var(--ink-3); padding: 6px 0; font: 15px var(--mono); letter-spacing: .04em; color: var(--ink); min-height: 34px; }
+  /* no code in the link yet: type it */
+  .rd-type { margin-top: 32px; display: grid; gap: 10px; max-width: 480px; }
+  .rd-type .row { display: flex; gap: 10px; }
+  .rd-type input { flex: 1; min-width: 0; height: 50px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); font: 500 17px var(--mono); letter-spacing: .05em; text-transform: uppercase; box-shadow: var(--shadow-s); }
+  .rd-type input::placeholder { color: var(--ink-3); text-transform: none; letter-spacing: .05em; }
+  .rd-type .err { font-size: 14.5px; color: var(--ox, #6B232A); min-height: 0; }
+  .rd-type .err:empty { display: none; }
+  [hidden] { display: none !important; }
+
+  /* the app's code sheet, with this code in it, on a photo */
+  .rd-stage { position: relative; min-height: 420px; border-radius: 12px; overflow: hidden; isolation: isolate; background: #0c0a10; display: grid; place-items: center; padding: 32px; }
+  .rd-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/wallpaper-shinjuku-lanterns.jpg") center / cover no-repeat; filter: saturate(.9) brightness(.85); }
+  .ash { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-l, var(--shadow-m)); padding: 22px 24px 18px; font: 13px/1.5 var(--sans); color: var(--ink); }
+  .ash .h { font-size: 16.5px; line-height: 24px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.008em; }
+  .ash .sub { font-size: 13px; line-height: 1.55; color: var(--ink-2); margin: 0 0 14px; }
+  .ash .in { display: block; min-height: 34px; border-bottom: 1px solid var(--ink-3); padding: 6px 0; font: 15px var(--mono); letter-spacing: .08em; }
+  .ash .in.typing::after { content: ""; display: inline-block; width: 1px; height: 1.05em; background: currentColor; vertical-align: -2px; margin-left: 1px; animation: rd-blink 1.1s steps(1) infinite; }
   .ash .in.empty { color: var(--ink-3); }
-  .ash .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+  @keyframes rd-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .status.ok { animation: none; } .ash .in.typing::after { animation: none; } }
+  .ash .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
   .ash .b { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px; font-size: 12.5px; font-weight: 500; background: var(--surface); }
   .ash .b.primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+  .stage-cap { margin-top: 12px; font-size: 14px; color: var(--ink-3); }
 
-  /* ---------- two ways ---------- */
-  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .way { padding: 32px; display: flex; flex-direction: column; }
-  .way .who { display: flex; align-items: center; gap: 10px; }
-  .way .who .ic { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--sunken); color: var(--ink-2); }
-  .way .who .ic svg { width: 15px; height: 15px; }
-  .way .h3 { margin-top: 18px; }
-  .way ol { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--line); counter-reset: s; }
-  .way li { display: grid; grid-template-columns: 30px 1fr; gap: 8px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; line-height: 1.55; counter-increment: s; }
-  .way li::before { content: counter(s); font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; padding-top: 2px; }
-  .way li b { font-weight: 500; }
-  .way .actions { margin-top: 28px; }
-  .way .term-alt { margin-top: auto; padding-top: 28px; }
-  .way .term-alt .small { margin-bottom: 10px; }
+  /* ---------- the small print: three plain columns ---------- */
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .rules > div { padding-top: 24px; border-top: 1px solid var(--line); }
+  .rules h3 { font-size: 20px; letter-spacing: -.015em; }
+  .rules p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .rules code { font-size: 14px; }
+  .term { margin-top: 40px; font-size: 15px; color: var(--ink-3); }
+  .term code { font-size: 14px; color: var(--ink-2); }
 
-  /* ---------- how codes work ---------- */
-  .rules { display: grid; grid-template-columns: 4fr 8fr; gap: 72px; }
-  .rules .lead { margin-top: 16px; font-size: 18px; }
-  .rule-list { border-top: 1px solid var(--line); }
-  .rule-row { display: grid; grid-template-columns: 40px 200px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: start; }
-  .rule-row .ic { width: 32px; height: 32px; border-radius: 9px; background: var(--sunken); display: grid; place-items: center; color: var(--ink-2); }
-  .rule-row .ic svg { width: 16px; height: 16px; }
-  .rule-row h3 { font-size: 16px; font-weight: 600; padding-top: 5px; letter-spacing: -0.005em; }
-  .rule-row p { font-size: 15.5px; color: var(--ink-2); line-height: 1.6; padding-top: 4px; }
-  .rule-row code { font-size: 13px; }
-
-  .help { margin-top: 48px; }
-
+  /* spacing: the homepage's scale (P-051) */
+  .rd-head { padding-top: 128px; }
+  .section.end { padding-top: 208px; padding-bottom: 208px; }
+  .section > .container > .head { margin-bottom: 72px; }
   @media (max-width: 1080px) {
-    .rd-hero-in, .rules { grid-template-columns: 1fr; gap: 48px; }
-    .rule-row { grid-template-columns: 40px 170px 1fr; }
+    .rd-head { padding-top: 104px; }
+    .rd-head .container { grid-template-columns: 1fr; gap: 56px; }
+    .section.end { padding-top: 160px; padding-bottom: 160px; }
+    .section > .container > .head { margin-bottom: 64px; }
   }
   @media (max-width: 860px) {
-    .rd-hero { padding-top: 48px; }
-    .the-code { font-size: 21px; }
-    .code-in { flex-direction: column; }
-    .code-in .btn { width: 100%; }
-    .veiled .app { height: 400px; min-height: 0; }
-    .veiled .app-page { padding: 24px 20px; }
-    .veiled .veil { padding: 48px 16px 16px; }
-    .ways { grid-template-columns: 1fr; }
-    .way { padding: 28px 24px; }
-    .rule-row { grid-template-columns: 40px 1fr; gap: 4px 16px; }
-    .rule-row p { grid-column: 2; padding-top: 0; }
+    .section.end { padding-top: 136px; padding-bottom: 136px; }
+    .section > .container > .head { margin-bottom: 48px; }
+    .rules { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .rd-head { padding-top: 64px; }
+    .rd-head .display { font-size: 42px; }
+    .the-code b { font-size: 22px; }
+    .rd-go .btn.lg { flex: 1 1 100%; }
+    .rd-type .row { flex-direction: column; }
+    .rd-stage { min-height: 300px; padding: 16px; }
+    .section.end { padding-top: 112px; padding-bottom: 112px; }
   }
 </style>
 </head>
 <body data-page="redeem">
 <main id="main">
 
-  <!-- ======================= HERO ======================= -->
-  <section class="rd-hero">
-    <div class="container rd-hero-in">
+  <!-- ======================= HEAD ======================= -->
+  <section class="page-head rd-head">
+    <div class="container">
       <div>
         <span class="label reveal">Redeem a code</span>
-        <h1 class="h1 reveal" data-has-code hidden>Your Artifice code is ready.</h1>
-        <h1 class="h1 reveal" data-no-code>Redeem your Artifice code.</h1>
-        <p class="lead reveal d1">A code from the Artifice team gives you free time on everything in Pro. Redeem it in the app, on the account you'll use Artifice with.</p>
+        <h1 class="display reveal d1" id="rd-title">Have an Artifice code?</h1>
+        <p class="lead reveal d1" id="rd-lead">Type your code to see what it gives. Then open it in Artifice with one click.</p>
 
-        <div class="code-card reveal d2" data-has-code hidden>
-          <span class="label">Your code</span>
-          <div class="code-line"><span class="the-code" data-code>ARTF-XXXX-XXXX</span><button class="copy" type="button" data-copy-code><svg data-i="copy"></svg>Copy</button></div>
-          <p class="small">Copy it now. You'll paste it into Artifice in a moment.</p>
+        <!-- a code from the link -->
+        <div id="rd-has" hidden>
+          <div class="the-code"><b id="rd-code">ARTF-XXXX-XXXX</b><button class="copy-code" type="button" id="rd-copy">Copy</button></div>
+          <p class="status" id="rd-status" role="status" aria-live="polite"></p>
+          <!-- on a computer: one click into the app -->
+          <div id="rd-desk">
+            <div class="rd-go">
+              <a class="btn primary lg" id="rd-open" href="#">Open in Artifice</a>
+              <a class="arrow" href="download.html">Don't have Artifice yet? Download it</a>
+            </div>
+            <p class="rd-hint" id="rd-hint" role="status">Artifice didn't open? Download it, sign in, then come back here and press Open in Artifice again. Or paste the code in <b>Account › Plan › Have a code?</b></p>
+          </div>
+          <!-- on a phone: Artifice runs on a computer, so send the code there -->
+          <div id="rd-phone" hidden>
+            <div class="rd-go">
+              <a class="btn primary lg" id="rd-mail" href="#">Email it to yourself</a>
+              <button class="btn lg" type="button" id="rd-copylink">Copy the link</button>
+            </div>
+            <p class="rd-fine">Open the link on your Mac or PC, and Artifice is one click away.</p>
+          </div>
+          <button class="rd-other" type="button" id="rd-other">Use a different code</button>
         </div>
 
-        <form class="code-card reveal d2" data-no-code id="code-form" action="#" novalidate>
-          <label class="label" for="code-input">Your code</label>
-          <div class="code-in">
-            <input id="code-input" name="code" placeholder="ARTF-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-describedby="code-err">
-            <button class="btn lg" type="submit">Use this code</button>
+        <!-- no code yet, a different one, or a typo to fix -->
+        <form class="rd-type reveal d2" id="rd-type" novalidate>
+          <label class="vh" for="rd-in">Your code</label>
+          <div class="row">
+            <input id="rd-in" placeholder="ARTF-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-describedby="rd-err">
+            <button class="btn primary lg" type="submit">Check this code</button>
           </div>
-          <p class="code-err" id="code-err" role="alert"></p>
+          <p class="err" id="rd-err" role="alert"></p>
         </form>
       </div>
 
-      <div class="reveal d2">
-        <div class="window veiled" aria-label="Redeeming a code in the Artifice app">
-          <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="window-title">Artifice</span><span class="win-btns"><i>—</i><i>▢</i><i>✕</i></span></div>
-          <div class="app" aria-hidden="true">
-            <aside class="app-side">
-              <div class="app-proj"><span class="av">a</span><span><span class="nm">acme</span><span class="st">Ready</span></span><svg data-i="updown" class="i chev"></svg></div>
-              <div class="app-search"><svg data-i="search"></svg>Search acme<kbd>⌘K</kbd></div>
-              <nav class="app-nav">
-                <div><svg data-i="home"></svg>Home</div>
-                <div><svg data-i="library"></svg>Library</div>
-                <div><svg data-i="memory"></svg>Memory</div>
-                <div><svg data-i="playbooks"></svg>Playbooks</div>
-                <div><svg data-i="activity"></svg>Activity</div>
-              </nav>
-              <div class="bottom">
-                <nav class="app-nav"><div><svg data-i="tools"></svg>AI tools</div><div><svg data-i="settings"></svg>Settings</div></nav>
-                <div class="app-ver"><img src="assets/mark.svg" alt="">Artifice 0.1.9 · <u>What's new</u></div>
-              </div>
-            </aside>
-            <div class="app-main">
-              <div class="app-page">
-                <div class="app-title">Account</div>
-                <div class="app-meta">Maya Lee · maya@acme.com · Signed in with Microsoft</div>
-                <div class="app-h">Plan</div>
-                <div class="app-list">
-                  <div><div><div class="t">Trial</div><div class="s">Your trial ends on November 25, 2026, in 7 days. Everything is on until then.</div></div><span class="w">Choose a plan…</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="veil">
-            <div class="ash" role="img" aria-label="Sheet: Redeem a code, with the code filled in, and a Redeem button.">
-              <h3>Redeem a code</h3>
-              <p class="sub">Codes come from the Artifice team: for testers, partners, events and classes.</p>
-              <span class="in" data-code-sheet>ARTF-XXXX-XXXX</span>
-              <div class="acts"><span class="b">Cancel</span><span class="b primary">Redeem</span></div>
-            </div>
+      <div class="reveal d2" aria-hidden="true">
+        <div class="rd-stage">
+          <div class="ash">
+            <div class="h">Redeem a code</div>
+            <p class="sub">Codes come from the Artifice team: for testers, partners, events and classes.</p>
+            <span class="in empty" id="rd-sheet">ARTF-XXXX-XXXX</span>
+            <div class="acts"><span class="b">Cancel</span><span class="b primary">Redeem</span></div>
           </div>
         </div>
+        <p class="stage-cap">What opens in Artifice.</p>
       </div>
     </div>
   </section>
 
-  <!-- ======================= TWO WAYS ======================= -->
-  <section class="section">
+  <!-- ======================= THE SMALL PRINT ======================= -->
+  <section class="section end">
     <div class="container">
       <div class="head reveal">
-        <span class="label">Two ways in</span>
-        <h2 class="h2">Redeem it in the app, new or not.</h2>
-      </div>
-      <div class="ways">
-        <article class="card way reveal" aria-labelledby="way-new">
-          <div class="who"><span class="ic"><svg data-i="download"></svg></span><span class="label">New to Artifice</span></div>
-          <h3 class="h3" id="way-new">Download first, then redeem.</h3>
-          <ol>
-            <li><span>Download Artifice for Mac or Windows, and install it.</span></li>
-            <li><span>Click <b>Sign in with your browser</b>. New here? The same button creates your account.</span></li>
-            <li><span>On <b>Choose how to use Artifice</b>, click <b>Have a code?</b>, paste it, and click <b>Redeem</b>.</span></li>
-          </ol>
-          <div class="actions"><a class="btn primary lg" href="download.html"><svg data-dl-icon></svg><span data-dl-label>Download for Mac</span></a></div>
-        </article>
-
-        <article class="card way reveal d1" aria-labelledby="way-have">
-          <div class="who"><span class="ic"><svg data-i="person"></svg></span><span class="label">Already have Artifice</span></div>
-          <h3 class="h3" id="way-have">Open the app and paste it.</h3>
-          <ol>
-            <li><span>Open Artifice and sign in, if you aren't already.</span></li>
-            <li><span>Go to <b>Account › Plan › Have a code?</b></span></li>
-            <li><span>Paste your code and click <b>Redeem</b>. Your plan changes at once.</span></li>
-          </ol>
-          <div class="actions"><a class="btn lg" href="artifice://"><svg data-i="open"></svg>Open Artifice</a></div>
-          <div class="term-alt">
-            <p class="small">Or in a terminal:</p>
-            <div class="code">
-              <button class="copy" type="button"><svg data-i="copy"></svg>Copy</button>
-<pre><span class="p">$ </span>artifice plan code <span class="s" data-code-cli>ARTF-XXXX-XXXX</span></pre>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================= HOW CODES WORK ======================= -->
-  <section class="section end">
-    <div class="container rules">
-      <div class="reveal">
         <span class="label">How codes work</span>
-        <h2 class="h2" style="margin-top:14px">The small print, in plain words.</h2>
-        <p class="lead">A code turns on the same Artifice as Pro, for a set time. Here's what to expect.</p>
+        <h2 class="h2">The small print, kept small.</h2>
       </div>
-      <div class="reveal d1">
-        <div class="rule-list">
-          <div class="rule-row"><span class="ic"><svg data-i="ticket"></svg></span><h3>What it looks like</h3><p><code>ARTF-</code> and eight letters and digits, in two groups of four. There's no 0, O, 1, I or L, so it's easy to read out and type.</p></div>
-          <div class="rule-row"><span class="ic"><svg data-i="info"></svg></span><h3>How long it lasts</h3><p>Each code gives a set number of months, or free time with no end. It starts the day you redeem it, and <b style="font-weight:500;color:var(--ink)">Account › Plan</b> shows until when. A few codes give a discount on Pro instead; the app says which.</p></div>
-          <div class="rule-row"><span class="ic"><svg data-i="person"></svg></span><h3>One per person</h3><p>You can use a code once on your account. A code for a class or an event works once for each person, until its places run out. Codes also have a last day to redeem them.</p></div>
-          <div class="rule-row"><span class="ic"><svg data-i="plus"></svg></span><h3>Time adds up</h3><p>If free time from another code is still running, the new code's time is added on to the end of it.</p></div>
-          <div class="rule-row"><span class="ic"><svg data-i="card"></svg></span><h3>Already paying for Pro?</h3><p>Then the code isn't needed for now. Email <a href="mailto:support@tryartifice.com?subject=Turn%20my%20code%20into%20credit">support@tryartifice.com</a> with it, and we'll turn it into credit on your plan.</p></div>
-          <div class="rule-row"><span class="ic"><svg data-i="refresh"></svg></span><h3>When it ends</h3><p>Artifice stops briefing your AI tools, and your projects, memories and playbooks stay readable. Choose Pro in <b style="font-weight:500;color:var(--ink)">Account › Plan</b> to carry on. <a href="pricing.html#faq">More about plans</a>.</p></div>
+      <div class="rules">
+        <div class="reveal">
+          <h3>It starts when you redeem</h3>
+          <p>Free time begins the moment you press Redeem, and adds to any free time you already have.</p>
         </div>
-        <p class="note help"><svg data-i="help"></svg><span><strong>Code not working?</strong> Check it against the one you were given, or ask whoever gave it to you. Still stuck? Write to <a href="mailto:support@tryartifice.com">support@tryartifice.com</a> with the code.</span></p>
+        <div class="reveal d1">
+          <h3>Once per account</h3>
+          <p>Each code works once for an account, on every computer signed in to it.</p>
+        </div>
+        <div class="reveal d2">
+          <h3>Already on Pro?</h3>
+          <p>Write to <a href="mailto:support@tryartifice.com">support@tryartifice.com</a> and we'll turn the code into a credit.</p>
+        </div>
       </div>
+      <p class="term reveal">In a terminal instead: <code>artifice plan code <span id="rd-term">ARTF-…</span></code></p>
     </div>
   </section>
 </main>
@@ -242,39 +195,115 @@
 <script src="assets/icons.js"></script>
 <script src="assets/site.js"></script>
 <script>
-  // This page only: read ?code= from the link, or let the visitor type one.
+  // This page only: read the code from the link (?code=ARTF-…), say what it gives, and open it in the app
+  // (on a computer) or send it to the computer (on a phone, where Artifice doesn't run).
   (function () {
-    var clean = function (s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40); };
-    var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+    var $ = function (id) { return document.getElementById(id); };
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var phone = window.SITE && SITE.os === 'phone';
+    function clean(v) {
+      var c = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (c.indexOf('ARTF') === 0) c = c.slice(4);
+      return c.length === 8 ? 'ARTF-' + c.slice(0, 4) + '-' + c.slice(4) : '';
+    }
+    function months(n) { return n === 1 ? '1 month' : n + ' months'; }
+    var form = $('rd-type'), input = $('rd-in'), err = $('rd-err'), sheet = $('rd-sheet');
+    var typer = [];
 
-    function show(code) {
-      var has = code.length >= 6;
-      $$('[data-has-code]').forEach(function (el) { el.hidden = !has; });
-      $$('[data-no-code]').forEach(function (el) { el.hidden = has; });
-      $$('[data-code], [data-code-cli]').forEach(function (el) { el.textContent = has ? code : 'ARTF-XXXX-XXXX'; });
-      $$('[data-code-sheet]').forEach(function (el) { el.textContent = has ? code : 'ARTF-XXXX-XXXX'; el.classList.toggle('empty', !has); });
+    // the preview: the code typed into the app's sheet, letter by letter
+    function showInSheet(code, typed) {
+      typer.forEach(clearTimeout); typer = [];
+      sheet.classList.toggle('empty', !code);
+      if (!code) { sheet.textContent = 'ARTF-XXXX-XXXX'; sheet.classList.remove('typing'); return; }
+      if (!typed || still) { sheet.textContent = code; sheet.classList.remove('typing'); return; }
+      sheet.textContent = ''; sheet.classList.add('typing');
+      code.split('').forEach(function (ch, k) {
+        typer.push(setTimeout(function () { sheet.textContent = code.slice(0, k + 1); if (k === code.length - 1) sheet.classList.remove('typing'); }, 500 + k * 70));
+      });
     }
 
-    show(clean(new URLSearchParams(location.search).get('code')));
+    function typeMode(prefill) {
+      $('rd-has').hidden = true; form.hidden = false;
+      $('rd-title').textContent = 'Have an Artifice code?';
+      $('rd-lead').textContent = 'Type your code to see what it gives. Then open it in Artifice with one click.';
+      input.value = prefill || ''; err.textContent = '';
+      showInSheet(clean(prefill), false);
+      history.replaceState(null, '', location.pathname);
+    }
 
-    var form = document.getElementById('code-form'), input = document.getElementById('code-input'), err = document.getElementById('code-err');
-    input.addEventListener('input', function () { err.textContent = ''; input.removeAttribute('aria-invalid'); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var code = clean(input.value);
-      if (code.length < 6) { err.textContent = "That doesn't look like a code. Check it and try again."; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
-      try { history.replaceState(null, '', '?code=' + encodeURIComponent(code)); } catch (_) {}
-      show(code);
+      var c = clean(input.value);
+      if (!c) { err.textContent = 'Codes look like ARTF-ABCD-2345. Check yours and try again.'; input.focus(); return; }
+      history.replaceState(null, '', '?code=' + c);
+      codeMode(c);
+    });
+    // the preview fills in as you type
+    input.addEventListener('input', function () { err.textContent = ''; var c = clean(input.value); sheet.classList.toggle('empty', !input.value); sheet.textContent = c || input.value.toUpperCase() || 'ARTF-XXXX-XXXX'; });
+    $('rd-other').addEventListener('click', function () { typeMode(''); input.focus(); });
+
+    $('rd-copy').addEventListener('click', function () {
+      var b = this, c = $('rd-code').textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.resolve()).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); });
+    });
+    $('rd-copylink').addEventListener('click', function () {
+      var b = this, link = 'https://tryartifice.com/redeem?code=' + $('rd-code').textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.resolve()).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy the link'; }, 1600); });
+    });
+    // if the page is still in front a moment after the click, Artifice probably isn't installed yet
+    $('rd-open').addEventListener('click', function () {
+      var left = false;
+      window.addEventListener('blur', function () { left = true; }, { once: true });
+      setTimeout(function () { if (!left && document.visibilityState === 'visible') $('rd-hint').classList.add('on'); }, 1800);
     });
 
-    // copy the code itself (not a code block)
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-copy-code]'); if (!b) return;
-      e.stopImmediatePropagation();
-      var text = document.querySelector('[data-code]').textContent;
-      var done = function () { b.classList.add('done'); b.innerHTML = SITE.icon('check') + 'Copied'; setTimeout(function () { b.classList.remove('done'); b.innerHTML = SITE.icon('copy') + 'Copy'; }, 1600); };
-      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.resolve()).then(done, done);
-    }, true);
+    function codeMode(code) {
+      form.hidden = true; $('rd-has').hidden = false;
+      $('rd-code').textContent = code; $('rd-term').textContent = code;
+      $('rd-open').href = 'artifice://redeem?code=' + encodeURIComponent(code);
+      var link = 'https://tryartifice.com/redeem?code=' + code;
+      $('rd-mail').href = 'mailto:?subject=' + encodeURIComponent('My Artifice code') + '&body=' + encodeURIComponent('Your Artifice code: ' + code + '\n\nOpen this on your Mac or PC, and Artifice is one click away:\n' + link);
+      $('rd-desk').hidden = phone; $('rd-phone').hidden = !phone;
+      $('rd-hint').classList.remove('on');
+      $('rd-title').textContent = 'Your Artifice code is ready.';
+      $('rd-lead').textContent = phone
+        ? 'Artifice runs on your Mac or PC, not on a phone. Send the code to your computer, and open it there.'
+        : 'Open it in Artifice with one click, and it’s yours when you press Redeem.';
+      showInSheet(code, true);
+      check(code);
+    }
+
+    // What the code gives. The lookup never uses the code up; if it can't be reached, the page still works.
+    function check(code) {
+      var status = $('rd-status'); status.className = 'status'; status.textContent = '';
+      var api = window.SITE && SITE.api; if (!api) return;
+      fetch(api + '/code-info', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: code }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.status === 'ok') {
+            status.innerHTML = j.kind === 'discount'
+              ? '<b>' + j.discount_pct + '% off Artifice Pro.</b> Redeem it, and it’s taken off when you choose Pro.'
+              : j.months == null ? '<b>Artifice Pro, free, with no end date.</b>' : '<b>' + months(j.months) + ' of Artifice Pro, free.</b> Everything in Pro, no card needed.';
+            status.classList.add('ok');
+            return;
+          }
+          var say = { expired: ['This code has expired.', 'Ask whoever gave it to you for a new one.'],
+                      used_up: ['This code has been used up.', 'Ask whoever gave it to you for a new one.'],
+                      unknown: ['We don’t recognise this code.', 'Check it against the one you were given, and fix it below.'] }[j.status];
+          if (!say) return;
+          // the title follows the answer, and the box comes back so a typo is easy to fix
+          $('rd-title').textContent = say[0];
+          $('rd-lead').textContent = say[1];
+          $('rd-has').hidden = true; form.hidden = false;
+          input.value = j.status === 'unknown' ? code : '';
+          if (j.status !== 'unknown') err.textContent = '';
+          showInSheet('', false);
+        })
+        .catch(function () {});   // offline or not reachable: say nothing, the buttons still work
+    }
+
+    var first = clean(new URLSearchParams(location.search).get('code'));
+    if (first) codeMode(first);
   })();
 </script>
 </body>

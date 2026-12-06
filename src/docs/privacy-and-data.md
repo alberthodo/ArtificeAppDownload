@@ -57,7 +57,21 @@ It never sends what's in your files or the text of the briefing. In **Settings â
 ## Other times Artifice goes online
 
 - **Signing in,** through your browser, and checking now and then that you're still signed in.
-- **Checking your plan,** when Artifice opens and every 12 hours while it's open.
+- **Checking your plan,** now and then while Artifice is open.
 - **Checking for updates,** on GitHub, where Artifice is published.
+
+## On every computer you manage
+
+To turn usage numbers or examples off on every computer, and stop people turning them back on, install a small policy file:
+
+- **Mac:** `/Library/Application Support/Artifice/policy.json`
+- **Windows:** `%ProgramData%\Artifice\policy.json`
+- **Linux:** `/etc/artifice/policy.json`
+
+```json
+{ "telemetry": false, "share_examples": false }
+```
+
+Or point `ARTIFICE_POLICY_FILE` at a file of your own. For a list of addresses to allow through a firewall, write to support@tryartifice.com.
 
 For the full details, see the [privacy policy](/privacy).

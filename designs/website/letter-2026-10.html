@@ -98,7 +98,6 @@
   .signup input[type="email"] { flex: 1; min-width: 0; height: 50px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); font: 16px var(--sans); box-shadow: var(--shadow-s); transition: border-color .16s var(--ease); }
   .signup input[type="email"]::placeholder { color: var(--ink-3); }
   .signup input[type="email"]:hover { border-color: var(--ink-3); }
-  .signup input[type="email"]:focus { outline: 2px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
   .signup .promise { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; color: var(--ink-3); }
   .signup .promise span { display: inline-flex; align-items: center; gap: 6px; }
   .signup .promise svg { width: 14px; height: 14px; }
@@ -219,14 +218,14 @@
           <div><b>9.15 <small style="font-size:16px;color:var(--ink-3);letter-spacing:0">vs 9.13</small></b><span>Answer score out of 10, with and without</span></div>
         </div>
 
-        <p>Two benchmarks, two numbers, and we want to be straight about why they differ. The 3.8% is on popular open-source Python projects the model may partly know already, which shrinks any benefit. The 28% is on our own question set: written by one Claude session and checked by another, not by users, and graded by an AI. That became 0.1.7, released November 1.</p>
+        <p>Two benchmarks, two numbers, and we want to be straight about why they differ. The 3.8% is on popular open-source Python projects the model may partly know already, which shrinks any benefit. The 28% is on our own question set, not on questions from people using Artifice. That became 0.1.7, released November 1.</p>
 
         <h2 id="hard">What broke, or was hard</h2>
         <ul class="hard">
           <li class="fixed"><b>Folders with spaces in their names confused Claude.</b> The first 0.1.7 run scored lower on knowledge questions. In the worst case, Claude read <code>Artifice docs/concepts/…</code> as the word “Artifice” and a path, failed to open the file and gave up. 0.1.6 had the same flaw. Paths with spaces are now quoted.<span class="st">Fixed in 0.1.7</span></li>
           <li class="fixed"><b>“Database is locked”.</b> After a big change to a project, like switching git branches, several AI tools asking at once could fail or wait minutes. Requests no longer wait behind each other.<span class="st">Fixed in 0.1.6, shipped in 0.1.7</span></li>
           <li><b>Composer Pro is paused.</b> The optional summaries model is paused while we build a better version. Projects that used it switch to Composer and keep the summaries it already wrote.<span class="st">Paused</span></li>
-          <li><b>What we haven't measured.</b> One agent and one model so far, single tasks rather than long sessions, and answers graded by an AI. Other agents work differently and may save more on changes.<span class="st">Still true</span></li>
+          <li><b>What we haven't measured.</b> One agent and one model so far, and single tasks rather than long sessions. Other agents work differently and may save more on changes.<span class="st">Still true</span></li>
         </ul>
 
         <h2 id="next">What's next</h2>
@@ -238,7 +237,7 @@
           <p>One line is plenty, and which AI tool you use. It tells us where Artifice should help next.</p>
         </div>
 
-        <div class="signoff"><img src="assets/mark.svg" alt=""><span><b>The Artifice team</b><span>Reply to this letter, or write to <a href="mailto:support@tryartifice.com">support@tryartifice.com</a>. We read every one.</span></span></div>
+        <div class="signoff"><img src="assets/mark.svg" alt=""><span><b>The Artifice team</b><span>Reply to this letter, or write to <a href="mailto:support@tryartifice.com">support@tryartifice.com</a>.</span></span></div>
       </div>
 
       <!-- ======================= AFTER ======================= -->
@@ -252,16 +251,8 @@
 
       <section class="join" aria-labelledby="join-t">
         <h2 class="h3" id="join-t">Get the next letter by email.</h2>
-        <p class="body">Once a month, from the people who make Artifice. No tracking pixels, and one click unsubscribes you.</p>
-        <form class="signup" action="#" data-signup>
-          <div class="row">
-            <label class="vh" for="l-email">Email address</label>
-            <input id="l-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-            <button class="btn primary lg" type="submit">Get the letter</button>
-          </div>
-          <p class="done" role="status"><svg data-i="check"></svg>We sent you an email. Confirm it, and the next letter is yours.</p>
-          <div class="promise"><span>Once a month</span><span>Unsubscribe anytime</span><span>Never sold or shared</span></div>
-        </form>
+        <p class="body">Once a month: what shipped, what broke and what we're unsure about.</p>
+        <form class="lj" data-letter-join="letter" novalidate><div class="lj-row"><label class="vh" for="lj-letter">Email address</label><input id="lj-letter" type="email" name="email" placeholder="you@example.com" autocomplete="email" required><button class="btn primary lg" type="submit">Get the letter</button></div><p class="lj-note" role="status" aria-live="polite"></p><p class="lj-fine">Once a month. No promotions. Unsubscribe in one click.</p></form>
       </section>
     </div>
   </article>
@@ -271,9 +262,6 @@
 <script src="assets/icons.js"></script>
 <script src="assets/site.js"></script>
 <script>
-  document.querySelectorAll('[data-signup]').forEach(function (f) {
-    f.addEventListener('submit', function (e) { e.preventDefault(); if (f.checkValidity()) f.classList.add('sent'); });
-  });
 </script>
 </body>
 </html>

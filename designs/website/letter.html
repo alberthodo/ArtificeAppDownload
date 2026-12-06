@@ -98,7 +98,6 @@
   .signup input[type="email"] { flex: 1; min-width: 0; height: 50px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); font: 16px var(--sans); box-shadow: var(--shadow-s); transition: border-color .16s var(--ease); }
   .signup input[type="email"]::placeholder { color: var(--ink-3); }
   .signup input[type="email"]:hover { border-color: var(--ink-3); }
-  .signup input[type="email"]:focus { outline: 2px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
   .signup .promise { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; color: var(--ink-3); }
   .signup .promise span { display: inline-flex; align-items: center; gap: 6px; }
   .signup .promise svg { width: 14px; height: 14px; }
@@ -149,7 +148,7 @@
 
         <p class="opening">Artifice 0.1.9 is almost here, and it brings plans: Pro at $5.99 a month or $59 a year, after a 14-day trial with no card, and free for students. We're excited to give you a first look, and to tell you why we chose to make a paid app.</p>
 
-        <p>We considered the usual shape: a free app with paid cloud extras on top. But almost everything Artifice does happens on your own computer. Since 0.1.7 it finds the right passages with a small model that runs there, and your files never leave. There's no cloud service to sell you, and we didn't want to invent one. What we make is the app, so the app is what we sell, and Pro is the whole app.</p>
+        <p>We considered the usual shape: a free app with paid extras on top. We chose something simpler: one app, one fair price, and everything in it included in Pro. No ads, no add-ons, and your files stay on your computer.</p>
 
         <p>Students stay free. Verify a school email, and Artifice is yours for study and personal projects, checked again once a year. A student costs us almost nothing to serve, because Artifice runs on their computer, and we'd rather people learn with it than without it. We'll be honest: we also hope some of them bring it to work one day. People we give an access code to, such as testers, partners, events and classes, don't pay either.</p>
 
@@ -210,7 +209,7 @@
         <ul class="hard">
           <li class="fixed"><b>0.1.7 made folders of documents more expensive.</b> It couldn't see Office files or PDFs, so on a folder of them, Claude Code paid 51% more with Artifice than without it, and got no better answers. Our own benchmark caught it, and 0.1.8 fixes it.<span class="st">Fixed in 0.1.8</span></li>
           <li class="fixed"><b>A link inside a project could reach a file outside it.</b> Artifice could read that file through the link. It now reads only files that are really inside the project.<span class="st">Fixed in 0.1.8</span></li>
-          <li><b>Artifice still saves nothing when your AI fixes code.</b> On 50 real bug fixes, three runs each, the cost was the same with Artifice as without it. Versions before 0.1.6 cost 9–11% more, which is why Artifice now stays quiet while your AI is changing code. Our home page says 0% for fixing code, and it will keep saying so until we can show otherwise.<span class="st">Still true</span></li>
+          <li><b>Artifice adds nothing while your AI writes code.</b> On 50 real bug fixes, three runs each, the cost was the same with Artifice as without it. Versions before 0.1.6 cost 9–11% more, which is why Artifice now stays quiet while your AI is changing code.<span class="st">Still true</span></li>
         </ul>
 
         <h2 id="next">What's next</h2>
@@ -236,16 +235,8 @@
 
       <section class="join" aria-labelledby="join-t">
         <h2 class="h3" id="join-t">Get the next letter by email.</h2>
-        <p class="body">Once a month, from the people who make Artifice. No tracking pixels, and one click unsubscribes you.</p>
-        <form class="signup" action="#" data-signup>
-          <div class="row">
-            <label class="vh" for="l-email">Email address</label>
-            <input id="l-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-            <button class="btn primary lg" type="submit">Get the letter</button>
-          </div>
-          <p class="done" role="status"><svg data-i="check"></svg>We sent you an email. Confirm it, and the next letter is yours.</p>
-          <div class="promise"><span>Once a month</span><span>Unsubscribe anytime</span><span>Never sold or shared</span></div>
-        </form>
+        <p class="body">Once a month: what shipped, what broke and what we're unsure about.</p>
+        <form class="lj" data-letter-join="letter" novalidate><div class="lj-row"><label class="vh" for="lj-letter">Email address</label><input id="lj-letter" type="email" name="email" placeholder="you@example.com" autocomplete="email" required><button class="btn primary lg" type="submit">Get the letter</button></div><p class="lj-note" role="status" aria-live="polite"></p><p class="lj-fine">Once a month. No promotions. Unsubscribe in one click.</p></form>
       </section>
     </div>
   </article>
@@ -255,9 +246,6 @@
 <script src="assets/icons.js"></script>
 <script src="assets/site.js"></script>
 <script>
-  document.querySelectorAll('[data-signup]').forEach(function (f) {
-    f.addEventListener('submit', function (e) { e.preventDefault(); if (f.checkValidity()) f.classList.add('sent'); });
-  });
 </script>
 </body>
 </html>

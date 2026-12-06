@@ -55,6 +55,8 @@ p { margin: 0; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 ::selection { background: var(--gold-fill); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+/* one ring on a focused text box: its own border turns dark and a touch thicker; no separate outline around it */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):focus, textarea:focus, select:focus { outline: none; border-color: var(--ink) !important; box-shadow: 0 0 0 1px var(--ink) !important; }
 code, kbd, pre, .mono { font-family: var(--mono); }
 code { font-size: .88em; background: var(--sunken); border: 1px solid var(--line); padding: .08em .38em; border-radius: 5px; }
 kbd { font-size: 12px; line-height: 1; padding: 3px 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 6px; color: var(--ink-2); background: var(--surface); }
@@ -493,3 +495,17 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 .footer-base .thF-slot { margin-left: auto; display: flex; justify-content: flex-end; min-width: 44px; }
 .thF-slot .thF { position: relative; top: auto; right: auto; z-index: 1; }
 @media (max-width: 640px) { .footer-base .thF-slot { margin-left: 0; } }
+
+/* ---------- the monthly letter's form (Letters, each letter, What's new); site.js sends it ---------- */
+.lj { display: grid; gap: 10px; width: 100%; max-width: 520px; }
+.lj-row { display: flex; gap: 10px; }
+.lj input[type="email"] { flex: 1; min-width: 0; height: 50px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); font: 16px var(--sans); box-shadow: var(--shadow-s); transition: border-color .16s; }
+.lj input[type="email"]::placeholder { color: var(--ink-3); }
+.lj input[type="email"]:hover { border-color: var(--ink-3); }
+.lj button[disabled] { opacity: .6; cursor: default; }
+.lj-note { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); min-height: 0; }
+.lj-note:empty { display: none; }
+.lj[data-state="done"] .lj-note { color: var(--ready); font-weight: 500; }
+.lj[data-state="error"] .lj-note { color: var(--ox, #6B232A); }
+.lj-fine { font-size: 13.5px; color: var(--ink-3); }
+@media (max-width: 640px) { .lj-row { flex-direction: column; } .lj-row .btn { width: 100%; } }

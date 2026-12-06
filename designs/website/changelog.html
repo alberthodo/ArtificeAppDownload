@@ -147,7 +147,6 @@
   .signup label.vh + input, .signup input[type="email"] { flex: 1; min-width: 0; height: 50px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); font: 16px var(--sans); box-shadow: var(--shadow-s); transition: border-color .16s var(--ease); }
   .signup input[type="email"]::placeholder { color: var(--ink-3); }
   .signup input[type="email"]:hover { border-color: var(--ink-3); }
-  .signup input[type="email"]:focus { outline: 2px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
   .signup .promise { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; color: var(--ink-3); }
   .signup .promise span { display: inline-flex; align-items: center; gap: 6px; }
   .signup .promise svg { width: 14px; height: 14px; }
@@ -709,17 +708,9 @@
         <div>
           <h2 class="h3" id="letter-t">Get these notes once a month, by email.</h2>
           <p class="body">The "Building Artifice" letter: what shipped, what broke and what we're unsure about. <a href="letters.html">Read past letters</a>.</p>
-          <a class="rss" href="changelog.xml"><svg data-i="rss"></svg>Or follow the RSS feed</a>
+          <a class="rss" href="changelog.xml">Or follow the RSS feed</a>
         </div>
-        <form class="signup" action="#" data-signup>
-          <div class="row">
-            <label class="vh" for="cl-email">Email address</label>
-            <input id="cl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-            <button class="btn primary lg" type="submit">Get the letter</button>
-          </div>
-          <p class="done" role="status"><svg data-i="check"></svg>Check your inbox and confirm, and the next letter is yours.</p>
-          <div class="promise"><span>Once a month</span><span>Unsubscribe anytime</span><span>No tracking pixels</span></div>
-        </form>
+        <form class="lj" data-letter-join="changelog" novalidate><div class="lj-row"><label class="vh" for="lj-changelog">Email address</label><input id="lj-changelog" type="email" name="email" placeholder="you@example.com" autocomplete="email" required><button class="btn primary lg" type="submit">Get the letter</button></div><p class="lj-note" role="status" aria-live="polite"></p><p class="lj-fine">Once a month. No promotions. Unsubscribe in one click.</p></form>
       </section>
     </div>
   </div>
@@ -749,9 +740,6 @@
       }, { rootMargin: '-20% 0px -70% 0px' });
       document.querySelectorAll('.cl-entry').forEach(function (el) { io.observe(el); });
     }
-    document.querySelectorAll('[data-signup]').forEach(function (f) {
-      f.addEventListener('submit', function (e) { e.preventDefault(); if (f.checkValidity()) f.classList.add('sent'); });
-    });
   })();
 </script>
 </body>

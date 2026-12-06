@@ -62,7 +62,7 @@ create table if not exists public.redemptions (
 create table if not exists public.student_checks (
   user_id uuid primary key references auth.users on delete cascade,
   domain text,                         -- kept after the check
-  school_email text,                   -- deleted once verified
+  school_email text,                   -- kept with the account, for the yearly re-check and account security
   code_hash text, code_expires timestamptz, attempts int not null default 0,
   sent_at timestamptz,
   verified_at timestamptz, next_check timestamptz
