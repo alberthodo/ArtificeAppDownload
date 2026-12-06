@@ -94,16 +94,15 @@
   </footer>
   <div class="search-sheet" id="search" role="dialog" aria-label="Search">
     <div class="search-box">
-      <input type="search" placeholder="Search docs, changelog and questions" aria-label="Search">
+      <input type="search" placeholder="Search the docs" aria-label="Search">
       <div class="res">
         <div class="grp">Docs</div>
         <a href="docs-article.html" class="on">Connect an AI tool <span>Docs › Basics</span></a>
         <a href="docs-article.html">Add a folder <span>Docs › Basics</span></a>
         <a href="docs-article.html">What leaves your computer <span>Docs › Privacy</span></a>
         <div class="grp">Questions</div>
-        <a href="pricing.html#faq">What happens when my 14 days end? <span>Pricing</span></a>
         <a href="students.html">Who counts as a student? <span>Students</span></a>
-        <div class="grp">Changelog</div>
+        <div class="grp">What's new</div>
         <a href="changelog.html">0.1.8 · Reads Word, PDF, Excel and PowerPoint <span>November</span></a>
       </div>
     </div>

@@ -10,7 +10,7 @@ import Pricing from './pages/Pricing.jsx';
 import Student from './pages/Student.jsx';
 import Redeem from './pages/Redeem.jsx';
 import Checkout from './pages/Checkout.jsx';
-import DocsSearch from './lib/DocsSearch.jsx';
+import DocsSearch, { openSearch } from './lib/DocsSearch.jsx';
 
 const PAGES = {
   '/': { el: Home, title: 'Artifice', bare: true },
@@ -74,5 +74,18 @@ export function Footer() {
 }
 
 function NotFound() {
-  return <div className="narrow"><h1>Nothing here</h1><p className="sub">That page doesn’t exist. <Link to="/">Go home</Link>.</p></div>;
+  const mac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  return (
+    <div className="narrow nf">
+      <h1>This page doesn’t exist.</h1>
+      <p className="sub">The link may be old, or the address may have a typo. Search for what you were after, or start from one of these.</p>
+      <button type="button" className="docs-find nf-find" onClick={openSearch} aria-label="Search the docs">
+        <span>Search the docs</span><kbd>{mac ? '⌘K' : 'Ctrl K'}</kbd>
+      </button>
+      <nav className="nf-links" aria-label="Places to go">
+        <Link to="/download">Download</Link><Link to="/pricing">Pricing</Link><Link to="/docs">Docs</Link><Link to="/">Home</Link>
+      </nav>
+      <p className="nf-help">Followed a link that should work? Tell us at <a href="mailto:support@tryartifice.com">support@tryartifice.com</a>.</p>
+    </div>
+  );
 }

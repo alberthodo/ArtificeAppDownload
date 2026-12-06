@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Not found: that page isn't here | Artifice</title>
-<meta name="description" content="This page doesn't exist on tryartifice.com. Search the docs, changelog and questions, or go to Home, Docs or the Changelog.">
+<title>This page doesn't exist | Artifice</title>
+<meta name="description" content="This page doesn't exist on tryartifice.com. Search the docs, or go to Download, Pricing, Docs or Home.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/mark.svg?v=ti2" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="Artifice">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Not found: that page isn&#x27;t here">
-<meta property="og:description" content="This page doesn't exist on tryartifice.com. Search the docs, changelog and questions, or go to Home, Docs or the Changelog.">
+<meta property="og:title" content="This page doesn&#x27;t exist">
+<meta property="og:description" content="This page doesn't exist on tryartifice.com. Search the docs, or go to Download, Pricing, Docs or Home.">
 <meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,40 +22,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-  /* ---------- 404 ---------- */
-  .nf { min-height: calc(100vh - 68px); display: grid; place-items: center; padding: 96px 0 136px; text-align: center; }
-  .nf .label { display: block; }
-  .nf .h1 { margin: 16px auto 0; max-width: 16ch; }
-  .nf .lead { margin: 20px auto 0; max-width: 30em; }
-  .nf-search { width: min(520px, 100%); margin: 40px auto 0; display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 12px 0 18px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-m); color: var(--ink-3); font: 16px var(--sans); text-align: left; cursor: text; transition: border-color .16s var(--ease); }
-  .nf-search:hover { border-color: var(--ink-3); }
-  .nf-search svg { width: 18px; height: 18px; flex: none; }
-  .nf-search span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .nf-search kbd { flex: none; }
-  .nf-links { margin: 40px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; }
-  .nf-help { margin-top: 32px; font-size: 14px; color: var(--ink-3); }
+  /* ---------- 404: the address you followed, corrected in front of you ---------- */
+  .nf { padding-top: 128px; padding-bottom: 160px; min-height: calc(100vh - 68px); }
+  .nf .display { max-width: 11.5em; font-size: 64px; }
+  .nf .lead { max-width: 30em; }
+  .nf-addr { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: baseline; min-height: 1.3em; font: 500 26px/1.3 var(--mono); letter-spacing: -.02em; color: var(--ink-3); }
+  .nf-addr .path { color: var(--ink); transition: color .3s var(--ease); }
+  .nf-addr .path.bad { color: var(--ox); text-decoration: underline wavy color-mix(in srgb, var(--ox) 55%, transparent); text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+  .nf-addr .caret { width: 2px; height: 1.05em; margin-left: 2px; background: var(--ink); align-self: center; animation: nf-blink 1.05s steps(1) infinite; }
+  @keyframes nf-blink { 50% { opacity: 0; } }
+  .nf-act { margin-top: 28px; }
+  .nf-q { min-height: 1.5em; font-size: 18px; line-height: 1.5; color: var(--ink-2); opacity: 0; transform: translateY(6px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+  .nf-q b { color: var(--ink); font-weight: 600; }
+  .nf-act.on .nf-q { opacity: 1; transform: none; }
+  .nf-btns { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .nf-btns kbd { margin-left: 4px; }
+  .nf-btns [data-go] span { transition: opacity .25s var(--ease); }
+  .nf-btns [data-go].swap span { opacity: 0; }
+  .nf-cols { margin-top: 120px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .nf-cols a { display: grid; gap: 6px; padding-top: 20px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink-2); font-size: 15px; line-height: 1.5; transition: border-color .16s var(--ease); }
+  .nf-cols a b { color: var(--ink); font-size: 18px; font-weight: 600; letter-spacing: -.012em; }
+  .nf-cols a b::after { content: "→"; display: inline-block; margin-left: 6px; transition: transform .16s var(--ease); }
+  .nf-cols a:hover { border-top-color: var(--ink); }
+  .nf-cols a:hover b::after { transform: translateX(3px); }
+  .nf-help { margin-top: 56px; font-size: 14px; color: var(--ink-3); }
   .nf-help a { color: var(--ink-2); }
   @media (max-width: 860px) {
-    .nf { min-height: calc(100vh - 60px); padding: 72px 0 96px; }
-    .nf-search kbd { display: none; }
-    .nf-links { gap: 12px 24px; }
+    .nf { padding-top: 96px; padding-bottom: 104px; }
+    .nf .display { font-size: 42px; }
+    .nf-addr { margin-top: 40px; font-size: 19px; }
+    .nf-btns .btn { flex: 1 1 100%; }
+    .nf-btns kbd { display: none; }
+    .nf-cols { margin-top: 72px; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
   }
+  @media (prefers-reduced-motion: reduce) { .nf-q, .nf-btns [data-go] span { transition: none; } .nf-addr .caret { display: none; } }
 </style>
 </head>
 <body data-page="404">
 <main id="main">
-  <section class="nf">
+  <section class="page-head nf">
     <div class="container">
       <span class="label ox reveal">404</span>
-      <h1 class="h1 reveal d1">That page isn't on the shelf.</h1>
-      <p class="lead reveal d2">The link may be old, or the address may have a typo. Search for what you were after, or start from one of these.</p>
-      <button class="nf-search reveal d2" type="button" data-search aria-label="Search the site">
-        <svg data-i="search"></svg><span>Search docs, changelog and questions</span><kbd data-kbd>⌘K</kbd>
-      </button>
-      <nav class="nf-links reveal d3" aria-label="Places to go">
-        <a class="arrow" href="index.html">Home</a>
-        <a class="arrow" href="docs.html">Docs</a>
-        <a class="arrow" href="changelog.html">Changelog</a>
+      <h1 class="display reveal d1">This page doesn't exist.</h1>
+      <p class="lead reveal d2" data-lead>Nothing lives at this address. It may be an old link, or a typo.</p>
+      <div class="nf-addr reveal d2" aria-label="The address you followed"><span class="host">tryartifice.com/</span><span class="path" data-path></span><span class="caret" aria-hidden="true"></span></div>
+      <div class="nf-act reveal d3">
+        <p class="nf-q" aria-live="polite" data-q></p>
+        <div class="nf-btns">
+          <a class="btn primary lg" href="index.html" data-go><span>Go home</span></a>
+          <button class="btn lg" type="button" data-search>Search the docs <kbd data-kbd>⌘K</kbd></button>
+        </div>
+      </div>
+      <nav class="nf-cols reveal d3" aria-label="Places to go">
+        <a href="download.html"><b>Download</b><span>Artifice for Mac and Windows.</span></a>
+        <a href="pricing.html"><b>Pricing</b><span>Pro, the trial, and what it costs.</span></a>
+        <a href="docs.html"><b>Docs</b><span>How to use Artifice, step by step.</span></a>
+        <a href="index.html"><b>Home</b><span>Start from the beginning.</span></a>
       </nav>
       <p class="nf-help reveal d3">Followed a link that should work? Tell us at <a href="mailto:support@tryartifice.com">support@tryartifice.com</a>.</p>
     </div>
@@ -66,6 +88,91 @@
 <script src="assets/site.js"></script>
 <script>
   if (window.SITE && SITE.os === 'windows') document.querySelectorAll('[data-kbd]').forEach(k => { k.textContent = 'Ctrl K'; });
+
+  // 404: show the address that was followed and correct it to the closest page, letter by letter.
+  // On a real wrong address it corrects that address once. Opened as a page on its own (this design, or no
+  // address to read), it cycles through a few common typos to show what it does.
+  (function () {
+    const PAGES = [
+      ['download', 'download.html', 'Download', 'mac windows install get app'],
+      ['pricing', 'pricing.html', 'Pricing', 'price prices plans plan pro buy cost trial'],
+      ['students', 'students.html', 'Students', 'student school edu education'],
+      ['docs', 'docs.html', 'Docs', 'doc help guide guides manual'],
+      ['changelog', 'changelog.html', "What's new", 'whats-new release releases notes updates'],
+      ['letters', 'letters.html', 'Letters', 'letter blog news newsletter'],
+      ['about', 'about.html', 'About', 'company team contact us'],
+      ['why-artifice', 'why-artifice.html', 'Why Artifice', 'why features'],
+      ['how-we-count', 'how-we-count.html', 'How we count', 'benchmark benchmarks results numbers'],
+      ['privacy-and-data', 'privacy-and-data.html', 'Privacy and data', 'privacy data security'],
+      ['legal', 'legal.html', 'Terms and Privacy policy', 'terms tos legal policy'],
+      ['redeem', 'redeem.html', 'Redeem a code', 'code coupon promo gift'],
+      ['sign-in', 'sign-in.html', 'Sign in', 'login log-in signin account'],
+    ].map(p => ({ slug: p[0], href: p[1], t: p[2], k: [p[0]].concat(p[3].split(' ')) }));
+    const lev = (a, b) => {
+      const r = Array.from({ length: b.length + 1 }, (_, j) => j);
+      for (let i = 1; i <= a.length; i++) { let prev = r[0]; r[0] = i;
+        for (let j = 1; j <= b.length; j++) { const tmp = r[j]; r[j] = Math.min(r[j] + 1, r[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = tmp; } }
+      return r[b.length];
+    };
+    const words = s => s.toLowerCase().replace(/\.html?$/, '').split(/[\/\-_.\s]+/).filter(t => t.length > 1);
+    function closest(path) {
+      let best = null, score = 9;
+      for (const p of PAGES) for (const t of words(path)) for (const k of p.k) {
+        const s = t === k ? 0 : (t.length >= 3 && k.startsWith(t)) ? .12 : lev(t, k) / Math.max(t.length, k.length);
+        if (s < score) { score = s; best = p; }
+      }
+      return score <= .34 ? best : null;
+    }
+
+    const $ = s => document.querySelector(s);
+    const path = $('[data-path]'), q = $('[data-q]'), act = $('.nf-act'), go = $('[data-go]'), lead = $('[data-lead]');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    async function type(text, ms) { for (let i = path.textContent.length; i < text.length; i++) { path.textContent = text.slice(0, i + 1); await wait(ms); } }
+    async function erase(ms) { while (path.textContent.length) { path.textContent = path.textContent.slice(0, -1); await wait(ms); } }
+    function suggest(p) {
+      q.innerHTML = 'Did you mean <b></b>?'; q.querySelector('b').textContent = p.t;
+      go.classList.add('swap');
+      setTimeout(() => { go.href = p.href; go.querySelector('span').textContent = 'Go to ' + p.t; go.classList.remove('swap'); }, 180);
+      act.classList.add('on');
+    }
+    async function fix(bad, p) {
+      path.className = 'path bad'; path.textContent = bad;
+      if (calm) { path.className = 'path'; path.textContent = p.slug; suggest(p); return; }
+      await wait(1300);
+      path.className = 'path'; await erase(38);
+      await type(p.slug, 62);
+      suggest(p);
+    }
+
+    const asked = new URLSearchParams(location.search).get('path');
+    const here = asked || (/(^|\/)404(\.html)?$/.test(location.pathname) ? '' : location.pathname);
+    const shown = here.replace(/^\/+/, '').replace(/\.html$/, '');
+
+    if (shown) {                                   // a real wrong address: correct it once, if anything is close
+      const p = closest(shown);
+      if (p) { lead.textContent = 'Nothing lives at this address. It looks like a typo, or an old link.'; fix(shown, p); }
+      else path.textContent = shown;
+      return;
+    }
+
+    // no address to read: show what it does with a few common typos, one after another
+    const TYPOS = ['pricng', 'studnets', 'dowload', 'chnagelog', 'abot', 'leters', 'docz', 'redem'];
+    (async function cycle() {
+      for (let n = 0; ; n = (n + 1) % TYPOS.length) {
+        const bad = TYPOS[n], p = closest(bad);
+        if (n || path.textContent) {               // clear the last one, then type the next typo
+          act.classList.remove('on');
+          await erase(30);
+          path.className = 'path bad';
+          await type(bad, 70);
+        }
+        await fix(bad, p);
+        if (calm) return;
+        await wait(3200);
+      }
+    })();
+  })();
 </script>
 </body>
 </html>
