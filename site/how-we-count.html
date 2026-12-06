@@ -1,0 +1,288 @@
+<!-- Built from designs/website/how-we-count.html by scripts/port-designs.py. Edit the design, then run the script. -->
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we count: how Artifice measures what it saves | Artifice</title>
+<meta name="description" content="How Artifice measures savings: the same AI tool, model and tasks, with and without Artifice. 28% lower cost on code questions, 13% on documents with better answers, and nothing added while your AI writes code. What the number in the app means, and the limits.">
+<link rel="icon" href="/assets/mark.svg?v=ti2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ti2">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Artifice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How we count: how Artifice measures what it saves">
+<meta property="og:description" content="How Artifice measures savings: the same AI tool, model and tasks, with and without Artifice. 28% lower cost on code questions, 13% on documents with better answers, and nothing added while your AI writes code.">
+<meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artifice: get more out of your AI plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .hc-head .display { max-width: 11.5em; font-size: 64px; }
+
+  /* ---------- the three results ---------- */
+  .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .res { padding-top: 24px; border-top: 1px solid var(--line); }
+  .res .big { font-family: var(--display); font-size: 72px; line-height: 1; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .res h3 { margin-top: 18px; font-size: 22px; letter-spacing: -.015em; }
+  .res > p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .res dl { margin-top: 20px; display: grid; grid-template-columns: auto auto auto; gap: 6px 16px; font-size: 15px; align-items: baseline; }
+  .res dt { color: var(--ink-2); }
+  .res dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+  .res dd b { color: var(--ink); font-weight: 600; }
+  .res .hd { font-size: 12.5px; color: var(--ink-3); }
+  .res .src { margin-top: 16px; font-size: 13.5px; color: var(--ink-3); }
+
+  /* ---------- plain columns (how we test, limits) ---------- */
+  .cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 72px; }
+  .cols > div { padding-top: 24px; border-top: 1px solid var(--line); }
+  .cols h3 { font-size: 20px; letter-spacing: -.015em; }
+  .cols p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 32em; }
+
+  /* ---------- the three benchmarks, short ---------- */
+  .bench { display: grid; grid-template-columns: 4fr 8fr; gap: 72px; padding: 48px 0; border-top: 1px solid var(--line); }
+  .bench:last-child { border-bottom: 1px solid var(--line); }
+  .bench .meta { font-size: 15px; color: var(--ink-3); line-height: 1.7; }
+  .bench .meta b { display: block; font-family: var(--display); font-size: 26px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; color: var(--ink); margin-bottom: 10px; }
+  .bench p { font-size: 17px; line-height: 1.65; color: var(--ink-2); max-width: 36em; }
+  .bench p + p { margin-top: 14px; }
+  .bench p b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- the number in the app ---------- */
+  .inapp { display: grid; grid-template-columns: 6fr 5fr; gap: 72px; align-items: start; }
+  .inapp p { font-size: 17px; line-height: 1.65; color: var(--ink-2); max-width: 34em; }
+  .inapp p + p { margin-top: 14px; }
+  .sum { border-top: 1px solid var(--line); }
+  .sum div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; color: var(--ink-2); }
+  .sum div b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sum div.total { font-size: 17px; color: var(--ink); }
+  .sum .note { padding: 14px 0 0; border: 0; font-size: 14px; color: var(--ink-3); display: block; }
+
+  .ask { margin-top: 40px; font-size: 15.5px; color: var(--ink-3); }
+
+  /* spacing: the homepage's scale (P-051) */
+  .hc-head { padding-top: 128px; }
+  .section { padding-top: 208px; }
+  .section > .container > .head { margin-bottom: 72px; }
+  #results { padding-top: 104px; }   /* the results follow the head, like the homepage's hero and video */
+  .final { padding: 232px 0 208px; }
+  @media (max-width: 1080px) {
+    .hc-head { padding-top: 104px; }
+    .section { padding-top: 160px; }
+    #results { padding-top: 88px; }
+    .section > .container > .head { margin-bottom: 64px; }
+    .final { padding: 176px 0 160px; }
+    .bench, .inapp { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (max-width: 860px) {
+    .section { padding-top: 136px; }
+    .section > .container > .head { margin-bottom: 48px; }
+    .results, .cols { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 640px) {
+    .hc-head { padding-top: 64px; }
+    .hc-head .display { font-size: 42px; }
+    .section { padding-top: 112px; }
+    #results { padding-top: 64px; }
+    .final { padding: 120px 0 112px; }
+    .res .big { font-size: 60px; }
+    .bench { padding: 36px 0; }
+  }
+</style>
+</head>
+<body data-page="how-we-count">
+<main id="main">
+
+  <!-- ======================= HEAD ======================= -->
+  <section class="page-head hc-head">
+    <div class="container">
+      <span class="label reveal">How we count</span>
+      <h1 class="display reveal d1">How we measure what Artifice saves.</h1>
+      <p class="lead reveal d1">We run the same AI tool on the same tasks twice, once with Artifice and once without, and compare what each costs and how good the answers are. Including where it makes no difference.</p>
+    </div>
+  </section>
+
+  <!-- ======================= RESULTS ======================= -->
+  <section class="section" id="results">
+    <div class="container results">
+      <div class="res reveal">
+        <div class="big">−28%</div>
+        <h3>Questions about code</h3>
+        <p>Lower cost per question, with answers just as good.</p>
+        <dl>
+          <dt class="hd"></dt><dd class="hd">Without</dd><dd class="hd">With Artifice</dd>
+          <dt>Cost per question</dt><dd>$0.0698</dd><dd><b>$0.0504</b></dd>
+          <dt>Answer score, of 10</dt><dd>9.13</dd><dd><b>9.15</b></dd>
+          <dt>Steps to an answer</dt><dd>6.4</dd><dd><b>4.2</b></dd>
+          <dt>Time to an answer</dt><dd>23.4 s</dd><dd><b>14.7 s</b></dd>
+        </dl>
+        <p class="src">Artifice 0.1.7 · 144 questions</p>
+      </div>
+      <div class="res reveal d1">
+        <div class="big">−13%</div>
+        <h3>Folders of documents</h3>
+        <p>Lower cost per question, and clearly better answers.</p>
+        <dl>
+          <dt class="hd"></dt><dd class="hd">Without</dd><dd class="hd">With Artifice</dd>
+          <dt>Cost per question</dt><dd>$0.0484</dd><dd><b>$0.0422</b></dd>
+          <dt>Answer score, of 10</dt><dd>6.62</dd><dd><b>8.16</b></dd>
+          <dt>Steps to an answer</dt><dd>5.5</dd><dd><b>3.6</b></dd>
+        </dl>
+        <p class="src">Artifice 0.1.8 · 58 questions</p>
+      </div>
+      <div class="res reveal d2">
+        <div class="big">$0</div>
+        <h3>Added while your AI writes code</h3>
+        <p>When your AI is writing or changing code, Artifice steps aside. It never adds to the bill, so every saving above is a net saving.</p>
+        <dl>
+          <dt class="hd"></dt><dd class="hd">Without</dd><dd class="hd">With Artifice</dd>
+          <dt>Cost per task</dt><dd>$0.159</dd><dd><b>$0.159</b></dd>
+          <dt>Tasks solved</dt><dd></dd><dd><b>Just as many</b></dd>
+        </dl>
+        <p class="src">Artifice 0.1.6 · 50 tasks, 3 runs each</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HOW WE TEST ======================= -->
+  <section class="section" id="method">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">How we test</span>
+        <h2 class="h2">Same tool, same model, same tasks.</h2>
+        <p class="lead">The only difference between the two runs is whether Artifice is connected.</p>
+      </div>
+      <div class="cols">
+        <div class="reveal">
+          <h3>The same AI, both times</h3>
+          <p>Claude Code with Claude Sonnet 5.5, set up the same way in both runs. With Artifice, it's connected exactly as you'd connect it.</p>
+        </div>
+        <div class="reveal d1">
+          <h3>Every task, both ways</h3>
+          <p>Each question or task runs once without Artifice and once with it, on its own fresh copy of the project, and the two are compared.</p>
+        </div>
+        <div class="reveal">
+          <h3>Tested on what it wasn't tuned on</h3>
+          <p>The questions we used to improve Artifice are kept apart from the ones it's scored on.</p>
+        </div>
+        <div class="reveal d1">
+          <h3>Scored without knowing which run</h3>
+          <p>Answers are scored from 0 to 10 against a checked reference answer. A fix counts only if the project's own tests pass. Cost is at the model's list prices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= THE THREE BENCHMARKS ======================= -->
+  <section class="section" id="benchmarks">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">The tests</span>
+        <h2 class="h2">What we asked, and what we found.</h2>
+      </div>
+      <div class="bench reveal" id="questions">
+        <p class="meta"><b>Questions about code</b>October 28, 2026 · Artifice 0.1.7<br>144 questions on five projects, three of them open source</p>
+        <div>
+          <p>Questions the way people type them, such as how a feature works or where something is handled, each with a known answer.</p>
+          <p>With Artifice, each question cost <b>27.8% less</b>, took 4.2 steps instead of 6.4, and the answer arrived <b>37% sooner</b>: 14.7 seconds instead of 23.4, on average. It was cheaper on every project, by 20% to 37%. The answers scored the same. The version before, 0.1.6, saved 12%.</p>
+        </div>
+      </div>
+      <div class="bench reveal" id="documents">
+        <p class="meta"><b>Folders of documents</b>November 4, 2026 · Artifice 0.1.8<br>58 questions on a folder of 45 files</p>
+        <div>
+          <p>A folder like a company's shared drive: documents in every common format, long public PDFs, and real Word, Excel, PowerPoint and Outlook files.</p>
+          <p>With Artifice, answers scored <b>8.16 out of 10 instead of 6.62</b>, at 12.7% lower cost, in 3.6 steps instead of 5.5. Where it still answered poorly: questions whose answer is spread across a very long PDF.</p>
+        </div>
+      </div>
+      <div class="bench reveal" id="memory">
+        <p class="meta"><b>Out-of-date memories</b>October 15, 2026<br>58 memories whose files had changed</p>
+        <div>
+          <p>When a file that a memory depends on changes, Artifice marks the memory to check, so your AI doesn't repeat something that's no longer true.</p>
+          <p>In testing, it caught <b>56 of 58</b>.</p>
+        </div>
+      </div>
+      <div class="bench reveal" id="fixes">
+        <p class="meta"><b>Writing and changing code</b>October 2026 · Artifice 0.1.6<br>50 real GitHub issues, each run 3 times</p>
+        <div>
+          <p>Real bug reports from 43 open-source projects, each fix checked by the project's own tests. Finding the right place took the AI only a few steps, so nearly all the work was writing the change.</p>
+          <p>With Artifice, a fix <b>cost exactly the same</b>, and just as many were solved. Earlier versions cost 9% to 11% more, so we taught Artifice to step aside while your AI writes code. It now adds nothing there, and saves where it can: in understanding code, the questions above.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= THE NUMBER IN THE APP ======================= -->
+  <section class="section" id="in-the-app">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">In the app</span>
+        <h2 class="h2">What "tokens saved" in Activity means.</h2>
+      </div>
+      <div class="inapp">
+        <div class="reveal">
+          <p>The app can't rerun your question without Artifice to compare. So each question Artifice answers counts the saving we measured for an answered question, priced at your AI's prices.</p>
+          <p>That figure comes from a public set of questions about 15 popular open-source projects, where Artifice saved 3.8% per question with answers just as good. It's the smallest saving we've measured on questions, so the number in the app is cautious.</p>
+          <p>Requests to change code count nothing. It's an estimate of usage, not a bill: only tests like the ones above prove a saving.</p>
+        </div>
+        <div class="sum reveal d1">
+          <div><span>Saved per answered question</span><b>10,626 tokens</b></div>
+          <div><span>At Claude Sonnet 5.5's prices</span><b>about $0.003</b></div>
+          <div class="total"><span>20 questions in a month</span><b>about 213k tokens</b></div>
+          <p class="note">Somewhere between a small extra cost and about 442k tokens, from the test's margin of error. Counted in your AI's own tokens, which differ between models.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= LIMITS ======================= -->
+  <section class="section" id="limits">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">Limits</span>
+        <h2 class="h2">What these numbers don't show.</h2>
+      </div>
+      <div class="cols">
+        <div class="reveal">
+          <h3>One AI tool, so far</h3>
+          <p>Every test used Claude Code with Claude Sonnet 5.5. Cursor, Codex and the other tools work differently, and we haven't measured them yet.</p>
+        </div>
+        <div class="reveal d1">
+          <h3>Single tasks, not long sessions</h3>
+          <p>Each test is one question or one fix. Long sessions and repeated work on the same project weren't measured.</p>
+        </div>
+        <div class="reveal">
+          <h3>Our folders, not yours</h3>
+          <p>One folder of documents and a handful of projects. Yours will differ, and projects the AI already knows tend to show a smaller saving.</p>
+        </div>
+        <div class="reveal d1">
+          <h3>Small differences are noise</h3>
+          <p>Answer scores that differ by less than a point are within the margin of error. Artifice also works best in English for now.</p>
+        </div>
+      </div>
+      <p class="ask reveal">Each new result goes on this page and in What's new, including results that show no saving. Questions about the method? Write to <a href="mailto:info@tryartifice.com">info@tryartifice.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- ======================= FINAL ======================= -->
+  <section class="final">
+    <div class="container">
+      <h2 class="h1 reveal">See what it saves on your own work.</h2>
+      <p class="lead reveal d1">Activity shows every briefing and what it saved, counted the way this page describes.</p>
+      <div class="actions reveal d2">
+        <a class="btn primary lg" href="/download"><span data-dl-label>Download for Mac</span></a>
+      </div>
+      <div class="reassure reveal d2"><span>14 days free</span><span>No card needed</span><span>Free for students</span></div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/icons.js"></script>
+<script src="/assets/site.js"></script>
+<script type="module" src="/js/search.js"></script>
+<script type="module" src="/js/releases.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* Artifice design tokens: the "Ink" direction (planning/redesign/05-look-and-feel.md).
+   Every colour pair used for text meets WCAG contrast (body text at least 4.5:1). */
+:root {
+  --bg: #FAFAF9; --surface: #FFFFFF; --sunken: #F2F2F0; --selected: #E6E6E3; --line: #E5E5E2;
+  --ink: #1C1C1B; --ink2: #5A5A57; --ink3: #71716C; --on-ink: #FFFFFF;
+  --ox: #6B232A; --gold: #8F6416; --gold-fill: #F7ECD6; --ready: #3E7B4F;
+  --attn: #A65E12; --attn-band: #FBF0E2; --err: #B3261E;
+  --float: 0 2px 6px rgba(0,0,0,.06), 0 18px 48px rgba(0,0,0,.16);
+  --page: #FFFFFF; --page-ink: #1C1C1B; --backdrop: rgba(0,0,0,.28);
+  --graph-node: #8e8e8e; --graph-line: #d6d6d6; --graph-text: #2e2e2e;
+  --graph-code: #6E6A86; --graph-doc: #5B6B82; --graph-file: #9a9a9a; --graph-note: #8F6416; --graph-chunk: #c4c4c4;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 224px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18181A; --surface: #202022; --sunken: #1D1D1F; --selected: #323234; --line: #333335;
+    --ink: #ECECEA; --ink2: #AEAEAA; --ink3: #8C8C88; --on-ink: #18181A;
+    --ox: #E39AA0; --gold: #E6B04A; --gold-fill: #3A3020; --ready: #7FBF8E;
+    --attn: #E9A25B; --attn-band: #33271B; --err: #F08A80;
+    --float: 0 2px 6px rgba(0,0,0,.4), 0 18px 48px rgba(0,0,0,.55); --backdrop: rgba(0,0,0,.5);
+    --graph-node: #c9c9c9; --graph-line: #383838; --graph-text: #dadada;
+    --graph-code: #a6a2c4; --graph-doc: #9aa9c2; --graph-file: #9d9d9d; --graph-note: #E6B04A; --graph-chunk: #5c5c5c;
+    color-scheme: dark;
+  }
+}

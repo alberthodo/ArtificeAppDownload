@@ -3,19 +3,17 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Artifice website: home, downloads, sign-in, docs. Built by Vite, hosted on Vercel.",
+  "description": "Artifice website: the approved designs (designs/website) as pages, plus sign-in, payment and docs. Built by Vite, hosted on Vercel.",
   "scripts": {
+    "port": "python3 scripts/port-designs.py",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "marked": "18.1.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "marked": "18.1.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "6.1.2",
     "vite": "8.3.5"
   },
   "engines": {

@@ -1,0 +1,230 @@
+<!-- Built from designs/website/docs.html by scripts/port-designs.py. Edit the design, then run the script. -->
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs: set up Artifice and connect your AI tools | Artifice</title>
+<meta name="description" content="How to install Artifice, add a folder, and connect Claude Code, Cursor, Codex or any MCP app. Plus every command, setting and MCP tool, for developers.">
+<link rel="icon" href="/assets/mark.svg?v=ti2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ti2">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Artifice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Docs: set up Artifice and connect your AI tools">
+<meta property="og:description" content="How to install Artifice, add a folder, and connect Claude Code, Cursor, Codex or any MCP app. Plus every command, setting and MCP tool, for developers.">
+<meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artifice: get more out of your AI plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* ---------- docs home: head and search ---------- */
+  .docs-head .display { max-width: 11.5em; font-size: 64px; }   /* the Why and Pricing pages' title */
+  .docs-head .lead { margin-top: 20px; max-width: 33em; }
+  .docs-find { margin-top: 36px; width: 100%; max-width: 560px; height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-s); color: var(--ink-3); font: 16px var(--sans); text-align: left; cursor: text; transition: border-color .16s var(--ease), box-shadow .16s var(--ease); }
+  .docs-find:hover { border-color: var(--ink-3); box-shadow: var(--shadow-m); }
+  .docs-find svg { width: 18px; height: 18px; flex: none; }
+  .docs-find .ph { flex: 1; }
+  .docs-find kbd { flex: none; }
+  .docs-find-hint { margin-top: 12px; }
+
+  /* ---------- start paths ---------- */
+  .paths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  /* the homepage bentos' cards: hairline, 12px corners, 16px apart */
+  .path { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); display: flex; flex-direction: column; padding: 24px 22px 22px; text-decoration: none; color: var(--ink); transition: border-color .16s var(--ease), box-shadow .16s var(--ease), transform .16s var(--ease); }
+  .path:hover { border-color: var(--line-2); box-shadow: var(--shadow-m); }
+  .path:hover .go::after { transform: translateX(3px); }
+  .path h3 { font-size: 17px; line-height: 1.35; margin-top: 0; letter-spacing: -0.008em; }
+  .path p { font-size: 14.5px; line-height: 1.55; color: var(--ink-3); margin-top: 6px; flex: 1; }
+  .path .go { margin-top: 18px; font-size: 14px; font-weight: 500; display: inline-flex; gap: 6px; }
+  .path .go::after { content: "→"; transition: transform .16s var(--ease); }
+
+  /* ---------- contents, grouped like the docs folder ---------- */
+  .contents { border-top: 1px solid var(--line); }
+  .cgroup { display: grid; grid-template-columns: 3fr 9fr; gap: 48px; padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .cgroup-h h3 { font-size: 19px; letter-spacing: -0.01em; }
+  .cgroup-h p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: var(--ink-3); max-width: 24ch; }
+  .cgroup-h .count { margin-top: 14px; display: inline-block; }
+  .clist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 40px; }
+  .clist a { display: block; padding: 10px 12px; margin: 0 -12px; border-radius: 10px; text-decoration: none; transition: background .16s var(--ease); }
+  .clist a:hover { background: var(--sunken); }
+  .clist b { display: block; font-weight: 500; font-size: 16px; line-height: 1.4; color: var(--ink); }
+  .clist span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+  .clist code { font-size: 12.5px; }
+
+  /* ---------- help ---------- */
+  .help-line { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 15px; color: var(--ink-2); }
+  .help-line svg { width: 17px; height: 17px; color: var(--ink-3); }
+  .help-line .q { display: inline-flex; align-items: center; gap: 10px; }
+
+  @media (max-width: 1080px) {
+    .paths { grid-template-columns: 1fr 1fr; }
+    .cgroup { grid-template-columns: 1fr; gap: 20px; }
+    .cgroup-h p { max-width: 44em; }
+  }
+  @media (max-width: 860px) {
+    .docs-find { height: 50px; }
+    .docs-find kbd { display: none; }
+    .paths { grid-template-columns: 1fr; gap: 12px; }
+    .path { padding: 20px; }
+      .path .go { margin-top: 10px; }
+    .clist { grid-template-columns: 1fr; }
+    .cgroup { padding: 32px 0; }
+  }
+
+  /* developer pages: folded away; they slide open on hover (computers) or with the button (phones, keyboards) */
+  .dev-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .9s cubic-bezier(.25,.8,.25,1); }
+  .dev-more > div { overflow: hidden; min-height: 0; }
+  .dev-more .clist { opacity: 0; transform: translateY(-6px); transition: opacity .7s ease .15s, transform .8s cubic-bezier(.25,.8,.25,1) .15s; }
+  .cgroup.dev.all .dev-more { grid-template-rows: 1fr; }
+  .cgroup.dev.all .dev-more .clist { opacity: 1; transform: none; }
+  .dev-all { padding: 0; border: 0; background: none; font: 500 15px/1.4 var(--sans); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: opacity .3s, color .2s; }
+  .dev-all:hover { color: var(--ink); }
+  .dev-all::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
+  .cgroup.dev.all .dev-all { opacity: 0; pointer-events: none; height: 0; overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .dev-more, .dev-more .clist { transition: none; } }
+
+  /* spacing: the homepage's scale (P-051) — top 128 / 104 / 64 · heading to content 72 / 64 / 48 · sections 208 / 160 / 136 / 112 */
+  .page-head.docs-head { padding-top: 128px; }
+  .start { padding-top: 72px; }
+  .section { padding-top: 208px; }
+  @media (max-width: 1080px) { .page-head.docs-head { padding-top: 104px; } .start { padding-top: 64px; } .section { padding-top: 160px; } }
+  @media (max-width: 860px) { .section { padding-top: 136px; } .docs-head .display { font-size: 42px; } }
+  @media (max-width: 640px) { .page-head.docs-head { padding-top: 64px; } .start { padding-top: 48px; } .section { padding-top: 112px; } }
+</style>
+</head>
+<body data-page="docs">
+<main id="main">
+
+  <!-- ======================= HEAD (the Why and Pricing pages' head: label, 64px title) ======================= -->
+  <section class="page-head docs-head">
+    <div class="container">
+      <span class="label reveal">For you and your team</span>
+      <h1 class="display reveal d1">Set up Artifice and put it to work.</h1>
+      <p class="lead reveal d2">Add a folder, connect your AI, and see exactly what it was given.</p>
+      <button class="docs-find reveal d3" type="button" data-search aria-label="Search the docs">
+        <svg data-i="search"></svg><span class="ph">Search the docs</span><kbd data-os-show="mac other phone">⌘K</kbd><kbd data-os-show="windows" hidden>Ctrl K</kbd>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================= START HERE: the two sides of Artifice ======================= -->
+  <section class="start">
+    <div class="container">
+      <h2 class="vh">Start here</h2>
+      <div class="paths">
+        <a class="path reveal" href="/docs/getting-started" data-doc="getting-started">
+          <h3>Get started</h3>
+          <p>Download Artifice, sign in, add a folder and connect your AI.</p>
+          <span class="go">Getting started</span>
+        </a>
+        <a class="path reveal d1" href="/docs/ai-tools" data-doc="ai-tools">
+          <h3>Connect your AI tools</h3>
+          <p>Claude, Cursor, Codex, GitHub Copilot, Windsurf, Gemini CLI or any MCP app. Once, for every project.</p>
+          <span class="go">Connecting AI tools</span>
+        </a>
+        <a class="path reveal d2" href="/docs/memory-and-playbooks" data-doc="memory-and-playbooks">
+          <h3>Memory and playbooks</h3>
+          <p>Facts and decisions your AI keeps, and step-by-step work it can follow.</p>
+          <span class="go">Memory and playbooks</span>
+        </a>
+        <a class="path reveal d3" href="/privacy-and-data">
+          <h3>Privacy and data</h3>
+          <p>What stays on your computer, what Artifice sends, and how to turn usage numbers off.</p>
+          <span class="go">Privacy and data</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTENTS: for users first; developer pages folded away ======================= -->
+  <section class="section end">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">Contents</span>
+        <h2 class="h2">Find what you need.</h2>
+        <p class="lead">New to Artifice? Start with Getting started.</p>
+      </div>
+
+      <div class="contents">
+
+        <div class="cgroup reveal" id="basics">
+          <div class="cgroup-h">
+            <h3>Basics</h3>
+            <p>Setting up, and the places in the app.</p>
+            <span class="tag count">4 pages</span>
+          </div>
+          <ul class="clist">
+            <li><a href="/docs/getting-started" data-doc="getting-started"><b>Getting started</b><span>Download Artifice, sign in, add a folder, connect your AI, and ask your first question.</span></a></li>
+            <li><a href="/docs/the-app" data-doc="the-app"><b>The app</b><span>Every place in the app, and what each one is for.</span></a></li>
+            <li><a href="/docs/projects" data-doc="projects"><b>Projects</b><span>Adding folders, working with several projects, and removing one.</span></a></li>
+            <li><a href="/docs/ai-tools" data-doc="ai-tools"><b>Connecting AI tools</b><span>Connect each AI tool once, and it works in every project you add.</span></a></li>
+          </ul>
+        </div>
+
+        <div class="cgroup reveal" id="guides">
+          <div class="cgroup-h">
+            <h3>Guides</h3>
+            <p>Doing one thing, start to finish.</p>
+            <span class="tag count">3 pages</span>
+          </div>
+          <ul class="clist">
+            <li><a href="/docs/memory-and-playbooks" data-doc="memory-and-playbooks"><b>Memory and playbooks</b><span>Facts and decisions your AI keeps, and step-by-step work it can follow.</span></a></li>
+            <li><a href="/docs/updates-and-uninstalling" data-doc="updates-and-uninstalling"><b>Updates and uninstalling</b><span>How updates arrive, and removing Artifice cleanly.</span></a></li>
+            <li><a href="/docs/troubleshooting" data-doc="troubleshooting"><b>Troubleshooting</b><span>Common messages, and what to do about them.</span></a></li>
+          </ul>
+        </div>
+
+        <div class="cgroup reveal" id="more">
+          <div class="cgroup-h">
+            <h3>Account and more</h3>
+            <p>Your plan, your data, and how we count.</p>
+            <span class="tag count">5 pages</span>
+          </div>
+          <ul class="clist">
+            <li><a href="/docs/account" data-doc="account"><b>Your account</b><span>Signing in, your plan, and your computers.</span></a></li>
+            <li><a href="/docs/privacy-and-data" data-doc="privacy-and-data"><b>Privacy and your data</b><span>What stays on your computer, and what Artifice sends.</span></a></li>
+            <li><a href="/how-we-count"><b>How savings are counted</b><span>What the savings numbers mean, and what they don't.</span></a></li>
+            <li><a href="/changelog"><b>Changelog</b><span>Every release, and what changed in it.</span></a></li>
+            <li><a href="/pricing#faq"><b>Pricing questions</b><span>The trial, paying, cancelling and students.</span></a></li>
+          </ul>
+        </div>
+
+        <div class="cgroup dev reveal" id="developers">
+          <div class="cgroup-h">
+            <h3>For developers</h3>
+            <p>Artifice from a terminal, for scripts, servers and AI agents.</p>
+            <span class="tag count">2 pages</span>
+          </div>
+          <div class="dev-body">
+            <div class="dev-more" id="dev-more"><div>
+          <ul class="clist">
+            <li><a href="/docs/cli" data-doc="cli"><b>Command line</b><span>Everything in the app, from a terminal: projects, AI tools, briefings, memories and playbooks.</span></a></li>
+            <li><a href="/docs/cli-reference" data-doc="cli-reference"><b>Command reference</b><span>Every command and option.</span></a></li>
+          </ul>
+            </div></div>
+            <button type="button" class="dev-all" aria-expanded="false" aria-controls="dev-more">Show the 2 developer pages</button>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="help-line reveal">
+        <span class="q"><svg data-i="help"></svg>Can't find what you need? Write to <a href="mailto:support@tryartifice.com">support@tryartifice.com</a>.</span>
+        <a class="arrow" href="/docs/troubleshooting" data-doc="troubleshooting">Troubleshooting</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/icons.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/pages/docs.js"></script>
+<script type="module" src="/js/search.js"></script>
+<script type="module" src="/js/releases.js"></script>
+</body>
+</html>

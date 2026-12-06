@@ -1,0 +1,203 @@
+<!-- Built from designs/website/redeem.html by scripts/port-designs.py. Edit the design, then run the script. -->
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redeem a code: free time on Artifice Pro | Artifice</title>
+<meta name="description" content="Got an Artifice code? See what it gives you, then open it in Artifice with one click. Codes give free time on everything in Pro.">
+<link rel="icon" href="/assets/mark.svg?v=ti2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ti2">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Artifice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redeem your Artifice code">
+<meta property="og:description" content="See what your code gives you, then open it in Artifice with one click.">
+<meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artifice: get more out of your AI plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* ---------- head: the code, what it gives, and one button ---------- */
+  .rd-head .container { display: grid; grid-template-columns: 6fr 6fr; gap: 64px; align-items: center; }
+  .rd-head .container > div:first-child { align-self: start; }
+  .rd-head .display { max-width: 11.5em; font-size: 64px; }
+
+  .the-code { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .the-code b { font: 600 30px var(--mono); letter-spacing: .06em; color: var(--ink); }
+  .the-code .copy-code { padding: 0; border: 0; background: none; font: 500 14.5px var(--sans); color: var(--ink-2); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+  .the-code .copy-code:hover { color: var(--ink); text-decoration-color: currentColor; }
+  .status { margin-top: 10px; font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+  .status:empty { display: none; }
+  /* the good news arrives with a small lift, once */
+  .status.ok { animation: rd-in .6s var(--fade) both; }
+  @keyframes rd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .status b { color: var(--ink); font-weight: 600; }
+  .status.bad { color: var(--ox, #6B232A); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .status.bad { color: #D07A82; } }
+  :root[data-theme="dark"] .status.bad { color: #D07A82; }
+
+  .rd-go { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .rd-fine { margin-top: 16px; font-size: 14.5px; color: var(--ink-3); max-width: 34em; }
+  .rd-hint { display: none; margin-top: 18px; font-size: 15px; line-height: 1.55; color: var(--ink-2); max-width: 34em; }
+  .rd-hint.on { display: block; }
+  .rd-other { display: block; margin-top: 20px; padding: 0; border: 0; background: none; font: 500 14.5px var(--sans); color: var(--ink-2); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+  .rd-other:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+  /* no code in the link yet: type it */
+  .rd-type { margin-top: 32px; display: grid; gap: 10px; max-width: 480px; }
+  .rd-type .row { display: flex; gap: 10px; }
+  .rd-type input { flex: 1; min-width: 0; height: 50px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); font: 500 17px var(--mono); letter-spacing: .05em; text-transform: uppercase; box-shadow: var(--shadow-s); }
+  .rd-type input::placeholder { color: var(--ink-3); text-transform: none; letter-spacing: .05em; }
+  .rd-type .err { font-size: 14.5px; color: var(--ox, #6B232A); min-height: 0; }
+  .rd-type .err:empty { display: none; }
+  [hidden] { display: none !important; }
+
+  /* the app's code sheet, with this code in it, on a photo */
+  .rd-stage { position: relative; min-height: 420px; border-radius: 12px; overflow: hidden; isolation: isolate; background: #0c0a10; display: grid; place-items: center; padding: 32px; }
+  .rd-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/assets/wallpaper-shinjuku-lanterns.jpg") center / cover no-repeat; filter: saturate(.9) brightness(.85); }
+  .ash { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-l, var(--shadow-m)); padding: 22px 24px 18px; font: 13px/1.5 var(--sans); color: var(--ink); }
+  .ash .h { font-size: 16.5px; line-height: 24px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.008em; }
+  .ash .sub { font-size: 13px; line-height: 1.55; color: var(--ink-2); margin: 0 0 14px; }
+  .ash .in { display: block; min-height: 34px; border-bottom: 1px solid var(--ink-3); padding: 6px 0; font: 15px var(--mono); letter-spacing: .08em; }
+  .ash .in.typing::after { content: ""; display: inline-block; width: 1px; height: 1.05em; background: currentColor; vertical-align: -2px; margin-left: 1px; animation: rd-blink 1.1s steps(1) infinite; }
+  .ash .in.empty { color: var(--ink-3); }
+  @keyframes rd-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .status.ok { animation: none; } .ash .in.typing::after { animation: none; } }
+  .ash .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+  .ash .b { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px; font-size: 12.5px; font-weight: 500; background: var(--surface); }
+  .ash .b.primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+  .stage-cap { margin-top: 12px; font-size: 14px; color: var(--ink-3); }
+
+  /* ---------- the small print: three plain columns ---------- */
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .rules > div { padding-top: 24px; border-top: 1px solid var(--line); }
+  .rules h3 { font-size: 20px; letter-spacing: -.015em; }
+  .rules p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .rules code { font-size: 14px; }
+  .term { margin-top: 40px; font-size: 15px; color: var(--ink-3); }
+  .term code { font-size: 14px; color: var(--ink-2); }
+
+  /* spacing: the homepage's scale (P-051) */
+  .rd-head { padding-top: 128px; }
+  .section.end { padding-top: 208px; padding-bottom: 208px; }
+  .section > .container > .head { margin-bottom: 72px; }
+  @media (max-width: 1080px) {
+    .rd-head { padding-top: 104px; }
+    .rd-head .container { grid-template-columns: 1fr; gap: 56px; }
+    .section.end { padding-top: 160px; padding-bottom: 160px; }
+    .section > .container > .head { margin-bottom: 64px; }
+  }
+  @media (max-width: 860px) {
+    .section.end { padding-top: 136px; padding-bottom: 136px; }
+    .section > .container > .head { margin-bottom: 48px; }
+    .rules { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .rd-head { padding-top: 64px; }
+    .rd-head .display { font-size: 42px; }
+    .the-code b { font-size: 22px; }
+    .rd-go .btn.lg { flex: 1 1 100%; }
+    .rd-type .row { flex-direction: column; }
+    .rd-stage { min-height: 300px; padding: 16px; }
+    .section.end { padding-top: 112px; padding-bottom: 112px; }
+  }
+</style>
+</head>
+<body data-page="redeem">
+<main id="main">
+
+  <!-- ======================= HEAD ======================= -->
+  <section class="page-head rd-head">
+    <div class="container">
+      <div>
+        <span class="label reveal">Redeem a code</span>
+        <h1 class="display reveal d1" id="rd-title">Have an Artifice code?</h1>
+        <p class="lead reveal d1" id="rd-lead">Type your code to see what it gives. Then open it in Artifice with one click.</p>
+
+        <!-- a code from the link -->
+        <div id="rd-has" hidden>
+          <div class="the-code"><b id="rd-code">ARTF-XXXX-XXXX</b><button class="copy-code" type="button" id="rd-copy">Copy</button></div>
+          <p class="status" id="rd-status" role="status" aria-live="polite"></p>
+          <!-- on a computer: one click into the app -->
+          <div id="rd-desk">
+            <div class="rd-go">
+              <a class="btn primary lg" id="rd-open" href="#">Open in Artifice</a>
+              <a class="arrow" href="/download">Don't have Artifice yet? Download it</a>
+            </div>
+            <p class="rd-hint" id="rd-hint" role="status">Artifice didn't open? Download it, sign in, then come back here and press Open in Artifice again. Or paste the code in <b>Account › Plan › Have a code?</b></p>
+          </div>
+          <!-- on a phone: Artifice runs on a computer, so send the code there -->
+          <div id="rd-phone" hidden>
+            <div class="rd-go">
+              <a class="btn primary lg" id="rd-mail" href="#">Email it to yourself</a>
+              <button class="btn lg" type="button" id="rd-copylink">Copy the link</button>
+            </div>
+            <p class="rd-fine">Open the link on your Mac or PC, and Artifice is one click away.</p>
+          </div>
+          <button class="rd-other" type="button" id="rd-other">Use a different code</button>
+        </div>
+
+        <!-- no code yet, a different one, or a typo to fix -->
+        <form class="rd-type reveal d2" id="rd-type" novalidate>
+          <label class="vh" for="rd-in">Your code</label>
+          <div class="row">
+            <input id="rd-in" placeholder="ARTF-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-describedby="rd-err">
+            <button class="btn primary lg" type="submit">Check this code</button>
+          </div>
+          <p class="err" id="rd-err" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="reveal d2" aria-hidden="true">
+        <div class="rd-stage">
+          <div class="ash">
+            <div class="h">Redeem a code</div>
+            <p class="sub">Codes come from the Artifice team: for testers, partners, events and classes.</p>
+            <span class="in empty" id="rd-sheet">ARTF-XXXX-XXXX</span>
+            <div class="acts"><span class="b">Cancel</span><span class="b primary">Redeem</span></div>
+          </div>
+        </div>
+        <p class="stage-cap">What opens in Artifice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= THE SMALL PRINT ======================= -->
+  <section class="section end">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">How codes work</span>
+        <h2 class="h2">The small print, kept small.</h2>
+      </div>
+      <div class="rules">
+        <div class="reveal">
+          <h3>It starts when you redeem</h3>
+          <p>Free time begins the moment you press Redeem, and adds to any free time you already have.</p>
+        </div>
+        <div class="reveal d1">
+          <h3>Once per account</h3>
+          <p>Each code works once for an account, on every computer signed in to it.</p>
+        </div>
+        <div class="reveal d2">
+          <h3>Already on Pro?</h3>
+          <p>Write to <a href="mailto:support@tryartifice.com">support@tryartifice.com</a> and we'll turn the code into a credit.</p>
+        </div>
+      </div>
+      <p class="term reveal">In a terminal instead: <code>artifice plan code <span id="rd-term">ARTF-…</span></code></p>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/icons.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/pages/redeem.js"></script>
+<script type="module" src="/js/search.js"></script>
+<script type="module" src="/js/releases.js"></script>
+</body>
+</html>

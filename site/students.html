@@ -1,0 +1,401 @@
+<!-- Built from designs/website/students.html by scripts/port-designs.py. Edit the design, then run the script. -->
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Students: Artifice free while you study | Artifice</title>
+<meta name="description" content="Artifice is free for verified students: everything in Pro, for coursework, research and personal projects. Check your school email with a 6-digit code in the app, once a year.">
+<link rel="icon" href="/assets/mark.svg?v=ti2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ti2">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Artifice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Students: Artifice free while you study">
+<meta property="og:description" content="Artifice is free for verified students: everything in Pro, for coursework, research and personal projects. Check your school email with a 6-digit code in the app, once a year.">
+<meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artifice: get more out of your AI plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/product.css">
+<link rel="stylesheet" href="/assets/walk.css">
+<style>
+  :root { --card-r: 12px; }   /* the homepage bentos' and Why cards' corners */
+
+  /* ---------- head: the shared page head, with the strokes beside it ---------- */
+  .stu-head .container { display: grid; grid-template-columns: 6fr 6fr; gap: 48px; align-items: center; }
+  .stu-head .container > div:first-child { align-self: start; }
+  .stu-head .display { max-width: 11.5em; font-size: 64px; }
+  .stu-head .actions { margin-top: 40px; gap: 12px 28px; align-items: center; }
+  .stu-head .fine { margin-top: 18px; font-size: 14px; color: var(--ink-3); }
+  /* room for every idea: the homepage's strokes, turning from form to form (/assets/ideas.js) */
+  .stm-vis { --stm-a: #6B232A; --stm-b: var(--gold); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stm-vis { --stm-a: #B8505A; } }
+  :root[data-theme="dark"] .stm-vis { --stm-a: #B8505A; }
+  .stm { display: grid; justify-items: center; gap: 28px; }
+  .stm-art { display: block; width: 100%; max-width: 400px; height: auto; overflow: visible; }
+  .stm-art path { fill: none; stroke-width: 1.35; stroke-linecap: round; stroke: color-mix(in srgb, var(--stm-b) var(--m), var(--stm-a)); }
+  /* "Free to imagine.": the words stay, the verb melts into the next one */
+  .stm-line { display: grid; grid-template-columns: 1fr 1fr; column-gap: .3em; width: 100%; max-width: 480px; font-family: var(--display); font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -.024em; color: var(--ink); }
+  .stm-line > span:first-child { justify-self: end; }
+  .stm-morph { justify-self: start; display: grid; color: var(--stm-a); }
+  .stm-morph.melting { filter: url(#stm-threshold) blur(.25px); }
+  .stm-morph > span { grid-area: 1 / 1; white-space: nowrap; }
+  .stm-morph .ma { opacity: 0; }
+
+  /* ---------- cards in the homepage bento's style ---------- */
+  .cards.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { display: flex; flex-direction: column; padding: 32px; border: 1px solid var(--line); border-radius: var(--card-r); background: var(--surface); box-shadow: var(--shadow-s); }
+  .card h3 { font-size: 18px; letter-spacing: -0.01em; }
+  .card p { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); line-height: 1.6; }
+  .card code { font-size: 13px; }
+  .head .arrow { margin-top: 20px; font-size: 15px; }
+  .sub-h { margin: 96px 0 40px; font-size: 22px; letter-spacing: -0.015em; scroll-margin-top: 120px; }
+  @media (max-width: 860px) { .sub-h { margin: 72px 0 28px; } }
+
+  /* small pieces of the app and of an AI's answer, drawn as they look (no icons) */
+  .mk { width: 100%; max-width: 340px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-m); padding: 18px 20px; font: 13.5px/1.5 var(--sans); color: var(--ink); text-align: left; }
+  .mk-t { font-size: 14.5px; font-weight: 600; letter-spacing: -.005em; margin-bottom: 8px; }
+  .mk-row { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .mk-row b { font-weight: 500; min-width: 0; }
+  .mk-row span { margin-left: auto; color: var(--ink-3); font-size: 12.5px; text-align: right; }
+  .mk-mem .mk-row { flex-direction: column; gap: 2px; align-items: flex-start; }
+  .mk-mem .mk-row span { margin-left: 0; text-align: left; color: var(--ink-2); font-size: 13px; }
+  .mk-mem .mk-row b { font-size: 11.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+  .mk-q { justify-self: end; margin-left: auto; width: fit-content; max-width: 85%; padding: 8px 12px; border-radius: 12px; background: var(--sunken); font-size: 13px; color: var(--ink-2); }
+  .mk-ans { display: grid; gap: 10px; }
+  .mk-say { font-family: var(--serif, Georgia, serif); font-size: 15px; line-height: 1.5; }
+  .mk-say sup { font-family: var(--sans); font-size: 10px; color: var(--ox, #6B232A); margin-left: 2px; }
+  .mk-src { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 12px; color: var(--ink-2); }
+  .mk-src em { font-style: normal; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--on-ink); font-size: 10px; }
+  .mk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); align-self: center; flex: none; }
+  .mk-dot.claude { background: #D97757; }
+  .mk-tools .mk-row { align-items: center; }
+  .mk-on { margin-left: auto; color: var(--ready) !important; font-size: 12px; }
+  .mk-btn { margin-left: auto; padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 7px; font-size: 12px; color: var(--ink) !important; }
+  .st-fine { margin-top: 24px; font-size: 14.5px; color: var(--ink-3); }
+
+  /* ---------- for everything you make: a student bento (UX Review P-058C) ---------- */
+  .make { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .make-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--card-r); background: var(--surface); box-shadow: var(--shadow-s); overflow: hidden; }
+  .make-card.wide { grid-column: span 2; flex-direction: row; }
+  .make-vis { position: relative; display: grid; place-items: center; padding: 32px 28px; min-height: 240px; background: var(--sunken); isolation: isolate; }
+  .make-vis.photo { background: #0c0a10; }
+  .make-vis.photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: center / cover no-repeat; filter: saturate(.9) brightness(.85); }
+  .make-vis.p1::before { background-image: url("/assets/wallpaper-quiet-shopping-lane.jpg"); }
+  .make-vis.p2::before { background-image: url("/assets/wallpaper-kyoto-wooden-street.jpg"); }
+  .make-card.wide .make-vis { flex: 1.1; }
+  .make-t { padding: 28px 30px 30px; display: flex; flex-direction: column; justify-content: center; }
+  .make-card.wide .make-t { flex: 1; }
+  .make-t h3 { font-size: 21px; letter-spacing: -.015em; }
+  .make-t p { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); line-height: 1.6; }
+  .make .mk { max-width: 320px; }
+  @media (max-width: 1080px) { .make { grid-template-columns: 1fr 1fr; } .make-card.wide { grid-column: 1 / -1; } }
+  @media (max-width: 760px) { .make { grid-template-columns: 1fr; } .make-card.wide { flex-direction: column; } .make-vis { min-height: 200px; padding: 24px 16px; } .make-t { padding: 22px 22px 24px; } }
+
+  /* ---------- the check: the app's sheets, as the app draws them ---------- */
+  .ash { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-l, var(--shadow-m)); padding: 22px 24px 18px; font: 13px/1.5 var(--sans); color: var(--ink); text-align: left; }
+  .ash .h { font-size: 16.5px; line-height: 24px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.008em; }
+  .ash .sub { font-size: 13px; line-height: 1.55; color: var(--ink-2); margin: 0 0 14px; }
+  .ash .in { display: block; min-height: 34px; border-bottom: 1px solid var(--ink-3); padding: 6px 0; font-size: 15px; color: var(--ink); }
+  .ash .in.mono { font-family: var(--mono); letter-spacing: .18em; }
+  .ash .q { font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+  .ash .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+  .ash .b { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px; font-size: 12.5px; font-weight: 500; background: var(--surface); }
+  .ash .b.primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+  /* the plan chooser */
+  .pick { display: grid; gap: 8px; margin-top: 14px; }
+  .pick > div { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; font-size: 13px; }
+  .pick b { font-weight: 600; }
+  .pick span { color: var(--ink-3); font-size: 12px; }
+  .pick .mi-btn { margin-left: auto; height: 26px; font-size: 12px; padding: 0 10px; }
+  .pick .stu { border-color: var(--ink-3); }
+  /* the last frame: the code, then "You're all set" */
+  .fr-stack { display: grid; justify-items: center; gap: 14px; width: 100%; }
+  .toast-demo { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--on-ink); padding: 9px 14px; border-radius: 9px; font-size: 13px; box-shadow: var(--shadow-m); }
+  .toast-demo svg { width: 14px; height: 14px; color: var(--ready); }
+  .walk-stage::before { background-image: url("/assets/wallpaper-tokyo-bicycles.jpg"); }
+  .walk-note { margin-top: 16px; }
+  .walk-note .note { font-size: 14.5px; }
+
+  /* ---------- questions: three, and the rest on hover (as on Pricing) ---------- */
+  .faq-wrap { display: grid; grid-template-columns: 4fr 8fr; gap: 72px; }
+  .faq-wrap .lead { margin-top: 16px; font-size: 18px; }
+  .faq-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .9s cubic-bezier(.25,.8,.25,1); }
+  .faq-more > div { overflow: hidden; min-height: 0; }
+  .faq-more details { opacity: 0; transform: translateY(-6px); transition: opacity .7s ease, transform .8s cubic-bezier(.25,.8,.25,1); }
+  .faq.all .faq-more { grid-template-rows: 1fr; }
+  .faq.all .faq-more details { opacity: 1; transform: none; }
+  .faq.all .faq-more details:nth-child(1) { transition-delay: 0.08s; }
+  .faq.all .faq-more details:nth-child(2) { transition-delay: 0.16s; }
+  .faq.all .faq-more details:nth-child(3) { transition-delay: 0.24s; }
+  .faq-all { margin-top: 18px; padding: 0; border: 0; background: none; font: 500 15px/1.4 var(--sans); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: opacity .3s, color .2s; }
+  .faq-all:hover { color: var(--ink); }
+  .faq-all::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
+  .faq.all .faq-all { opacity: 0; pointer-events: none; }
+  .faq .a { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .faq-more, .faq-more details { transition: none; } }
+
+  /* spacing: the homepage's scale (P-051) — top 128 / 104 / 64 · heading to content 72 / 64 / 48 · sections 208 / 160 / 136 / 112 · final 232+208 */
+  .stu-head { padding-top: 128px; }
+  .section, .section.end { padding-top: 208px; }
+  .section.end { padding-bottom: 0; }
+  .section > .container > .head { margin-bottom: 72px; }
+  .final { padding: 232px 0 208px; }
+  @media (max-width: 1080px) {
+    .stu-head { padding-top: 104px; }
+    .stu-head .container { grid-template-columns: 1fr; gap: 24px; }
+    .stm { justify-items: start; }
+    .stm-line { max-width: 400px; }
+    .section, .section.end { padding-top: 160px; }
+    .section > .container > .head { margin-bottom: 64px; }
+    .final { padding: 176px 0 160px; }
+    .cards.three { grid-template-columns: 1fr 1fr; }
+    .cards.three > .card:last-child { grid-column: 1 / -1; }
+    .faq-wrap { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 860px) {
+    .section, .section.end { padding-top: 136px; }
+    .section > .container > .head { margin-bottom: 48px; }
+    .cards, .cards.three { grid-template-columns: 1fr; }
+    .cards.three > .card:last-child { grid-column: auto; }
+    .card { padding: 24px; }
+    .faq-wrap { gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .stu-head { padding-top: 64px; }
+    .stu-head .display { font-size: 42px; }
+    .stu-head .actions .btn.lg { flex: 1 1 100%; }
+    .stm { gap: 18px; }
+    .stm-art { max-width: 300px; }
+    .stm-line { font-size: 26px; }
+    .section, .section.end { padding-top: 112px; }
+    .final { padding: 120px 0 112px; }
+  }
+</style>
+</head>
+<body data-page="students">
+<main id="main">
+
+  <!-- ======================= HEAD ======================= -->
+  <section class="page-head stu-head">
+    <div class="container">
+      <div>
+        <span class="label reveal">For students</span>
+        <h1 class="display reveal d1">Free while you study.</h1>
+        <p class="lead reveal d1">Everything in Pro, free for your coursework, research and your own projects. Check your school email in the app once a year, and that's it.</p>
+        <div class="actions reveal d2">
+          <a class="btn primary lg" href="/download"><span data-dl-label>Download for Mac</span></a>
+          <a class="arrow" href="#how">How the check works</a>
+        </div>
+        <p class="fine reveal d2">No card needed, ever.</p>
+      </div>
+      <div class="stm-vis reveal d2">
+        <div class="stm">
+          <svg class="stm-art" viewBox="0 0 360 260" aria-hidden="true"></svg>
+          <p class="vh">Free to imagine, write, compose, design and discover.</p>
+          <div class="stm-line" aria-hidden="true"><span>Free to</span><span class="stm-morph" data-words="imagine.,write.,compose.,design.,discover."><span class="ma"></span><span class="mb">imagine.</span></span></div>
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="stm-threshold"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FOR YOUR STUDIES ======================= -->
+  <section class="section" id="study">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">For everything you make</span>
+        <h2 class="h2">Coursework, research, and everything you build.</h2>
+        <p class="lead">The whole app, not a student version. Bring the AI you already use to all of it.</p>
+        <a class="arrow" href="/pricing">Compare with Pro</a>
+      </div>
+      <div class="make">
+        <article class="make-card wide reveal">
+          <div class="make-vis photo p1" aria-hidden="true"><div class="mk mk-ans"><div class="mk-q">Where do cells make most of their ATP?</div><p class="mk-say">In the mitochondria, through cellular respiration.<sup>1</sup></p><span class="mk-src"><em>1</em>lecture-04.pdf · Page 12</span></div></div>
+          <div class="make-t"><h3>Your lectures and readings</h3><p>Add a course folder. Your AI answers from the right pages of your own material, and shows you where.</p></div>
+        </article>
+        <article class="make-card reveal d1">
+          <div class="make-vis" aria-hidden="true"><div class="mk mk-mem"><div class="mk-t">Memory · thesis</div><div class="mk-row"><b>Method</b><span>Mixed methods, chosen in week 6</span></div><div class="mk-row"><b>Citations</b><span>APA 7th edition</span></div><div class="mk-row"><b>Data</b><span>Survey results are in /data/2026</span></div></div></div>
+          <div class="make-t"><h3>Your thesis, remembered</h3><p>What your AI learns while you work, like the method you chose or the sources you trust, stays with the project for next time.</p></div>
+        </article>
+        <article class="make-card reveal">
+          <div class="make-vis" aria-hidden="true"><div class="mk mk-tools"><div class="mk-t">Which AI should use hackathon-app?</div><div class="mk-row"><span class="mk-dot claude"></span>Claude Code<span class="mk-on">Connected</span></div><div class="mk-row"><span class="mk-dot"></span>Cursor<span class="mk-on">Connected</span></div><div class="mk-row"><span class="mk-dot"></span>GitHub Copilot<span class="mk-btn">Connect</span></div></div></div>
+          <div class="make-t"><h3>The things you build</h3><p>Apps, games, a hackathon project, the startup idea you had at 2am. Connect Claude Code, Cursor, Codex or GitHub Copilot once, and it works in every project.</p></div>
+        </article>
+        <article class="make-card wide reveal d1">
+          <div class="make-vis photo p2" aria-hidden="true"><div class="mk mk-find"><div class="mk-t">Found for your question</div><div class="mk-row"><b>smith-2024.pdf</b><span>Page 7</span></div><div class="mk-row"><b>lab-notes.docx</b><span>Run 14</span></div><div class="mk-row"><b>results.xlsx</b><span>Sheet: Trial B</span></div></div></div>
+          <div class="make-t"><h3>New discoveries</h3><p>A folder of papers, lab notes and data. Your AI starts from the passages that matter, so your time goes to the idea, not the search.</p></div>
+        </article>
+      </div>
+      <p class="st-fine reveal">On up to 3 computers, like your laptop and the lab machine. Your files stay on each one.</p>
+    </div>
+  </section>
+
+  <!-- ======================= WHO IT'S FOR, AND THE CHECK ======================= -->
+  <section class="section">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">Who it's for</span>
+        <h2 class="h2">If you study, it's free.</h2>
+      </div>
+      <div class="cards three">
+        <div class="card reveal">
+          <h3>You have a school email.</h3>
+          <p>At a school or university we know. Department addresses count too: <code>cs.example.edu</code> counts as <code>example.edu</code>.</p>
+        </div>
+        <div class="card reveal d1">
+          <h3>You use it to learn.</h3>
+          <p>Coursework, a thesis, research for your degree and your own projects. Paid work, such as a paid internship, needs Pro.</p>
+        </div>
+        <div class="card reveal d2">
+          <h3>You check once a year.</h3>
+          <p>The plan lasts a year from your check. When it's up, check your school email again in the app and it carries on.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-h reveal" id="how">How the check works: four steps, about a minute.</h3>
+
+      <div class="walk reveal" id="walk" data-step-ms="4600">
+        <div class="walk-steps" role="tablist" aria-label="The four steps">
+          <button class="ws" role="tab" id="ws-0" aria-controls="fr-0" aria-selected="true" type="button">
+            <span class="t"><span class="n">1</span>Download and sign in.</span>
+            <span class="ws-b"><span class="ws-bi"><span class="d">With Google, Microsoft or an email link. Your personal account is fine; your school address is checked separately.</span></span></span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="ws" role="tab" id="ws-1" aria-controls="fr-1" aria-selected="false" type="button">
+            <span class="t"><span class="n">2</span>Choose Student.</span>
+            <span class="ws-b"><span class="ws-bi"><span class="d">Artifice asks how you'd like to use it. Pick <b>Student</b>. Already on the free trial? Go to <b>Account › Plan › Student?</b></span></span></span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="ws" role="tab" id="ws-2" aria-controls="fr-2" aria-selected="false" type="button">
+            <span class="t"><span class="n">3</span>Type your school email.</span>
+            <span class="ws-b"><span class="ws-bi"><span class="d">We send a 6-digit code there to check it's yours. School not recognised yet? Write to us from that address and we'll add it.</span></span></span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="ws" role="tab" id="ws-3" aria-controls="fr-3" aria-selected="false" type="button">
+            <span class="t"><span class="n">4</span>Type the code.</span>
+            <span class="ws-b"><span class="ws-bi"><span class="d">It works for 15 minutes. Type it in Artifice, and you're done.</span></span></span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+
+        <div class="walk-stage">
+          <!-- 1: sign in -->
+          <div class="fr on" id="fr-0" role="tabpanel" aria-labelledby="ws-0">
+            <div class="mi" aria-hidden="true">
+              <img class="mi-mark" src="/assets/mark.svg" alt="">
+              <div class="mi-t">Sign in to Artifice</div>
+              <div class="mi-s">New here? The same button creates your account. No password needed.</div>
+              <span class="mi-btn primary press">Sign in with your browser</span>
+            </div>
+          </div>
+          <!-- 2: the plan chooser -->
+          <div class="fr" id="fr-1" role="tabpanel" aria-labelledby="ws-1">
+            <div class="mi" aria-hidden="true">
+              <div class="mi-t">Choose how to use Artifice</div>
+              <div class="mi-s">Pick one to turn on briefings for your AI. You can change it anytime in Account.</div>
+              <div class="pick">
+                <div><span><b>Free trial</b><br><span>14 days</span></span><span class="mi-btn">Start free trial</span></div>
+                <div><span><b>Pro</b><br><span>$5.99 a month</span></span><span class="mi-btn">Choose Pro</span></div>
+                <div class="stu"><span><b>Student</b><br><span>Free</span></span><span class="mi-btn primary press">Check my school email</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- 3: the school email -->
+          <div class="fr" id="fr-2" role="tabpanel" aria-labelledby="ws-2">
+            <div class="ash" aria-hidden="true">
+              <div class="h">Artifice is free for students</div>
+              <p class="sub">Type your school email address. We'll send a code there to check it's yours.</p>
+              <span class="in"><span class="typed" data-type="lena.park@cs.example.edu" data-type-at="500" data-type-per="70" data-keep-caret></span></span>
+              <p class="q">For study and personal projects. Using Artifice for paid work needs Pro.</p>
+              <div class="acts"><span class="b">Cancel</span><span class="b primary">Send the code</span></div>
+            </div>
+          </div>
+          <!-- 4: the code, then you're all set -->
+          <div class="fr" id="fr-3" role="tabpanel" aria-labelledby="ws-3">
+            <div class="fr-stack" aria-hidden="true">
+              <div class="ash">
+                <div class="h">Artifice is free for students</div>
+                <p class="sub">We sent a 6-digit code to lena.park@cs.example.edu. It works for 15 minutes.</p>
+                <span class="in mono"><span class="typed" data-type="482913" data-type-at="400" data-type-per="140"></span></span>
+                <div class="acts"><span class="b">Cancel</span><span class="b primary">Confirm</span></div>
+              </div>
+              <div class="toast-demo later" style="animation-delay:2s"><svg data-i="check"></svg>You're all set. Artifice is free while you're a student.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="walk-note reveal">
+        <p class="note"><span><strong>What we keep.</strong> Your school email, with your account, so we can check again next year and keep your account secure. Your files and your AI's questions are never sent to us. <a href="/privacy-and-data">Everything Artifice sends</a></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= QUESTIONS ======================= -->
+  <section class="section end" id="faq">
+    <div class="container faq-wrap">
+      <div class="reveal">
+        <span class="label">Questions</span>
+        <h2 class="h2" style="margin-top:14px">Students ask us.</h2>
+        <p class="lead">Something else? Write to <a href="mailto:support@tryartifice.com">support@tryartifice.com</a>.</p>
+      </div>
+      <div class="faq reveal d1">
+        <details open>
+          <summary>What happens when I graduate?</summary>
+          <div class="a"><p>Your student plan runs for a year from your check. When it ends and you're no longer a student, choose Pro in <b>Account › Plan</b> and carry on: your projects, memories and playbooks stay exactly as they are.</p><p>If you don't choose a plan, Artifice stops briefing your AI tools, and everything stays on your computer, readable and ready to export.</p></div>
+        </details>
+        <details>
+          <summary>Can I use it for an internship or paid work?</summary>
+          <div class="a"><p>The student plan is for study and personal projects, not for commercial use. Work you're paid for, such as a paid internship or freelance work, or work you do for a company, needs <a href="/pricing">Pro</a>.</p><p>Coursework, a thesis and research for your degree are all fine on the student plan.</p></div>
+        </details>
+        <details>
+          <summary>My school isn't recognised.</summary>
+          <div class="a"><p>Artifice tells you when it doesn't know a school's email addresses yet. Email <a href="mailto:support@tryartifice.com?subject=Please%20add%20my%20school">support@tryartifice.com</a> from your school address, and we'll add your school. Then try the check again.</p></div>
+        </details>
+        <div class="faq-more" id="faq-more"><div>
+          <details>
+            <summary>I don't have a school email address.</summary>
+            <div class="a"><p>For now the check needs an email address at your school or university. You can still try everything for 14 days with the free trial.</p></div>
+          </details>
+          <details>
+            <summary>I've already started the free trial.</summary>
+            <div class="a"><p>Switch whenever you like: go to <b>Account › Plan › Student?</b> and check your school email.</p></div>
+          </details>
+          <details>
+            <summary>Do I need a card?</summary>
+            <div class="a"><p>No. The student plan never asks for one.</p></div>
+          </details>
+        </div></div>
+        <button type="button" class="faq-all" aria-expanded="false" aria-controls="faq-more">Show all 6 questions</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FINAL ======================= -->
+  <section class="final">
+    <div class="container">
+      <h2 class="h1 reveal">Bring your AI into your coursework.</h2>
+      <p class="lead reveal d1">Everything in Pro, free while you study.</p>
+      <div class="actions reveal d2">
+        <a class="btn primary lg" href="/download"><span data-dl-label>Download for Mac</span></a>
+      </div>
+      <div class="reassure reveal d2"><span>No card needed</span><span>Checked once a year</span></div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/icons.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/walk.js"></script>
+<script src="/assets/ideas.js"></script>
+<script src="/assets/pages/students.js"></script>
+<script type="module" src="/js/search.js"></script>
+<script type="module" src="/js/releases.js"></script>
+</body>
+</html>

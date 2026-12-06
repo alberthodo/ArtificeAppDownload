@@ -1,0 +1,340 @@
+<!-- Built from designs/website/about.html by scripts/port-designs.py. Edit the design, then run the script. -->
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About: who makes Artifice, and why | Artifice</title>
+<meta name="description" content="Who makes Artifice and the six things we believe: make AI worth it, craft, AI that makes people more capable, building for everyone, small steps done well, and leaving things better. How we work, and how to reach us.">
+<link rel="icon" href="/assets/mark.svg?v=ti2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ti2">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Artifice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About: who makes Artifice, and why">
+<meta property="og:description" content="Who makes Artifice and the six things we believe: make AI worth it, craft, AI that makes people more capable, building for everyone, small steps done well, and leaving things better. How we work, and how to reach us.">
+<meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artifice: get more out of your AI plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/product.css">
+<style>
+  :root { --card-r: 12px; }   /* the homepage bentos' and Why cards' corners */
+
+  /* ---------- head: the shared page head, with the name beside it ---------- */
+  .ab-head .container { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: center; }
+  .ab-head .container > div:first-child { align-self: start; }
+  .ab-head .display { max-width: 11.5em; font-size: 64px; }
+  .name { justify-self: end; text-align: left; }
+  /* the logo (the wordmark, filled in by site.js), rising in once it's on screen */
+  .name .word { color: var(--ink); opacity: 0; transform: translateY(14px); transition: opacity .8s var(--fade) .25s, transform 1s var(--glide, cubic-bezier(.25,.8,.25,1)) .25s; }
+  .name .word svg { display: block; height: 72px; width: auto; }
+  .name.in .word { opacity: 1; transform: none; }
+  .name .def { margin-top: 14px; font-size: 17px; color: var(--ink-2); }
+  .name .def i { color: var(--ink-3); margin-right: 10px; }
+  .name .was { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); max-width: 22em; font-size: 14.5px; line-height: 1.55; color: var(--ink-3); }
+
+
+  /* ---------- what we believe: a wheel. The section holds still while you scroll; the beliefs turn past like a slot wheel,
+     the current one whole in the middle, its neighbours tilting away with only their headings. Without JavaScript,
+     or with reduced motion, it's a plain list. ---------- */
+  #believe .container.bel { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+  #believe .bel > .head { margin-bottom: 0; }
+  .bel-list { display: grid; }
+  .bel-it { display: grid; grid-template-columns: 56px 1fr; gap: 0 12px; padding: 40px 0; border-top: 1px solid var(--line); }
+  .bel-it:first-child { border-top: 0; padding-top: 0; }
+  .bel-it .n { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; padding-top: 16px; color: var(--ox, #6B232A); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bel-it .n { color: #D07A82; } }
+  :root[data-theme="dark"] .bel-it .n { color: #D07A82; }
+  .bel-it h3 { font-family: var(--display); font-size: 52px; line-height: 1.04; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+  .bel-it p { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 30em; }
+  .bel-it .arrow { margin-top: 16px; font-size: 15px; }
+
+  /* the wheel */
+  #believe.wheel .bel-scroll { height: calc(100svh + 5 * 46svh); }
+  #believe.wheel .container.bel { position: sticky; top: 0; height: 100svh; align-items: center; }
+  #believe.wheel .bel-wheel { position: relative; height: 640px; perspective: 1100px;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+  #believe.wheel .bel-list { position: relative; height: 100%; transform-style: preserve-3d; }
+  #believe.wheel .bel-it { position: absolute; left: 0; right: 0; top: 50%; padding: 0; border: 0; backface-visibility: hidden; }
+  #believe.wheel .bel-it .rest { transition: none; }
+
+  /* ---------- who makes it: the team card ---------- */
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .person { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: center; padding: 22px; border: 1px solid var(--line); border-radius: var(--card-r); background: var(--surface); box-shadow: var(--shadow-s); }
+  .person .ph { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; background: var(--sunken); }
+  .person b { display: block; font-size: 16px; font-weight: 600; }
+  .person span { font-size: 14px; color: var(--ink-3); }
+  .person.team { grid-column: 1 / -1; grid-template-columns: 64px 1fr; padding: 28px; align-items: start; }
+  .person.team .ph { width: 64px; height: 64px; border-radius: 16px; }
+  .person.team .h3 { font-size: 22px; }
+  .person.team p { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); line-height: 1.6; max-width: 36em; }
+  .facts-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 24px; border-top: 1px solid var(--line); }
+  .facts-row div { padding: 16px 16px 0 0; }
+  .facts-row div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+  .facts-row .k { display: block; font-size: 13px; color: var(--ink-3); }
+  .facts-row .v { display: block; margin-top: 2px; font-size: 15px; font-weight: 500; }
+
+  /* ---------- how we work: the releases so far, on a line by date ---------- */
+  .rel { padding: 0; }   /* on the page itself, no card */
+  .line { position: relative; height: 132px; margin: 0; }
+  .line::before { content: ""; position: absolute; left: 0; right: 0; top: 65px; height: 2px; border-radius: 2px; background: var(--line); }
+  .line .fill { position: absolute; left: 0; top: 65px; height: 2px; width: var(--to, 84%); border-radius: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(.25,.8,.25,1) .2s; }
+  /* a release: a dot on the line, its label below (or above, so close ones don't collide) */
+  .line .pt { position: absolute; top: 54px; left: var(--x); width: 24px; height: 24px; margin-left: -12px; display: grid; place-items: center; color: inherit; text-decoration: none; opacity: 0; transition: opacity .5s var(--fade); }
+  .line .pt.first { margin-left: 0; }
+  .line .pt.next { margin-left: -24px; }
+  .line .pt i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); }
+  .line .pt i::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transition: transform .25s; }
+  .line .pt.next i::after { background: none; border: 2px solid var(--ink-3); width: 8px; height: 8px; }
+  .line .pt:hover i::after { transform: scale(1.25); }
+  .line .lab { position: absolute; left: 50%; top: 32px; transform: translateX(-50%); display: grid; justify-items: center; gap: 2px; white-space: nowrap; }
+  .line .pt.up .lab { top: auto; bottom: 32px; }
+  .line .pt.first .lab { left: 0; transform: none; justify-items: start; }
+  .line .pt.next .lab { left: auto; right: 0; transform: none; justify-items: end; }
+  .line .v { font: 500 14px var(--mono); }
+  .line .d { font-size: 13px; color: var(--ink-3); }
+  .line .pt:hover .v { text-decoration: underline; }
+  .rel.in .line .fill { transform: scaleX(1); }
+  .rel.in .line .pt { opacity: 1; transition-delay: calc(.2s + var(--k) * .16s); }
+  .rel-note { margin-top: 8px; font-size: 14px; color: var(--ink-3); }
+  /* the three places, on the page itself: a thin rule above each, no boxes (UX Review P-060B) */
+  .ways { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .ways > div { padding-top: 24px; border-top: 1px solid var(--line); }
+  .ways h3 { font-size: 20px; letter-spacing: -.015em; }
+  .ways p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .ways .arrow { margin-top: 14px; font-size: 15px; }
+
+  /* ---------- contact ---------- */
+  .mails { border-top: 1px solid var(--line); }
+  .mailrow { display: grid; grid-template-columns: 5fr 6fr auto; gap: 32px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .mailrow .a { font-family: var(--display); font-size: 24px; font-weight: 600; letter-spacing: -.015em; }
+  .mailrow .w { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .mailrow .go { font-size: 15px; font-weight: 500; }
+  .mailrow:hover .a { text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .name .word, .line .fill, .line .pt { transition: none; opacity: 1; transform: none; }
+  }
+
+  /* spacing: the homepage's scale (P-051) — top 128 / 104 / 64 · heading to content 72 / 64 / 48 · sections 208 / 160 / 136 / 112 · final 232+208 */
+  .ab-head { padding-top: 128px; }
+  .section, .section.end { padding-top: 208px; }
+  .section.end { padding-bottom: 0; }
+  .section > .container > .head { margin-bottom: 72px; }
+  .final { padding: 232px 0 208px; }
+  @media (max-width: 1080px) {
+    .ab-head { padding-top: 104px; }
+    .ab-head .container { grid-template-columns: 1fr; gap: 56px; }
+    .name { justify-self: start; }
+    .section, .section.end { padding-top: 160px; }
+    .section > .container > .head { margin-bottom: 64px; }
+    .final { padding: 176px 0 160px; }
+    .ways { grid-template-columns: 1fr 1fr; }
+    #believe .container.bel { grid-template-columns: 1fr; gap: 40px; }
+    #believe.wheel .container.bel { align-content: center; }
+    #believe.wheel .bel-wheel { height: 540px; }
+    .bel-it h3 { font-size: 42px; }
+    .ways > div:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .section, .section.end { padding-top: 136px; }
+    .section > .container > .head { margin-bottom: 48px; }
+    .ways { grid-template-columns: 1fr; }
+    .ways > div:last-child { grid-column: auto; }
+    .person.team { grid-template-columns: 1fr; padding: 22px; }
+    .facts-row { grid-template-columns: 1fr; }
+    .facts-row div, .facts-row div + div { padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    .facts-row div:last-child { border-bottom: 0; }
+    .mailrow { grid-template-columns: 1fr auto; gap: 6px 16px; }
+    .mailrow .w { grid-column: 1 / -1; grid-row: 2; }
+    /* the line turns into a list, one release under another */
+    .line { height: auto; margin: 28px 0 0; display: grid; gap: 4px; }
+    .line::before, .line .fill { left: 11px; right: auto; top: 12px; bottom: 12px; width: 2px; height: auto; }
+    .line .fill { transform: scaleY(0); transform-origin: top; }
+    .rel.in .line .fill { transform: scaleY(1); }
+    .line .pt, .line .pt.first, .line .pt.next { position: relative; top: auto; left: auto; margin: 0; width: auto; height: auto; display: grid; grid-template-columns: 24px 1fr; gap: 14px; place-items: center start; padding: 4px 0; }
+    .line .lab, .line .pt.up .lab, .line .pt.first .lab, .line .pt.next .lab { position: static; transform: none; display: flex; gap: 12px; align-items: baseline; justify-items: start; }
+  }
+  @media (max-width: 640px) {
+    .ab-head { padding-top: 64px; }
+    .ab-head .display { font-size: 42px; }
+    .name .word svg { height: 52px; }
+    .section, .section.end { padding-top: 112px; }
+    .final { padding: 120px 0 112px; }
+    .mailrow .a { font-size: 20px; }
+    .bel-it h3 { font-size: 32px; }
+    .bel-it .n { padding-top: 10px; }
+    .bel-it p { font-size: 16.5px; }
+    .bel-it { grid-template-columns: 36px 1fr; padding: 28px 0; }
+    #believe.wheel .bel-wheel { height: 540px; }
+  }
+</style>
+</head>
+<body data-page="about">
+<main id="main">
+
+  <!-- ======================= HEAD, AND THE NAME ======================= -->
+  <section class="page-head ab-head">
+    <div class="container">
+      <div>
+        <span class="label reveal">About</span>
+        <h1 class="display reveal d1">We make your AI start from your own work.</h1>
+        <p class="lead reveal d1">AI tools are quick to answer and slow to find. Artifice does the finding on your computer, so the AI you already use starts from the right passages of your documents and code.</p>
+      </div>
+      <div class="name" id="name">
+        <p class="word" role="img" aria-label="Artifice" data-wordmark></p>
+        <p class="def"><i>noun</i>skilful, ingenious craft.</p>
+        <p class="was">Named for the skill, not the AI: the careful work of finding, done for you. Until mid-October 2026, it was called Carrel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WHO MAKES IT ======================= -->
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <span class="label">Who makes it</span>
+        <h2 class="h2" style="margin-top:14px">Made, and answered, by the same people.</h2>
+        <p class="lead" style="margin-top:20px">We design, build, test and support Artifice ourselves. We write every release note and every letter, and when you write to us, the people who built the thing you're asking about read it.</p>
+      </div>
+      <div class="people reveal d1">
+        <div class="person team">
+          <img class="ph" src="/assets/mark.svg" alt="">
+          <div>
+            <h3 class="h3">The Artifice team</h3>
+            <p>Design, engineering and support. Every release note and letter is ours, and so is every answer you get. Reach us at <a href="mailto:support@tryartifice.com">support@tryartifice.com</a>.</p>
+          </div>
+          <div class="facts-row">
+            <div><span class="k">First preview</span><span class="v">October 14, 2026</span></div>
+            <div><span class="k">Releases</span><span class="v">8, from 0.1.0 to 0.1.8</span></div>
+            <div><span class="k">Runs on</span><span class="v">Mac and Windows</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WHAT WE BELIEVE ======================= -->
+  <section class="section" id="believe">
+    <div class="bel-scroll">
+    <div class="container bel">
+      <div class="head reveal">
+        <span class="label">What we believe</span>
+        <h2 class="h2">Six things we won't trade away.</h2>
+      </div>
+      <div class="bel-wheel">
+      <div class="bel-list">
+        <div class="bel-it">
+          <span class="n">01</span>
+          <div><h3>Make AI worth it.</h3><div class="rest"><p>People put time, money and trust into AI. We exist to make that pay back, and if something we build doesn’t, we change it or drop it.</p></div></div>
+        </div>
+        <div class="bel-it">
+          <span class="n">02</span>
+          <div><h3>Craft is the point.</h3><div class="rest"><p>It’s in our name: <i>artifice</i>, skilful, ingenious craft. We sweat the details nobody asked for, because people feel them even when they can’t name them.</p></div></div>
+        </div>
+        <div class="bel-it">
+          <span class="n">03</span>
+          <div><h3>AI should make people more capable, not less needed.</h3><div class="rest"><p>We build AI that works for the person in front of it, helping them think, learn and do more.</p></div></div>
+        </div>
+        <div class="bel-it">
+          <span class="n">04</span>
+          <div><h3>Build for everyone, not just experts.</h3><div class="rest"><p>The best tools have always been the ones anyone can pick up. A student, a lawyer and an engineer should all get more from their AI, without learning a new language to do it.</p><a class="arrow" href="/students">Free for students</a></div></div>
+        </div>
+        <div class="bel-it">
+          <span class="n">05</span>
+          <div><h3>Small steps, often, done well.</h3><div class="rest"><p>We ship in small pieces, listen, and fix fast. We’d rather be calm and right than loud and first.</p><a class="arrow" href="/changelog">What’s new</a></div></div>
+        </div>
+        <div class="bel-it">
+          <span class="n">06</span>
+          <div><h3>Leave things better than we found them.</h3><div class="rest"><p>Less wasted computing, less noise in people’s day, and more of what people learn kept for the next person. We judge ourselves by more than revenue.</p></div></div>
+        </div>
+      </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ======================= HOW WE WORK ======================= -->
+  <section class="section">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">How we work</span>
+        <h2 class="h2">Small releases, often, explained in plain notes.</h2>
+        <p class="lead">Artifice updates itself, so each release reaches you without you doing anything. We tell you what changed, and once a month, how it went.</p>
+      </div>
+
+      <div class="rel" id="rel">
+        <!-- placed by date: October 14 is 0%, November 10 is 84%; 0.1.9 sits at the end -->
+        <div class="line" style="--to:84%">
+          <span class="fill"></span>
+          <a class="pt first" href="/changelog#v0-1-0" style="--x:0%;--k:0"><i></i><span class="lab"><span class="v">0.1.0</span><span class="d">Oct 14</span></span></a>
+          <a class="pt up" href="/changelog#v0-1-1" style="--x:6.2%;--k:1"><i></i><span class="lab"><span class="v">0.1.1–0.1.3</span><span class="d">Oct 16</span></span></a>
+          <a class="pt" href="/changelog#v0-1-4" style="--x:18.7%;--k:2"><i></i><span class="lab"><span class="v">0.1.4</span><span class="d">Oct 20</span></span></a>
+          <a class="pt up" href="/changelog#v0-1-5" style="--x:24.9%;--k:3"><i></i><span class="lab"><span class="v">0.1.5</span><span class="d">Oct 22</span></span></a>
+          <a class="pt" href="/changelog#v0-1-7" style="--x:56%;--k:4"><i></i><span class="lab"><span class="v">0.1.7</span><span class="d">Nov 1</span></span></a>
+          <a class="pt up" href="/changelog#v0-1-8" style="--x:84%;--k:5"><i></i><span class="lab"><span class="v">0.1.8</span><span class="d">Nov 10</span></span></a>
+          <a class="pt next" href="/changelog#v0-1-9" style="--x:100%;--k:6"><i></i><span class="lab"><span class="v">0.1.9</span><span class="d">Coming soon</span></span></a>
+        </div>
+        <p class="rel-note">0.1.6 shipped as part of 0.1.7.</p>
+      </div>
+
+      <div class="ways">
+        <div class="reveal">
+          <h3>What's new</h3>
+          <p>Every release, in words anyone can follow: what's new, what's better, and what's no longer broken.</p>
+          <a class="arrow" href="/changelog">Read what's new</a>
+        </div>
+        <div class="reveal d1">
+          <h3>The letters</h3>
+          <p>Once a month: what shipped, what broke, what we're unsure about, and one question for you.</p>
+          <a class="arrow" href="/letters">Read the letters</a>
+        </div>
+        <div class="reveal d2">
+          <h3>The measurements</h3>
+          <p>Big changes are measured before they ship, and the results are published, good or not.</p>
+          <a class="arrow" href="/how-we-count">See the results</a>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACT ======================= -->
+  <section class="section end">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">Contact</span>
+        <h2 class="h2">Write to us.</h2>
+      </div>
+      <div class="mails reveal">
+        <a class="mailrow" href="mailto:support@tryartifice.com"><span class="a">support@tryartifice.com</span><span class="w">Help with Artifice, privacy questions, deleting your account, and feedback of any size.</span><span class="go arrow">Write</span></a>
+        <a class="mailrow" href="mailto:info@tryartifice.com"><span class="a">info@tryartifice.com</span><span class="w">Everything else: the terms, partnerships, classes and events, and the press.</span><span class="go arrow">Write</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FINAL ======================= -->
+  <section class="final">
+    <div class="container">
+      <h2 class="h1 reveal">Your AI's new companion.</h2>
+      <p class="lead reveal d1">Artifice pays for itself and then some, and makes AI better for you and your whole team.</p>
+      <div class="actions reveal d2">
+        <a class="btn primary lg" href="/download"><span data-dl-label>Download for Mac</span></a>
+      </div>
+      <div class="reassure reveal d2"><span>14 days free</span><span>No card needed</span><span>Free for students</span></div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/icons.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/pages/about.js"></script>
+<script type="module" src="/js/search.js"></script>
+<script type="module" src="/js/releases.js"></script>
+</body>
+</html>

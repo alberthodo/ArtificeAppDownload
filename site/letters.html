@@ -1,0 +1,187 @@
+<!-- Built from designs/website/letters.html by scripts/port-designs.py. Edit the design, then run the script. -->
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letters: Building Artifice, once a month | Artifice</title>
+<meta name="description" content="The monthly Building Artifice letter: what shipped, what broke and what we're unsure about. Every letter is kept here, so you can read them without signing up.">
+<link rel="icon" href="/assets/mark.svg?v=ti2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ti2">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Artifice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Letters: Building Artifice, once a month">
+<meta property="og:description" content="The monthly Building Artifice letter: what shipped, what broke and what we're unsure about. Every letter is kept here, so you can read them without signing up.">
+<meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artifice: get more out of your AI plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .lt-head .display { max-width: 11.5em; font-size: 64px; }
+
+  /* ---------- the latest letter, opened up ---------- */
+  .latest { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+  .latest .meta { font-size: 15px; color: var(--ink-3); }
+  .latest .meta b { display: block; font-weight: 500; color: var(--ink); font-size: 16px; margin-bottom: 4px; }
+  .latest h2 { font-family: var(--display); font-size: 44px; line-height: 1.08; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
+  .latest h2 a { color: inherit; text-decoration: none; }
+  .latest h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  /* the letter's own first lines, set like a letter */
+  .latest .opening { position: relative; margin-top: 28px; padding-left: 28px; border-left: 2px solid var(--ox, #6B232A); font-family: ui-serif, Georgia, "Times New Roman", serif; font-size: 22px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+  .latest .sum { margin-top: 24px; font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 36em; }
+  .latest .sign { margin-top: 20px; font-size: 15px; color: var(--ink-3); }
+  .latest .actions { margin-top: 32px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .latest .opening { border-left-color: #D07A82; } }
+  :root[data-theme="dark"] .latest .opening { border-left-color: #D07A82; }
+
+  /* ---------- earlier letters: plain rows, the whole row a link ---------- */
+  .archive { border-top: 1px solid var(--line); }
+  .arow { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; padding: 32px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .arow .meta { font-size: 15px; color: var(--ink-3); }
+  .arow .meta b { display: block; font-weight: 500; color: var(--ink); font-size: 16px; margin-bottom: 4px; }
+  .arow h3 { font-size: 24px; line-height: 1.25; letter-spacing: -.015em; }
+  .arow p { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 36em; }
+  .arow:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .arch-more { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .arch-more .arrow { font-size: 15px; }
+
+  /* ---------- how we email you: three plain lines, no boxes ---------- */
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .rules > div { padding-top: 24px; border-top: 1px solid var(--line); }
+  .rules h3 { font-size: 20px; letter-spacing: -.015em; }
+  .rules p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+
+  /* ---------- joining: the shared letter form, centred ---------- */
+  .final .join { margin-top: 36px; display: flex; justify-content: center; }
+  .final .lj { text-align: left; }
+  .final .lj-fine { text-align: center; }
+
+  /* spacing: the homepage's scale (P-051) — top 128 / 104 / 64 · heading to content 72 / 64 / 48 · sections 208 / 160 / 136 / 112 · final 232+208 */
+  .lt-head { padding-top: 128px; }
+  .section, .section.end { padding-top: 208px; }
+  .section.end { padding-bottom: 0; }
+  .section > .container > .head { margin-bottom: 72px; }
+  .final { padding: 232px 0 208px; }
+  #latest { padding-top: 104px; }   /* the latest letter follows the head, like the homepage's hero and video */
+  @media (max-width: 1080px) {
+    #latest { padding-top: 88px; }
+    .lt-head { padding-top: 104px; }
+    .section, .section.end { padding-top: 160px; }
+    .section > .container > .head { margin-bottom: 64px; }
+    .final { padding: 176px 0 160px; }
+    .latest, .arow { grid-template-columns: 1fr; gap: 16px; }
+  }
+  @media (max-width: 860px) {
+    .section, .section.end { padding-top: 136px; }
+    .section > .container > .head { margin-bottom: 48px; }
+    .rules { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .lt-head { padding-top: 64px; }
+    .lt-head .display { font-size: 42px; }
+    #latest { padding-top: 64px; }
+    .section, .section.end { padding-top: 112px; }
+    .final { padding: 120px 0 112px; }
+    .latest h2 { font-size: 32px; }
+    .latest .opening { font-size: 19px; padding-left: 20px; }
+    .arow h3 { font-size: 20px; }
+  }
+</style>
+</head>
+<body data-page="letters">
+<main id="main">
+
+  <!-- ======================= HEAD ======================= -->
+  <section class="page-head lt-head">
+    <div class="container">
+      <span class="label reveal">Letters</span>
+      <h1 class="display reveal d1">A letter from us, once a month.</h1>
+      <p class="lead reveal d1">What shipped, what broke and what we're unsure about. Every letter is kept here, so you can read them without signing up.</p>
+    </div>
+  </section>
+
+  <!-- ======================= THE LATEST LETTER ======================= -->
+  <section class="section" id="latest">
+    <div class="container latest">
+      <div class="reveal">
+        <p class="meta"><b>November 2026</b>The latest letter · 5 min read</p>
+      </div>
+      <div class="reveal d1">
+        <h2><a href="/letters/2026-11">Why Artifice is a paid app, and why students stay free.</a></h2>
+        <blockquote class="opening">Students stay free… we’d rather people learn with it than without it.</blockquote>
+        <p class="sum">Also in this letter: what 0.1.8 changed, a first look at 0.1.9, and the 0.1.7 mistake that made folders of documents cost more.</p>
+        <p class="sign">From the Artifice team</p>
+        <div class="actions"><a class="btn primary lg" href="/letters/2026-11">Read the letter</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EARLIER LETTERS ======================= -->
+  <section class="section" id="earlier">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">Earlier letters</span>
+        <h2 class="h2">Every letter, kept here.</h2>
+      </div>
+      <div class="archive reveal">
+        <a class="arow" href="/letters/2026-10" id="2026-10">
+          <p class="meta"><b>October 2026</b>Letter 1 · 6 min read</p>
+          <div>
+            <h3>What we measured, including where Artifice didn't help.</h3>
+            <p>We ran Artifice on 50 real bug fixes, three runs each: while the AI wrote code, it added nothing to the cost. What that taught us, why Artifice now stays quiet while your AI is coding, and how search by meaning cut the cost of questions about code by 28%.</p>
+          </div>
+        </a>
+      </div>
+      <div class="arch-more reveal">
+        <a class="arrow" href="/changelog">Every release, in What's new</a>
+        <a class="arrow" href="/how-we-count">How we count savings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= HOW WE EMAIL YOU ======================= -->
+  <section class="section end">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">How we email you</span>
+        <h2 class="h2">Less email than you expect.</h2>
+      </div>
+      <div class="rules">
+        <div class="reveal">
+          <h3>Once a month</h3>
+          <p>One letter: what shipped, what broke, what's next, and one question for you.</p>
+        </div>
+        <div class="reveal d1">
+          <h3>No promotions</h3>
+          <p>No sales, no "last chance", no countdowns. Just the letter.</p>
+        </div>
+        <div class="reveal d2">
+          <h3>Easy to stop</h3>
+          <p>Reply to any letter and ask, and you're off the list. Your address is only used to send it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FINAL: JOIN ======================= -->
+  <section class="final">
+    <div class="container">
+      <h2 class="h1 reveal">Get the next letter.</h2>
+      <p class="lead reveal d1">What shipped, what broke and what we’re unsure about, once a month, in your inbox.</p>
+      <div class="join reveal d2"><form class="lj" data-letter-join="letters" novalidate><div class="lj-row"><label class="vh" for="lj-letters">Email address</label><input id="lj-letters" type="email" name="email" placeholder="you@example.com" autocomplete="email" required><button class="btn primary lg" type="submit">Get the letter</button></div><p class="lj-note" role="status" aria-live="polite"></p><p class="lj-fine">Once a month. No promotions. Unsubscribe in one click.</p></form></div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/icons.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/pages/letters.js"></script>
+<script type="module" src="/js/search.js"></script>
+<script type="module" src="/js/releases.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 This repository holds two things:
 
 - **Artifice's installers and update feed**, on the [releases page](https://github.com/alberthodo/ArtificeAppDownload/releases). The app updates itself from `latest.json` there. The app's source code is private.
-- **The Artifice website**: a small React site (Vite) deployed on Vercel. It has a quiet home page, downloads, the sign-in page the app opens, docs for the app and its command line, the changelog, privacy and terms.
+- **The Artifice website**: the approved designs (`designs/website`) turned into pages, built by Vite and deployed on Vercel.
 
 | Computer | Installer |
 |---|---|
@@ -16,24 +16,30 @@ What changed in each version: [CHANGELOG.md](CHANGELOG.md). The website shows on
 
 ## The website
 
+The designs in `designs/website` are the source. `scripts/port-designs.py` turns them into the site:
+`site/*.html` (one page each) and `public/assets/` (their styles, scripts and pictures). Never edit those by
+hand; change the design, then run the port again.
+
 ```bash
 npm install
+npm run port       # designs/website -> site/ and public/assets/
 npm run dev        # http://localhost:5173
 npm run build      # into dist/
 ```
 
-| Path | Page | Source |
-|---|---|---|
-| `/` | Home: name, one line, download | `src/pages/Home.jsx` |
-| `/download` | Every installer for the latest release (read from GitHub) | `src/pages/Download.jsx` |
-| `/sign-in` | The page the app and `artifice login` open | `src/pages/SignIn.jsx` |
-| `/docs/…` | Docs: using the app, and the command line | `src/docs/*.md`, listed in `src/pages/Docs.jsx` |
-| `/changelog` | `CHANGELOG.md`, released versions only | `src/pages/Changelog.jsx` |
-| `/privacy`, `/terms` | Privacy policy and terms | `src/pages/Legal.jsx` |
+What the designs only pretend is done for real by the modules in `site/js/`:
 
-The site is deliberately quiet:
-- The docs explain how to use Artifice, never how it works inside.
-- `/docs`, `/sign-in` and `/changelog` ask search engines not to index them (`robots.txt` and a `robots` meta tag).
+| Module | What it does |
+|---|---|
+| `sign-in.js` | The sign-in page the app and `artifice login` open (Supabase, PKCE) |
+| `checkout.js` | The payment page the app opens: Stripe's fields inside the design |
+| `docs-page.js` | `/docs/<page>`: the docs article design, filled in from `content/docs/*.md` |
+| `search.js` | The ⌘K search sheet on every page, over the docs |
+| `releases.js` | Points download links at the newest GitHub release once there is one |
+
+Addresses are clean (`/about`, not `about.html`). `vercel.json` redirects the old ones (`/privacy`,
+`/terms`, `/student`) and serves every `/docs/<page>` from `docs-page.html`. The security policy runs no
+inline scripts, so the port moves each page's own script into `public/assets/pages/`.
 
 ### Deploying on Vercel
 
@@ -42,7 +48,7 @@ The site is deliberately quiet:
 3. Add your domain. Never use hodo.studio.
 4. In Supabase › Authentication › URL Configuration, add `https://<domain>/sign-in**` to the allowed redirect URLs. Turn on these providers:
    - Google;
-   - Apple, later (the sign-in page doesn't show it yet; add it back in `PROVIDERS` in `src/pages/SignIn.jsx`);
+   - Apple, later (the sign-in page doesn't show it yet; add an Apple button to the sign-in design, and `site/js/sign-in.js` picks it up);
    - Azure, for Microsoft;
    - Email, with the magic link email and a sending service such as Resend.
 5. Build the app with `ARTIFICE_SIGNIN_URL=https://<domain>/sign-in`, together with `ARTIFICE_SUPABASE_URL` and `ARTIFICE_SUPABASE_ANON_KEY`.

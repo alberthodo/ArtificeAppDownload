@@ -5,20 +5,35 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/privacy.html",
-      "destination": "/privacy",
+      "source": "/privacy",
+      "destination": "/legal#privacy",
       "permanent": true
     },
     {
-      "source": "/changelog.html",
-      "destination": "/changelog",
+      "source": "/terms",
+      "destination": "/legal#terms",
+      "permanent": true
+    },
+    {
+      "source": "/student",
+      "destination": "/students",
+      "permanent": true
+    },
+    {
+      "source": "/pricing/thanks",
+      "destination": "/pricing",
+      "permanent": false
+    },
+    {
+      "source": "/docs/",
+      "destination": "/docs",
       "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/docs/:page",
+      "destination": "/docs-page"
     }
   ],
   "headers": [
@@ -27,7 +42,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.stripe.com; connect-src 'self' https://api.github.com https://*.supabase.co https://api.stripe.com https://*.stripe.com https://maps.googleapis.com; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self' https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.stripe.com; connect-src 'self' https://api.github.com https://*.supabase.co https://api.stripe.com https://*.stripe.com https://maps.googleapis.com; frame-src 'self' https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com; form-action 'none'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'"
         },
         {
           "key": "Referrer-Policy",
@@ -57,9 +72,20 @@
       "headers": [
         {
           "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/_app/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
         }
       ]
     }
-  ]
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false
 }

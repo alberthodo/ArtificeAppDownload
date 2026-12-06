@@ -1,0 +1,196 @@
+<!-- Built from designs/website/privacy-and-data.html by scripts/port-designs.py. Edit the design, then run the script. -->
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and data: what Artifice sends, and why | Artifice</title>
+<meta name="description" content="Artifice reads and briefs on your own computer. Your files and your AI's questions are never sent to us. Here is the little that does leave, why, and how to turn it off.">
+<link rel="icon" href="/assets/mark.svg?v=ti2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ti2">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Artifice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy and data: what Artifice sends, and why">
+<meta property="og:description" content="Artifice reads and briefs on your own computer. Your files and your AI's questions are never sent to us. Here is the little that does leave, why, and how to turn it off.">
+<meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artifice: get more out of your AI plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .pv-head .display { max-width: 11.5em; font-size: 64px; }
+
+  /* ---------- the promises: plain columns, a rule above each ---------- */
+  .promises { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 72px; }
+  .promises > div { padding-top: 24px; border-top: 1px solid var(--line); }
+  .promises h3 { font-family: var(--display); font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
+  .promises p { margin-top: 10px; font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 30em; }
+  .promises .how { margin-top: 10px; font-size: 14.5px; color: var(--ink-3); }
+  .never { margin-top: 72px; font-family: var(--display); font-size: 24px; line-height: 1.35; letter-spacing: -.015em; max-width: 34em; text-wrap: pretty; }
+
+  /* ---------- what leaves your computer: one plain table ---------- */
+  .leaves .grp td { padding-top: 40px; font-size: 13px; font-weight: 500; color: var(--ink-3); text-transform: none; border-top: 0; }
+  .leaves tbody tr.grp:first-child td { padding-top: 8px; }
+  .leaves td small { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; color: var(--ink-3); }
+  .leaves td:nth-child(2) { color: var(--ink-2); }
+  .leaves td:last-child { color: var(--ink-2); white-space: nowrap; }
+  .after-table { margin-top: 24px; font-size: 15px; line-height: 1.6; color: var(--ink-3); max-width: 46em; }
+
+  /* ---------- turn it off, your data, this website: plain columns ---------- */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .cols > div { padding-top: 24px; border-top: 1px solid var(--line); }
+  .cols h3 { font-size: 20px; letter-spacing: -.015em; }
+  .cols p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .cols code { font-size: 14px; }
+  .cols .arrow { margin-top: 14px; font-size: 15px; }
+
+  /* spacing: the homepage's scale (P-051) */
+  .pv-head { padding-top: 128px; }
+  .section, .section.end { padding-top: 208px; }
+  .section.end { padding-bottom: 208px; }
+  .section > .container > .head { margin-bottom: 72px; }
+  @media (max-width: 1080px) {
+    .pv-head { padding-top: 104px; }
+    .section, .section.end { padding-top: 160px; }
+    .section.end { padding-bottom: 160px; }
+    .section > .container > .head { margin-bottom: 64px; }
+    .cols { grid-template-columns: 1fr 1fr; }
+    .cols > div:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .section, .section.end { padding-top: 136px; }
+    .section.end { padding-bottom: 136px; }
+    .section > .container > .head { margin-bottom: 48px; }
+    .promises, .cols { grid-template-columns: 1fr; gap: 32px; }
+    .cols > div:last-child { grid-column: auto; }
+    /* the table becomes a list */
+    .leaves thead { display: none; }
+    .leaves, .leaves tbody, .leaves tr, .leaves td { display: block; width: 100%; }
+    .leaves tr:not(.grp) { padding: 16px 0; border-top: 1px solid var(--line); }
+    .leaves td { border: 0 !important; padding: 2px 0; white-space: normal !important; }
+    .leaves td:last-child { margin-top: 6px; font-size: 14px; }
+    .leaves .grp td { padding: 32px 0 6px; }
+  }
+  @media (max-width: 640px) {
+    .pv-head { padding-top: 64px; }
+    .pv-head .display { font-size: 42px; }
+    .section, .section.end { padding-top: 112px; }
+    .section.end { padding-bottom: 112px; }
+    .promises h3 { font-size: 24px; }
+    .never { font-size: 20px; margin-top: 48px; }
+  }
+</style>
+</head>
+<body data-page="privacy">
+<main id="main">
+
+  <!-- ======================= HEAD ======================= -->
+  <section class="page-head pv-head">
+    <div class="container">
+      <span class="label reveal">Privacy and data</span>
+      <h1 class="display reveal d1">Your work stays yours.</h1>
+      <p class="lead reveal d1">We never take your files, your code or your AI's questions. Here's the little that does leave your computer, and how to turn it off.</p>
+    </div>
+  </section>
+
+  <!-- ======================= THE PROMISES ======================= -->
+  <section class="section" id="promises">
+    <div class="container">
+      <div class="promises">
+        <div class="reveal">
+          <h3>Your files stay here.</h3>
+          <p>Your files, Artifice's index of them, your memories and your playbooks are read and kept on this computer.</p>
+          <p class="how">Never sent</p>
+        </div>
+        <div class="reveal d1">
+          <h3>So do your AI's questions.</h3>
+          <p>The questions your AI asks and the briefings Artifice gives it stay on this computer too.</p>
+          <p class="how">Never sent, unless you choose to share examples</p>
+        </div>
+        <div class="reveal">
+          <h3>Usage numbers are only counts.</h3>
+          <p>How often Artifice is used and how well it helps, so we can make it better. Never what's in your files, their names, or your questions.</p>
+          <p class="how">Off in Settings › Privacy, anytime</p>
+        </div>
+        <div class="reveal d1">
+          <h3>Your account holds very little.</h3>
+          <p>Your email address, the name you choose and your plan. Delete it yourself, in the app, whenever you like.</p>
+          <p class="how">Account › Delete account</p>
+        </div>
+      </div>
+      <p class="never reveal">We don't sell your data, we don't use it for advertising, and we don't use it to train AI models.</p>
+    </div>
+  </section>
+
+  <!-- ======================= WHAT LEAVES YOUR COMPUTER ======================= -->
+  <section class="section" id="leaves">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">What leaves your computer</span>
+        <h2 class="h2">The little that does, and why.</h2>
+        <p class="lead">If it isn't here, Artifice doesn't send it.</p>
+      </div>
+      <div class="reveal">
+        <table class="table leaves">
+          <caption class="vh">What Artifice sends, why, and whether you can turn it off</caption>
+          <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">Can you turn it off?</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="3">Sent only if you leave it on, or turn it on</td></tr>
+            <tr><td>Usage numbers<small>Counts, timings and categories. Never content</small></td><td>To see what works and fix problems. Kept up to 24 months, in the EU.</td><td>Yes, in Settings › Privacy</td></tr>
+            <tr><td>Crash and error reports<small>Where in Artifice it happened, never the message</small></td><td>To fix bugs. Kept up to 24 months, in the EU.</td><td>Yes, with usage numbers</td></tr>
+            <tr><td>Examples<small>Off unless you turn them on</small></td><td>To see where Artifice helps badly, from real cases, with secrets and personal details removed. Never what's in your files. Kept 90 days.</td><td>Off by default</td></tr>
+            <tr><td>Text for summaries<small>Only if you choose a cloud model for them</small></td><td>To write summaries with the model you chose, using your own key. By default, summaries are made on your computer.</td><td>Off unless you choose it</td></tr>
+            <tr class="grp"><td colspan="3">Needed for your account and plan</td></tr>
+            <tr><td>Your account<small>Email address, name, how you sign in</small></td><td>To give you one account across your computers. Artifice never sees a password.</td><td>No, it's how Artifice works</td></tr>
+            <tr><td>Your plan<small>Your plan, and this computer's name</small></td><td>To confirm your plan and count your computers, up to 3. A paid plan keeps working offline for up to 14 days.</td><td>No</td></tr>
+            <tr><td>Payments<small>Only if you buy Pro</small></td><td>Your card details go straight to our payment provider. We never see your card number.</td><td>Only if you buy Pro</td></tr>
+            <tr><td>Student check<small>Your school email address</small></td><td>To confirm you're a student. It's kept with your account, for next year's check and to keep your account secure.</td><td>Only if you ask for the student plan</td></tr>
+            <tr><td>Updates<small>A standard download request</small></td><td>To download new versions of Artifice.</td><td>No, updates install themselves</td></tr>
+            <tr class="grp"><td colspan="3">Your choice</td></tr>
+            <tr><td>The monthly letter<small>Your email address, only if you sign up</small></td><td>To send you the letter once a month. Kept until you unsubscribe.</td><td>Unsubscribe in one click</td></tr>
+            <tr><td>Your AI tools<small>Claude Code, Cursor, Codex and others</small></td><td>Artifice hands a briefing to the tool on your computer. What the tool then sends to its own provider is up to the tool.</td><td>Disconnect any tool in AI tools</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after-table reveal">Who we work with, where they are, and the legal detail are all in the <a href="/legal#privacy">Privacy policy</a>.</p>
+    </div>
+  </section>
+
+  <!-- ======================= IN YOUR HANDS ======================= -->
+  <section class="section end" id="control">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">In your hands</span>
+        <h2 class="h2">Turn it off, or delete it.</h2>
+      </div>
+      <div class="cols">
+        <div class="reveal">
+          <h3>Turn it off</h3>
+          <p>In Settings › Privacy, switch off usage numbers. Examples stay off unless you turned them on. Artifice works the same either way.</p>
+          <p>In a terminal: <code>artifice privacy off</code></p>
+          <a class="arrow" href="/docs/getting-started">Turn it off on every computer you manage</a>
+        </div>
+        <div class="reveal d1">
+          <h3>Delete your account</h3>
+          <p>In Artifice, open Account and choose Delete account. Your account and the usage numbers linked to it are deleted, and a Pro subscription is cancelled. Your projects stay on your computer.</p>
+          <p>For anything else, write to <a href="mailto:support@tryartifice.com?subject=Privacy%20request">support@tryartifice.com</a> with "Privacy request" as the subject.</p>
+        </div>
+        <div class="reveal d2">
+          <h3>This website</h3>
+          <p>No cookies, no analytics and no tracking. Your light or dark choice stays in your own browser. Signing in and paying open their own pages, which may set cookies for that step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/icons.js"></script>
+<script src="/assets/site.js"></script>
+<script type="module" src="/js/search.js"></script>
+<script type="module" src="/js/releases.js"></script>
+</body>
+</html>

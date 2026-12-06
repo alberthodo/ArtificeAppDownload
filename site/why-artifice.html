@@ -1,0 +1,223 @@
+<!-- Built from designs/website/why-artifice.html by scripts/port-designs.py. Edit the design, then run the script. -->
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Artifice: seven reasons to love it | Artifice</title>
+<meta name="description" content="Why Artifice: lower AI costs, fewer hallucinations, and an AI that stops relearning your projects. One shared library for every AI your team uses, with your processes kept outside any one AI. Your work stays yours.">
+<link rel="icon" href="/assets/mark.svg?v=ti2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ti2">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Artifice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Why Artifice: seven reasons to love it">
+<meta property="og:description" content="Why Artifice: lower AI costs, fewer hallucinations, and an AI that stops relearning your projects. One shared library for every AI your team uses, with your processes kept outside any one AI. Your work stays yours.">
+<meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artifice: get more out of your AI plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* ==========================================================================
+     Why Artifice (rebuilt 2026-12-03, round 2): reasons, in Cursor's rhythm — a title, one line,
+     then the real product doing it. The scenes are the Artifice app's own pages (its style.css and
+     the markup its pages draw, with demo content) and a recreation of the Claude app, each in an
+     iframe (/assets/scenes/scene.html?s=…), opening finished and playing only while on screen.
+     ========================================================================== */
+  :root { --glide: cubic-bezier(.25, .8, .25, 1); --fade: cubic-bezier(.4, 0, .2, 1); }
+
+  /* ---------- page head ---------- */
+  .why-head .display { max-width: 11.5em; font-size: 64px; }
+  .why-head .lead { margin-top: 20px; max-width: 33em; }
+
+  /* ---------- the two parts ---------- */
+
+  /* ---------- a reason: title and line, then the product doing it ---------- */
+  .rsn { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; align-items: center; margin-top: 16px; padding: 56px; border-radius: 12px; background: var(--sunken); }   /* the homepage bentos' corners (12px, the hero desk's) and gap (16px) */
+  #reasons .rsn:first-child { margin-top: 0; }
+  /* reason 3: the measured numbers, on the same backdrop as the windows */
+  .nums { position: relative; border-radius: var(--r-m); overflow: hidden; isolation: isolate; aspect-ratio: 1100 / 690; display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 24px; padding: 0 6%; color: #fff; background: #0c0a10; }
+  .nums::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--wp, url("/assets/wallpaper-tokyo-neon.jpg")) center / cover no-repeat; filter: saturate(.9) brightness(.85); }
+  .nums div { padding: 22px 20px; border-radius: var(--r-m); background: rgba(20,18,22,.55); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  .nums b { display: block; font: 600 48px/1 var(--display); letter-spacing: -0.03em; }
+  .nums span { display: block; margin-top: 10px; font-size: 14.5px; line-height: 1.4; color: rgba(255,255,255,.78); }
+  /* every second reason mirrors: the app on the left, the words on the right */
+  .rsn.flip { grid-template-columns: 8fr 4fr; }
+  .rsn.flip .rsn-t { order: 2; }
+  .rsn-t .h2 { font-size: 30px; max-width: none; text-wrap: balance; }
+  .rsn-t p { margin-top: 16px; font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 25em; text-wrap: pretty; }
+  .rsn-t .src { margin-top: 18px; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
+  .rsn-t .src b { font-weight: 600; color: var(--ink); }
+  .rsn-t .src a { color: var(--ink-3); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; white-space: nowrap; }
+  .rsn-t .src a:hover { color: var(--ink); }
+
+  /* the stage: a quiet panel in the page's own colours, the app window on it */
+  /* behind each window: a wallpaper, softly blurred; a smaller radius inside the card, as in the bentos */
+  .stage { position: relative; padding: 5%; border-radius: var(--r-m); overflow: hidden; isolation: isolate; background: #0c0a10; }
+  .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--wp, url("/assets/wallpaper-tokyo-neon.jpg")) center / cover no-repeat; filter: saturate(.9) brightness(.85); }
+  .shot { position: relative; width: 100%; aspect-ratio: 1100 / 690; border-radius: var(--r-s); overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 24px 60px -24px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.08); background: var(--bg); }
+  .shot iframe { position: absolute; left: 0; top: 0; width: 1100px; height: 690px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .6)); pointer-events: none; }
+  .stage.narrow .shot { aspect-ratio: 480 / 600; }
+  .stage.narrow .shot iframe { width: 480px; height: 600px; }
+
+  /* ---------- your files stay yours (for companies) ---------- */
+  .keep { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .keep h3 { font: 600 24px/1.25 var(--display); letter-spacing: -0.014em; max-width: 14ch; }
+  .keep p { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 34em; }
+  .keep .actions { margin-top: 24px; }
+  /* Talk to sales with the face from the nav's button */
+  .keep .btn.sales { gap: 8px; }
+  .keep .btn.sales .who { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex: none; }
+  .keep .btn.sales .who img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  @media (max-width: 1080px) {
+    .rsn, .keep { grid-template-columns: 1fr; gap: 32px; }
+    .rsn { margin-top: 16px; padding: 40px; }
+    .rsn.flip { grid-template-columns: 1fr; }
+    .rsn.flip .rsn-t { order: 0; }
+    .rsn-t .h2 { max-width: 18ch; }
+    .rsn-t p { max-width: 34em; }
+  }
+  @media (max-width: 860px) {
+    .why-head .display { font-size: 42px; }
+
+    .rsn-t .h2 { font-size: 26px; }
+    .stage { padding: 14px; border-radius: var(--r-m); }
+    .nums { aspect-ratio: auto; grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+    .nums b { font-size: 36px; }
+    .rsn { padding: 24px 16px 16px; border-radius: 12px; gap: 24px; }
+  }
+
+  /* Spacing: the homepage's (P-051), so the site has one rhythm.
+     page top to title 128 / 104 / 64 · title to the first card 104 / 88 / 64 (the hero to its video) · cards 64 / 48 / 32 apart
+     · cards to the block after them 72 / 64 / 48 (heading to content) · final 232+208 / 176+160 / 120+112 */
+  .why-head { padding-top: 128px; }
+  #reasons { padding-top: 104px; }
+  .keep { margin-top: 72px; }
+  .rsn { margin-top: 64px; }
+  .final { padding: 232px 0 208px; }
+  @media (max-width: 1080px) {
+    .why-head { padding-top: 104px; } #reasons { padding-top: 88px; }
+    .keep { margin-top: 64px; }
+    .rsn { margin-top: 48px; }
+    .final { padding: 176px 0 160px; }
+  }
+  @media (max-width: 640px) {
+    .why-head { padding-top: 64px; } #reasons { padding-top: 64px; }
+    .keep { margin-top: 48px; }
+    .rsn { margin-top: 32px; }
+    .final { padding: 120px 0 112px; }
+  }
+</style>
+</head>
+<body data-page="why">
+<main id="main">
+
+  <!-- ======================= PAGE HEAD ======================= -->
+  <section class="page-head why-head">
+    <div class="container">
+      <span class="label reveal">For teams that work with AI</span>
+      <h1 class="display reveal d1">Reasons to love Artifice.</h1>
+    </div>
+  </section>
+
+  <!-- ======================= THE REASONS ======================= -->
+  <section class="part" id="reasons">
+    <div class="container">
+
+      <article style="--wp: url(/assets/wallpaper-tokyo-neon.jpg)" class="rsn">
+        <div class="rsn-t reveal">
+          <h2 class="h2">Your team stays AI-agnostic.</h2>
+          <p>Your processes, skills and pipelines live in Artifice, not inside one AI. Switch tools or use several, and nothing starts over.</p>
+        </div>
+        <div class="stage reveal d1"><div class="shot"><iframe data-s="tools" title="Artifice's AI tools page: Claude, Windsurf, Cursor, Codex and GitHub Copilot connected, and Gemini CLI connected in a click" loading="lazy" tabindex="-1"></iframe></div></div>
+      </article>
+
+      <article style="--wp: url(/assets/wallpaper-rain-umbrella.jpg)" class="rsn flip">
+        <div class="rsn-t reveal">
+          <h2 class="h2">Your AI stops relearning your projects.</h2>
+          <p>Every session starts with the passages it needs, instead of spending tokens reading through your code and docs again.</p>
+        </div>
+        <div class="stage reveal d1"><div class="shot"><iframe data-s="activity" title="Artifice's Activity page: each question your AI asked, what it was given and the tokens it saved" loading="lazy" tabindex="-1"></iframe></div></div>
+      </article>
+
+      <article style="--wp: url(/assets/wallpaper-office-floors-night.jpg)" class="rsn">
+        <div class="rsn-t reveal">
+          <h2 class="h2">Lower AI costs. More done.</h2>
+          <p>Fewer tokens per prompt and shorter waits, so your team's plans go further.</p>
+          <p class="src">Measured on prompts about code. <a href="/how-we-count">How we count</a></p>
+        </div>
+        <div class="nums reveal d1">
+          <div><b>28%</b><span>less spent per prompt</span></div>
+          <div><b>37%</b><span>less waiting for answers</span></div>
+          <div><b>~40%</b><span>more prompts from the same plan</span></div>
+        </div>
+      </article>
+
+      <article style="--wp: url(/assets/wallpaper-tokyo-bicycles.jpg)" class="rsn flip">
+        <div class="rsn-t reveal">
+          <h2 class="h2">Fewer hallucinations. Always up to date.</h2>
+          <p>Your AI answers from your actual files, not guesses. When a file changes, Artifice flags what your AI remembered from it.</p>
+          <p class="src">Answers scored <b>8.2 out of 10</b> with Artifice, 6.6 without. <b>56 of 58</b> out-of-date memories caught. <a href="/how-we-count">How we count</a></p>
+        </div>
+        <div class="stage reveal d1"><div class="shot"><iframe data-s="memory" title="Artifice's Memory page: release-process.md changes, the memory that came from it is flagged, then updated" loading="lazy" tabindex="-1"></iframe></div></div>
+      </article>
+
+      <article style="--wp: url(/assets/wallpaper-shinjuku-lanterns.jpg)" class="rsn">
+        <div class="rsn-t reveal">
+          <h2 class="h2">Your scattered company data, in reach.</h2>
+          <p>Repos, shared folders, Word, Excel, PowerPoint and PDFs, all in one library your AI can search.</p>
+        </div>
+        <div class="stage reveal d1"><div class="shot"><iframe data-s="claude" title="The Claude app answering questions about a travel policy, a budget sheet and a system diagram, from those files, through Artifice" loading="lazy" tabindex="-1"></iframe></div></div>
+      </article>
+
+      <article style="--wp: url(/assets/wallpaper-kyoto-wooden-street.jpg)" class="rsn flip">
+        <div class="rsn-t reveal">
+          <h2 class="h2">Automated tasks that cost less.</h2>
+          <p>Turn a repeated task into a playbook. Any AI runs the same steps, starting from what it needs, so each run costs less.</p>
+        </div>
+        <div class="stage reveal d1"><div class="shot"><iframe data-s="playbook" title="Artifice's Playbooks page: the Release checklist runs step by step and the run joins the earlier runs by Codex and Cursor" loading="lazy" tabindex="-1"></iframe></div></div>
+      </article>
+
+      <article style="--wp: url(/assets/wallpaper-quiet-shopping-lane.jpg)" class="rsn">
+        <div class="rsn-t reveal">
+          <h2 class="h2">One library for every AI your team uses.</h2>
+          <p>Claude, Cursor, Codex, GitHub Copilot, Windsurf and Gemini CLI all draw from the same library, across every project.</p>
+        </div>
+        <div class="stage reveal d1"><div class="shot"><iframe data-s="company" title="Artifice's Activity across all projects: Cursor, Claude, Codex, Claude Code and GitHub Copilot answered from web-app, Sales, mobile-ios, Legal, payments-api and Support" loading="lazy" tabindex="-1"></iframe></div></div>
+      </article>
+
+      <div class="keep reveal">
+        <h3>Private by design.</h3>
+        <div>
+          <p>Your work belongs to you, and that should never be in question. We respect it, and we don't take anything: not your documents, not your code, not your personal data. If you'd like to help make Artifice better, you can opt in to our data partnership program.</p>
+          <div class="actions"><a class="btn" href="/privacy-and-data">How privacy works</a><a class="btn link sales" href="mailto:info@tryartifice.com?subject=Artifice%20for%20our%20team"><span class="who" aria-hidden="true"><img src="/assets/avatar-placeholder.jpg" alt=""></span>Talk to sales</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FINAL ======================= -->
+  <section class="final">
+    <div class="container">
+      <h2 class="h1 reveal">Your AI's new companion.</h2>
+      <p class="lead reveal d1">Artifice pays for itself and then some, and makes AI better for you and your whole team.</p>
+      <div class="actions reveal d2">
+        <a class="btn primary lg" href="/download"><svg data-dl-icon></svg><span data-dl-label>Download for Mac</span></a>
+      </div>
+      <div class="reassure reveal d2"><span>14 days free, no card</span><span>Free for students</span></div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/icons.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/pages/why-artifice.js"></script>
+<script type="module" src="/js/search.js"></script>
+<script type="module" src="/js/releases.js"></script>
+</body>
+</html>

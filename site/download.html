@@ -1,0 +1,440 @@
+<!-- Built from designs/website/download.html by scripts/port-designs.py. Edit the design, then run the script. -->
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download: Artifice for Mac and Windows | Artifice</title>
+<meta name="description" content="Download Artifice 0.1.8 for Mac (Apple silicon or Intel) or Windows (x64 or Arm). Install it, add a folder and connect the AI you already use, such as Claude Code, Cursor or Codex. 14 days free, no card.">
+<link rel="icon" href="/assets/mark.svg?v=ti2" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ti2">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181A" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Artifice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Download: Artifice for Mac and Windows">
+<meta property="og:description" content="Download Artifice 0.1.8 for Mac (Apple silicon or Intel) or Windows (x64 or Arm). Install it, add a folder and connect the AI you already use, such as Claude Code, Cursor or Codex. 14 days free, no card.">
+<meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artifice: get more out of your AI plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/product.css">
+<link rel="stylesheet" href="/assets/walk.css">
+<style>
+  /* without JavaScript, show the version for "any computer" */
+  .no-js [data-os-show]:not([data-os-show~="other"]) { display: none; }
+  :root { --card-r: 12px; }   /* the homepage bentos' and Why cards' corners */
+
+  /* ---------- head: the shared page head (Why, Pricing, Docs, What's new) ---------- */
+  .dl-head .display { max-width: 11.5em; font-size: 64px; }
+  .dl-go { margin-top: 40px; }
+  .dl-go .actions { gap: 12px 16px; }
+  .dl-file { margin-top: 16px; font-size: 14px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .dl-file b { font-weight: 500; color: var(--ink-2); }
+  .dl-alt { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+  .dl-alt a { color: var(--ink); font-weight: 500; }
+  .dl-alt .sz { color: var(--ink-3); }
+  /* after the click: the button gives way to what happens next */
+  .dl-started { display: none; max-width: 34em; padding: 18px 20px; border-radius: var(--card-r); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-s); }
+  .dl-started .t { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+  .dl-started p { margin-top: 6px; font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+  .dl-started p a { color: var(--ink); }
+  .dl-go.started .actions, .dl-go.started .dl-file, .dl-go.started .dl-alt { display: none; }
+  .dl-go.started .dl-started { display: block; animation: dl-in .5s var(--fade); }
+  @keyframes dl-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* phone: get the link to your computer */
+  .send { margin-top: 40px; }
+  .send-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .send .small { margin-top: 14px; }
+
+  /* the disk image window, and the Windows installer */
+  .dmg { width: 100%; max-width: 340px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; box-shadow: var(--shadow-l, var(--shadow-m)); overflow: hidden; }
+  .dmg-bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: var(--sunken); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink-3); }
+  .dmg-bar .lights { gap: 6px; } .dmg-bar .lights i { width: 9px; height: 9px; }
+  .dmg-bar span:last-child { flex: 1; text-align: center; margin-right: 40px; }
+  .dmg-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 30px 20px 24px; text-align: center; font-size: 12.5px; color: var(--ink-2); }
+  .dmg-in img, .dmg-in .fold { width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 13px; }
+  .dmg-in .fold { display: grid; place-items: center; background: var(--sunken); border: 1px solid var(--line); color: var(--ink-2); }
+  .dmg-in .fold svg { width: 28px; height: 28px; }
+  .dmg-in .to { color: var(--ink-3); font-size: 20px; }
+  .inst-bar { height: 32px; display: flex; align-items: center; padding: 0 0 0 14px; background: var(--sunken); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
+  .inst-bar i { margin-left: auto; width: 38px; text-align: center; font-style: normal; color: var(--ink-3); font-size: 11.5px; }
+  .inst-bar i + i { margin-left: 0; }
+  .inst-in { padding: 20px; }
+
+  .walk-warn { margin-top: 16px; }
+  .walk-warn .note { font-size: 14.5px; }
+
+  /* ---------- every download ---------- */
+  .builds-meta { margin-bottom: 24px; font-size: 15px; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .builds-meta a { color: var(--ink-2); }
+  .builds td, .builds th { vertical-align: middle; }
+  .builds .os { display: flex; align-items: center; gap: 12px; }
+  .builds .os small { display: block; font-weight: 400; font-size: 13.5px; color: var(--ink-3); }
+  .builds td.file { font: 13.5px var(--mono); color: var(--ink-2); }
+  .builds td.size { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+  .builds td:last-child, .builds th:last-child { text-align: right; padding-right: 0; }
+  .builds tr.mine td { background: color-mix(in srgb, var(--sunken) 70%, transparent); }
+  .builds tr.mine td:first-child { box-shadow: inset 2px 0 0 var(--ink); padding-left: 14px; }
+  .builds .yours { display: none; margin-left: 8px; }
+  .builds tr.mine .yours { display: inline-flex; }
+  .which { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .which .note { font-size: 14.5px; }
+  .need-h { margin: 72px 0 24px; font-size: 22px; letter-spacing: -0.015em; }
+  @media (max-width: 860px) { .need-h { margin-top: 56px; } }
+
+  /* ---------- cards in the homepage bento's style ---------- */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cards.two { grid-template-columns: 1fr 1fr; }
+  .card { display: flex; flex-direction: column; padding: 32px; border: 1px solid var(--line); border-radius: var(--card-r); background: var(--surface); box-shadow: var(--shadow-s); }
+  .card h3 { font-size: 18px; letter-spacing: -0.01em; }
+  .card p { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); line-height: 1.6; }
+  .card .fine { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); line-height: 1.55; }
+  .card .arrow { margin-top: 16px; font-size: 15px; }
+  .card .links { margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .card .links .arrow { margin-top: 0; }
+  .upd { margin-top: 22px; max-width: 260px; padding: 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; }
+  .upd b { display: block; font-weight: 600; }
+  .upd span { font-size: 12px; color: var(--ink-3); }
+  .upd .mi-btn { margin-top: 10px; height: 28px; font-size: 12px; }
+  .menu-line { margin-top: 14px; font-size: 14px; color: var(--ink-3); }
+
+  /* ---------- for developers: folded away ---------- */
+  .dev { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--card-r); background: var(--surface); box-shadow: var(--shadow-s); }
+  .dev summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 22px 32px; }
+  .dev summary::-webkit-details-marker { display: none; }
+  .dev summary .t { font-weight: 500; }
+  .dev summary .s { color: var(--ink-3); font-size: 15px; }
+  .dev summary .chev { margin-left: auto; width: 8px; height: 8px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(45deg) translate(-2px, -2px); transition: transform .3s var(--fade); flex: none; }
+  .dev[open] summary .chev { transform: rotate(-135deg) translate(-2px, -2px); }
+  .dev summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: var(--card-r); }
+  .dev-in { padding: 0 32px 32px; max-width: 760px; }
+  .dev-in > p { font-size: 15.5px; color: var(--ink-2); line-height: 1.6; }
+  .dev-in .code { margin-top: 18px; }
+  .dev-in .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .dev-in .after { margin-top: 18px; }
+  .dev-in .after .code { margin-top: 10px; }
+  .dev-in .arrow { margin-top: 20px; font-size: 15px; }
+
+  /* spacing: the homepage's scale (P-051) — top 128 / 104 / 64 · heading to content 72 / 64 / 48 · sections 208 / 160 / 136 / 112 · last section closes with 208 */
+  .dl-head { padding-top: 128px; }
+  .section, .section.end { padding-top: 208px; }
+  .section.end { padding-bottom: 208px; }
+  .section > .container > .head { margin-bottom: 72px; }
+  @media (max-width: 1080px) {
+    .dl-head { padding-top: 104px; }
+    .section, .section.end { padding-top: 160px; }
+    .section.end { padding-bottom: 160px; }
+    .section > .container > .head { margin-bottom: 64px; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .cards > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .section, .section.end { padding-top: 136px; }
+    .section.end { padding-bottom: 136px; }
+    .section > .container > .head { margin-bottom: 48px; }
+    .dl-go .actions .btn.lg { flex: 1 1 100%; }
+    .send-row .btn { flex: 1 1 100%; }
+    .which, .cards, .cards.two { grid-template-columns: 1fr; }
+    .cards > .card:last-child:nth-child(odd) { grid-column: auto; }
+    .card { padding: 24px; }
+    .dev summary { padding: 20px 24px; flex-wrap: wrap; }
+    .dev summary .s { order: 3; flex-basis: 100%; font-size: 14px; }
+    .dev-in { padding: 0 24px 24px; }
+    /* the builds table becomes a list */
+    .builds thead { display: none; }
+    .builds, .builds tbody, .builds tr, .builds td { display: block; width: 100%; }
+    .builds tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .builds tbody tr:last-child { border-bottom: 1px solid var(--line); }
+    .builds tr.mine td:first-child { box-shadow: none; padding-left: 0; }
+    .builds tr.mine { background: color-mix(in srgb, var(--sunken) 70%, transparent); box-shadow: inset 2px 0 0 var(--ink); padding-left: 14px; padding-right: 10px; }
+    .builds tr.mine td { background: none; }
+    .builds td { border: 0 !important; padding: 0; }
+    .builds td:first-child { grid-column: 1 / -1; }
+    .builds td.file { grid-column: 1; font-size: 13px; }
+    .builds td.size { grid-column: 1; font-size: 13.5px; }
+    .builds td:last-child { grid-column: 2; grid-row: 2 / span 2; align-self: center; }
+  }
+  @media (max-width: 640px) {
+    .dl-head { padding-top: 64px; }
+    .dl-head .display { font-size: 42px; }
+    .section, .section.end { padding-top: 112px; }
+    .section.end { padding-bottom: 112px; }
+  }
+</style>
+</head>
+<body data-page="download">
+<main id="main">
+
+  <!-- ======================= HEAD: one button for this computer ======================= -->
+  <section class="page-head dl-head">
+    <div class="container">
+      <span class="label reveal">Download</span>
+
+      <!-- Mac -->
+      <div data-os-show="mac">
+        <h1 class="display reveal d1">Download Artifice for your Mac.</h1>
+        <p class="lead reveal d1">Install it, add a folder, and connect the AI you already use. 14 days free, no card needed.</p>
+        <div class="dl-go reveal d2">
+          <div class="actions"><a class="btn primary lg" data-start href="https://github.com/alberthodo/ArtificeAppDownload/releases/download/v0.1.8/Artifice_0.1.8_aarch64.dmg">Download for Mac</a></div>
+          <div class="dl-file"><span><b>Apple silicon</b> (M1 and later)</span><span>.dmg</span><span>126.4 MB</span><span>Version 0.1.8</span></div>
+          <p class="dl-alt">Mac with an Intel processor? <a data-start href="https://github.com/alberthodo/ArtificeAppDownload/releases/download/v0.1.8/Artifice_0.1.8_x64.dmg">Download for Intel</a> <span class="sz">(127.3 MB)</span></p>
+          <div class="dl-started" role="status" aria-live="polite">
+            <div class="t">Your download has started.</div>
+            <p>Open it when it finishes, then follow <a href="#steps">the four steps below</a>. Didn't start? <a data-again href="#">Download again</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Windows -->
+      <div data-os-show="windows">
+        <h1 class="display reveal d1">Download Artifice for Windows.</h1>
+        <p class="lead reveal d1">Install it, add a folder, and connect the AI you already use. 14 days free, no card needed.</p>
+        <div class="dl-go reveal d2">
+          <div class="actions"><a class="btn primary lg" data-start href="https://github.com/alberthodo/ArtificeAppDownload/releases/download/v0.1.8/Artifice_0.1.8_x64-setup.exe">Download for Windows</a></div>
+          <div class="dl-file"><span><b>x64</b> (most Windows PCs)</span><span>.exe installer</span><span>118.1 MB</span><span>Version 0.1.8</span></div>
+          <p class="dl-alt">On a Snapdragon or other Arm PC? <a data-start href="https://github.com/alberthodo/ArtificeAppDownload/releases/download/v0.1.8/Artifice_0.1.8_arm64-setup.exe">Download for Arm</a> <span class="sz">(117.0 MB)</span></p>
+          <div class="dl-started" role="status" aria-live="polite">
+            <div class="t">Your download has started.</div>
+            <p>Run it when it finishes, then follow <a href="#steps">the four steps below</a>. Didn't start? <a data-again href="#">Download again</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- a computer we can't tell -->
+      <div data-os-show="other">
+        <h1 class="display reveal d1">Download Artifice for Mac or Windows.</h1>
+        <p class="lead reveal d1">Choose your computer. Then install it, add a folder, and connect the AI you already use. 14 days free, no card needed.</p>
+        <div class="dl-go reveal d2">
+          <div class="actions">
+            <a class="btn primary lg" data-start href="https://github.com/alberthodo/ArtificeAppDownload/releases/download/v0.1.8/Artifice_0.1.8_aarch64.dmg">Download for Mac</a>
+            <a class="btn primary lg" data-start href="https://github.com/alberthodo/ArtificeAppDownload/releases/download/v0.1.8/Artifice_0.1.8_x64-setup.exe">Download for Windows</a>
+          </div>
+          <p class="dl-alt" style="margin-top:16px">For Apple silicon Macs and most Windows PCs. Intel Macs and Arm PCs are in <a href="#builds">every download</a>, below. There's no Linux version.</p>
+          <div class="dl-started" role="status" aria-live="polite">
+            <div class="t">Your download has started.</div>
+            <p>Open it when it finishes, then follow <a href="#steps">the four steps below</a>. Didn't start? <a data-again href="#">Download again</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- a phone or tablet -->
+      <div data-os-show="phone">
+        <h1 class="display reveal d1">Artifice runs on your Mac or PC.</h1>
+        <p class="lead reveal d1">It reads folders on your computer, so it installs there, not on a phone. Take the link with you and open it on your computer.</p>
+        <div class="send reveal d2" id="send">
+          <div class="send-row">
+            <a class="btn primary lg" href="mailto:?subject=Download%20Artifice&amp;body=Download%20Artifice%20for%20Mac%20or%20Windows%3A%20https%3A%2F%2Ftryartifice.com%2Fdownload">Email it to yourself</a>
+            <button class="btn lg" type="button" data-copy-text="https://tryartifice.com/download">Copy the link</button>
+          </div>
+          <p class="small">The email opens in your own mail app, ready to send to yourself. Nothing is sent from this page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= THE FOUR STEPS ======================= -->
+  <section class="section" id="steps">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">After the download</span>
+        <h2 class="h2">From the download to your first briefing.</h2>
+        <p class="lead">Four short steps. Artifice walks you through them the first time it opens.</p>
+      </div>
+
+      <div class="walk reveal" id="walk">
+        <div class="walk-steps" role="tablist" aria-label="The four steps">
+          <button class="ws" role="tab" id="ws-0" aria-controls="fr-0" aria-selected="true" type="button">
+            <span class="t"><span class="n">1</span>Install it.</span>
+            <span class="ws-b"><span class="ws-bi"><span class="d" data-os-show="mac other phone">On a Mac, open the <b>.dmg</b> and drag Artifice into Applications.</span><span class="d" data-os-show="windows other phone">On Windows, run the installer. It installs for you only, with no administrator password.</span></span></span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="ws" role="tab" id="ws-1" aria-controls="fr-1" aria-selected="false" type="button">
+            <span class="t"><span class="n">2</span>Sign in and start your trial.</span>
+            <span class="ws-b"><span class="ws-bi"><span class="d">Your browser opens. Continue with Google or Microsoft, or with a link sent to your email. Then start the 14-day free trial, with no card.</span></span></span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="ws" role="tab" id="ws-2" aria-controls="fr-2" aria-selected="false" type="button">
+            <span class="t"><span class="n">3</span>Add a folder.</span>
+            <span class="ws-b"><span class="ws-bi"><span class="d">A codebase, a folder of documents or a shared drive folder. Artifice reads it on this computer and never changes your files.</span></span></span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="ws" role="tab" id="ws-3" aria-controls="fr-3" aria-selected="false" type="button">
+            <span class="t"><span class="n">4</span>Connect your AI.</span>
+            <span class="ws-b"><span class="ws-bi"><span class="d">Artifice lists the AI tools on your computer. Click <b>Connect</b>, start a new chat, and ask about your folder. The first briefing shows on Home.</span></span></span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+
+        <div class="walk-stage" aria-live="off">
+          <!-- 1: install -->
+          <div class="fr on" id="fr-0" role="tabpanel" aria-labelledby="ws-0">
+            <div class="dmg" data-os-show="mac other phone" aria-hidden="true">
+              <div class="dmg-bar"><span class="lights"><i></i><i></i><i></i></span><span>Artifice</span></div>
+              <div class="dmg-in"><div><img class="drag" src="/assets/mark.svg" alt="">Artifice</div><span class="to">→</span><div><span class="fold"><svg data-i="folder"></svg></span>Applications</div></div>
+            </div>
+            <div class="dmg" data-os-show="windows" aria-hidden="true">
+              <div class="inst-bar">Artifice Setup<i>—</i><i>✕</i></div>
+              <div class="inst-in"><div class="mi-t">Installing Artifice</div><div class="mi-s">Installs for you only. No administrator password needed.</div><div class="mi-bar"><span class="fill"></span></div></div>
+            </div>
+          </div>
+          <!-- 2: sign in -->
+          <div class="fr" id="fr-1" role="tabpanel" aria-labelledby="ws-1">
+            <div class="mi" aria-hidden="true">
+              <img class="mi-mark" src="/assets/mark.svg" alt="">
+              <div class="mi-t">Sign in to Artifice</div>
+              <div class="mi-s">New here? The same button creates your account. No password needed.</div>
+              <span class="mi-btn primary press">Sign in with your browser</span>
+            </div>
+          </div>
+          <!-- 3: a folder -->
+          <div class="fr" id="fr-2" role="tabpanel" aria-labelledby="ws-2">
+            <div class="mi" aria-hidden="true">
+              <div class="mi-t">Which folder should your AI know about?</div>
+              <div class="mi-folder"><svg data-i="folder"></svg><span><span class="nm">acme</span><br><span class="p">~/Documents/acme</span></span><span class="rd">Reading</span></div>
+              <div class="mi-bar"><span class="fill"></span></div>
+              <div class="mi-s" style="margin-top:12px">Artifice only reads your files; it never changes them.</div>
+            </div>
+          </div>
+          <!-- 4: connect -->
+          <div class="fr" id="fr-3" role="tabpanel" aria-labelledby="ws-3">
+            <div class="mi" aria-hidden="true">
+              <div class="mi-t">Which AI should use acme?</div>
+              <div class="mi-s">Connect once; it then works in every project you add.</div>
+              <div class="mi-row"><span class="ic claude"><svg data-i="terminal"></svg></span>Claude Code<span class="end"><span class="mi-btn now">Connect</span><span class="on later">Connected</span></span></div>
+              <div class="mi-row"><span class="ic"><svg data-i="code"></svg></span>Cursor<span class="end"><span class="mi-btn">Connect</span></span></div>
+              <div class="mi-row"><span class="ic"><svg data-i="terminal"></svg></span>Codex<span class="end"><span class="mi-btn">Connect</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="walk-warn reveal">
+        <p class="note" data-os-show="mac other phone"><span>The first time you open it, your Mac may say it can't check Artifice. Go to <strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. You only do this once.</span></p>
+        <p class="note" data-os-show="windows other phone" style="margin-top:8px"><span>If Windows says it protected your PC, click <strong>More info</strong>, then <strong>Run anyway</strong>.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EVERY DOWNLOAD ======================= -->
+  <section class="section" id="builds">
+    <div class="container">
+      <div class="head reveal">
+        <span class="label">Every download</span>
+        <h2 class="h2">Every computer Artifice runs on.</h2>
+      </div>
+      <p class="builds-meta reveal"><span class="version">0.1.8</span><span>Released November 10, 2026</span><span>·</span><a href="/changelog#v0-1-8">What's new in 0.1.8</a><span>·</span><a href="https://github.com/alberthodo/ArtificeAppDownload/releases">Older versions on GitHub</a><span>·</span><span>No Linux version</span></p>
+      <div class="reveal">
+        <table class="table builds">
+          <caption class="vh">Artifice 0.1.8 installers</caption>
+          <thead><tr><th scope="col">Computer</th><th scope="col">File</th><th scope="col">Size</th><th scope="col"><span class="vh">Download</span></th></tr></thead>
+          <tbody>
+            <tr data-build="mac">
+              <td><div class="os"><span>Mac · Apple silicon<span class="tag yours">Likely yours</span><small>M1 and later</small></span></div></td>
+              <td class="file">.dmg</td>
+              <td class="size">126.4 MB</td>
+              <td><a class="btn sm" data-start href="https://github.com/alberthodo/ArtificeAppDownload/releases/download/v0.1.8/Artifice_0.1.8_aarch64.dmg">Download</a></td>
+            </tr>
+            <tr>
+              <td><div class="os"><span>Mac · Intel<small>Macs with an Intel processor</small></span></div></td>
+              <td class="file">.dmg</td>
+              <td class="size">127.3 MB</td>
+              <td><a class="btn sm" data-start href="https://github.com/alberthodo/ArtificeAppDownload/releases/download/v0.1.8/Artifice_0.1.8_x64.dmg">Download</a></td>
+            </tr>
+            <tr data-build="windows">
+              <td><div class="os"><span>Windows · x64<span class="tag yours">Likely yours</span><small>Most Windows PCs</small></span></div></td>
+              <td class="file">.exe installer</td>
+              <td class="size">118.1 MB</td>
+              <td><a class="btn sm" data-start href="https://github.com/alberthodo/ArtificeAppDownload/releases/download/v0.1.8/Artifice_0.1.8_x64-setup.exe">Download</a></td>
+            </tr>
+            <tr>
+              <td><div class="os"><span>Windows · Arm<small>Snapdragon and other Arm PCs</small></span></div></td>
+              <td class="file">.exe installer</td>
+              <td class="size">117.0 MB</td>
+              <td><a class="btn sm" data-start href="https://github.com/alberthodo/ArtificeAppDownload/releases/download/v0.1.8/Artifice_0.1.8_arm64-setup.exe">Download</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="which reveal">
+        <p class="note"><span><strong>Which Mac?</strong> Open the Apple menu › About This Mac. If it lists a <strong>Chip</strong>, such as Apple M2, it's Apple silicon. If it lists a <strong>Processor</strong> from Intel, choose the Intel download.</span></p>
+        <p class="note"><span><strong>Which PC?</strong> Open Settings › System › About. Under <strong>System type</strong>, "x64-based processor" means x64, and "ARM-based processor" means Arm.</span></p>
+      </div>
+
+      <h3 class="need-h reveal">What you need</h3>
+      <div class="cards">
+        <div class="card reveal">
+          <h3>Scans and pictures, on a Mac</h3>
+          <p>Artifice reads the text in scanned PDFs, screenshots and whiteboard photos using your Mac's own text recognition. Everything else works the same on Windows.</p>
+        </div>
+        <div class="card reveal d1">
+          <h3>The AI you already use</h3>
+          <p>Claude, Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Antigravity, Windsurf, VS Code, or any app that supports MCP.</p>
+        </div>
+        <div class="card reveal d2">
+          <h3>The internet, now and then</h3>
+          <p>To sign in and to confirm your plan. Between checks Artifice works offline, for up to 14 days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= UPDATES, HELP, DEVELOPERS ======================= -->
+  <section class="section end">
+    <div class="container">
+      <div class="cards two">
+        <div class="card reveal">
+          <h3>Artifice updates itself.</h3>
+          <p>When an update is ready, a line at the bottom of the sidebar offers to restart. Your AI tools carry on, and use the new version the next time they ask.</p>
+          <div class="upd" aria-hidden="true"><b>Update ready</b><span>Artifice 0.1.8</span><br><span class="mi-btn primary">Restart to update</span></div>
+          <p class="menu-line">Or check yourself: <strong>File › Check for Updates…</strong></p>
+        </div>
+        <div class="card reveal d1">
+          <h3>Stuck on a step?</h3>
+          <p>Write to us with what you see, and a screenshot if you can. The people who make Artifice read every email.</p>
+          <div class="links">
+            <a class="arrow" href="mailto:support@tryartifice.com">support@tryartifice.com</a>
+            <a class="arrow" href="/docs/getting-started">Getting started guide</a>
+          </div>
+        </div>
+      </div>
+
+      <details class="dev reveal" id="cli">
+        <summary><span class="t">For developers: the <code>artifice</code> command</span><span class="s">It comes with the app, for scripts, servers and agents.</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="dev-in">
+          <p>The program inside Artifice answers every command. Give it a short name once, then open a new terminal.</p>
+          <div class="code">
+            <div class="code-bar" role="tablist"><button aria-selected="true" data-tab="mac">Mac (zsh)</button><button aria-selected="false" data-tab="win">Windows (PowerShell)</button></div>
+            <button class="copy" type="button">Copy</button>
+<pre data-tab="mac"><span class="c"># add this line to ~/.zshrc</span>
+alias artifice=<span class="s">"/Applications/Artifice.app/Contents/MacOS/artifice-desktop"</span></pre>
+<pre data-tab="win" hidden><span class="c"># add this line to your profile (notepad $PROFILE)</span>
+Set-Alias artifice <span class="s">"$env:LOCALAPPDATA\Artifice\artifice-desktop.exe"</span></pre>
+          </div>
+          <div class="after">
+            <p class="small">Installed Artifice somewhere else? Use that folder instead. Then check it works:</p>
+            <div class="code">
+              <button class="copy" type="button">Copy</button>
+<pre><span class="p">$ </span>artifice --version</pre>
+            </div>
+          </div>
+          <a class="arrow" href="/docs/getting-started">Command line guide</a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<script src="/assets/icons.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/walk.js"></script>
+<script src="/assets/pages/download.js"></script>
+<script type="module" src="/js/search.js"></script>
+<script type="module" src="/js/releases.js"></script>
+</body>
+</html>
