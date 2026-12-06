@@ -117,7 +117,7 @@ function Choose({ to, state, challenge }) {
       <div className="or">or</div>
       <input className="line" type="email" placeholder="Your email" autoComplete="email" aria-label="Your email" value={email} onChange={e => setEmail(e.target.value)} onKeyDown={enter(sendLink)} />
       <button className="btn primary full" disabled={busy} onClick={sendLink}>Email me a sign-in link</button>
-      <p className="center"><button className="plain" onClick={() => { setStep('sso'); setErr(''); }}>Use your company’s single sign-on</button></p>
+      {/* single sign-on is for teams: hidden until teams launch (the sso step still works) */}
       {err && <p className="err">{err}</p>}
     </div>
   </>;
@@ -146,7 +146,7 @@ function Done({ q, to, state }) {
     <h1>You’re signed in</h1>
     {to === 'cli'
       ? <p className="sub">Copy this code and paste it into your terminal.</p>
-      : <p className="sub"><span className="ring" />Going back to Artifice… You can close this tab.</p>}
+      : <p className="sub">Artifice is opening. You can close this tab.</p>}
     {fallback && <div className="col">
       {to === 'app' && <p className="sub center">Artifice didn’t open? Copy this code and paste it into Artifice.</p>}
       <div className="code">{code}</div>

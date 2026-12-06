@@ -93,7 +93,7 @@
         <button class="btn primary si-primary" type="button" data-send>Email me a sign-in link</button>
         <p class="si-err" id="si-err" hidden>That email address doesn't look right.</p>
       </div>
-      <button class="si-plain" type="button" data-go="sso">Use your company's single sign-on</button>
+      <!-- single sign-on is for teams: hidden until teams launch. The step below still opens with ?state=sso. -->
     </div>
 
     <!-- ============ single sign-on ============ -->
@@ -110,48 +110,75 @@
 
     <!-- ============ check your email ============ -->
     <div data-step="sent" hidden>
-      <div class="si-badge"><svg data-i="mail"></svg></div>
-      <h1 style="margin-top:20px">Check your email</h1>
+      <h1>Check your email</h1>
       <p class="si-sub">We sent a sign-in link to <b data-email>maya@acme.com</b>. Open it on this computer. It works for 10 minutes.</p>
       <button class="si-plain" type="button" data-go="choose" style="margin-top:24px">Use a different email</button>
     </div>
 
     <!-- ============ signed in ============ -->
     <div data-step="done" hidden>
-      <div class="si-badge ok"><svg data-i="check"></svg></div>
-      <h1 style="margin-top:20px">You're signed in</h1>
-      <p class="si-sub"><span class="si-going"><span class="si-ring" aria-hidden="true"></span>Going back to Artifice. You can close this tab.</span></p>
+      <h1>You're signed in</h1>
+      <p class="si-sub">Artifice is opening. You can close this tab.</p>
       <div class="si-col">
         <a class="btn primary si-primary" href="artifice://">Return to Artifice</a>
       </div>
       <div class="si-fallback">
         <p class="si-sub">Artifice didn't open? Copy this code and paste it into Artifice.</p>
         <div class="si-code" id="si-code">8f3c1e72-4b9a-4d06-a5e1-29c7d0b6f418</div>
-        <button class="btn" type="button" data-copy-code><svg data-i="copy"></svg><span>Copy code</span></button>
+        <button class="btn" type="button" data-copy-code><span>Copy code</span></button>
         <p class="tiny">It works once, for a few minutes.</p>
+      </div>
+    </div>
+
+    <!-- ============ signed in from the terminal (artifice login) ============ -->
+    <div data-step="terminal" hidden>
+      <h1>You're signed in</h1>
+      <p class="si-sub">Copy this code and paste it into your terminal.</p>
+      <div class="si-fallback" style="border-top:0;padding-top:0">
+        <div class="si-code" id="si-code-t">8f3c1e72-4b9a-4d06-a5e1-29c7d0b6f418</div>
+        <button class="btn" type="button" data-copy-code="si-code-t"><span>Copy code</span></button>
+        <p class="tiny">It works once, for a few minutes.</p>
+      </div>
+    </div>
+
+    <!-- ============ opened on its own, not from the app ============ -->
+    <div data-step="direct" hidden>
+      <h1>Sign in from Artifice</h1>
+      <p class="si-sub">Open Artifice and press Sign in. It brings you back here, ready to finish.</p>
+      <div class="si-col">
+        <a class="btn primary si-primary" href="download.html">Don't have Artifice yet? Download it</a>
+      </div>
+    </div>
+
+    <!-- ============ something went wrong ============ -->
+    <div data-step="error" hidden>
+      <h1>That didn't work</h1>
+      <p class="si-sub">The sign-in didn't finish, or the link has expired. Go back to Artifice and sign in again.</p>
+      <div class="si-col">
+        <a class="btn primary si-primary" href="artifice://">Return to Artifice</a>
       </div>
     </div>
   </div>
 
-  <p class="si-note" data-trial>Your 14-day trial starts the first time you sign in. No card needed.</p>
+  <p class="si-note" data-trial>After you sign in, choose how to use Artifice, including a 14-day free trial with no card.</p>
   <nav class="si-legal" aria-label="Legal"><a href="legal.html">Terms</a><a href="legal.html#privacy">Privacy</a></nav>
 </main>
 
 <script src="assets/icons.js"></script>
 <script src="assets/site.js"></script>
 <script>
-  // One page, four steps: ?state=sent, ?state=done or ?state=sso; the default is choosing a way in.
+  // One page, several steps: ?state=sent, done, terminal, direct, error or sso; the default is choosing a way in.
   (function () {
     const steps = [...document.querySelectorAll('[data-step]')];
     const trial = document.querySelector('[data-trial]');
     const show = name => {
       steps.forEach(s => { s.hidden = s.dataset.step !== name; });
-      trial.hidden = name === 'done';
+      trial.hidden = name !== 'choose' && name !== 'sent';
       const f = document.querySelector(`[data-step="${name}"] input`);
       if (f && name !== 'choose') f.focus();
     };
     const start = new URLSearchParams(location.search).get('state');
-    show(['sent', 'done', 'sso'].includes(start) ? start : 'choose');
+    show(['sent', 'done', 'terminal', 'direct', 'error', 'sso'].includes(start) ? start : 'choose');
 
     document.addEventListener('click', e => {
       const go = e.target.closest('[data-go]');
@@ -166,7 +193,7 @@
       }
       const c = e.target.closest('[data-copy-code]');
       if (c) {
-        const text = document.getElementById('si-code').textContent;
+        const text = document.getElementById(c.dataset.copyCode || 'si-code').textContent;
         (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.resolve()).catch(() => {}).finally(() => {
           c.querySelector('span').textContent = 'Copied';
           setTimeout(() => { c.querySelector('span').textContent = 'Copy code'; }, 1500);
