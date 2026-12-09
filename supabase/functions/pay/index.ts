@@ -63,7 +63,7 @@ async function handle(db: ReturnType<typeof admin>, link: { uid: string; p: stri
     let discount_pct: number | null = null;
     if (e.discount_coupon) discount_pct = (await stripe("GET", `coupons/${e.discount_coupon}`)).percent_off ?? null;
     return reply({
-      mode: link.p, email, publishable_key: cfg.stripe_publishable_key, tax: automaticTax(), paying: paying(e), founding: e.founding, discount_pct,
+      mode: link.p, account: link.uid, email, publishable_key: cfg.stripe_publishable_key, tax: automaticTax(), paying: paying(e), founding: e.founding, discount_pct,
       prices: { monthly: { ...m, label: monthly.label }, yearly: { ...y, label: yearly.label } },
     });
   }

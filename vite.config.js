@@ -14,7 +14,15 @@ const pages = dir => readdirSync(dir).flatMap(f => {
 export default defineConfig({
   root,
   publicDir: join(import.meta.dirname, 'public'),
-  server: { fs: { allow: [import.meta.dirname] } },
+  server: {
+    fs: { allow: [import.meta.dirname] },
+    // PostHog's route, as vercel.json has it (analytics.js only sends from here with ?ph_test)
+    proxy: {
+      '/a7r/static': { target: 'https://eu-assets.i.posthog.com', changeOrigin: true, rewrite: p => p.replace(/^\/a7r/, '') },
+      '/a7r/array': { target: 'https://eu-assets.i.posthog.com', changeOrigin: true, rewrite: p => p.replace(/^\/a7r/, '') },
+      '/a7r': { target: 'https://eu.i.posthog.com', changeOrigin: true, rewrite: p => p.replace(/^\/a7r/, '') },
+    },
+  },
   build: {
     outDir: join(import.meta.dirname, 'dist'),
     emptyOutDir: true,

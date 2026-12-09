@@ -4,6 +4,7 @@
 // The steps are the design's (designs/website/sign-in.html); this does them for real.
 //
 // Settings (Vercel → Project → Environment Variables): VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY (public by design).
+import { track } from './analytics.js';
 const BASE = String(import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
 const ANON = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
@@ -51,6 +52,7 @@ function done() {
   if (!code) {
     const why = q.get('error_description') || new URLSearchParams(location.hash.slice(1)).get('error_description');
     say('error', (why ? why.replace(/\.?$/, '. ') : 'The sign-in didn’t finish, or the link has expired. ') + 'Go back to Artifice and sign in again.');
+    track('web_sign_in_failed', { to, reason: q.get('error') || (why ? 'provider' : 'expired') });
     show('error');
     return;
   }
@@ -58,6 +60,7 @@ function done() {
   copyButtons();
   if (to === 'cli') {
     $('#si-code-t').textContent = code;
+    track('web_sign_in_done', { to: 'cli' });
     show('terminal');
     return;
   }
@@ -67,6 +70,7 @@ function done() {
   const fallback = $('[data-step="done"] .si-fallback');
   fallback.hidden = true;
   show('done');
+  track('web_sign_in_done', { to: 'app' }, true);
   location.href = open;
   setTimeout(() => { fallback.hidden = false; }, 2500);   // Artifice didn't open: the code to paste
 }
@@ -83,6 +87,7 @@ function choose() {
   const providers = idps.map(b => /Microsoft/.test(b.textContent) ? 'azure' : /Apple/.test(b.textContent) ? 'apple' : 'google');
   idps.forEach((b, k) => b.addEventListener('click', () => {
     const p = providers[k];
+    track('web_sign_in_method', { method: p, to }, true);
     location.href = `${BASE}/auth/v1/authorize?provider=${p}&redirect_to=${encodeURIComponent(doneUrl)}&code_challenge=${challenge}&code_challenge_method=s256${p === 'azure' ? '&scopes=email' : ''}`;
   }));
 
@@ -96,7 +101,8 @@ function choose() {
       await auth(`/auth/v1/otp?redirect_to=${encodeURIComponent(doneUrl)}`, { email: v, create_user: true, ...pkce });
       $('[data-email]').textContent = v;
       show('sent');
-    } catch (e) { fail(friendly(e)); }
+      track('web_sign_in_method', { method: 'email_link', to });
+    } catch (e) { fail(friendly(e)); track('web_sign_in_failed', { to, reason: 'email_link', status: e.status }); }
     send.disabled = false; send.textContent = label;
   }
   send.addEventListener('click', sendLink);
@@ -110,7 +116,7 @@ function choose() {
     ssoGo.disabled = true;
     try {
       const r = await auth('/auth/v1/sso', { domain, redirect_to: doneUrl, skip_http_redirect: true, ...pkce });
-      if (r.url) location.href = r.url; else throw new Error('No sign-in page came back.');
+      if (r.url) { track('web_sign_in_method', { method: 'sso', to }, true); location.href = r.url; } else throw new Error('No sign-in page came back.');
     } catch (e) {
       say('sso', e.status === 404 || /provider/i.test(e.message) ? 'Your company hasn’t set up single sign-on with Artifice. Use another way to sign in.' : friendly(e));
       ssoGo.disabled = false;
@@ -122,9 +128,10 @@ function choose() {
     if (go) { show(go.dataset.go); if (go.dataset.go === 'choose') email.focus(); }
   });
   show('choose');
+  track('web_sign_in_viewed', { to });
 }
 
 if (q.get('done') === '1') done();
-else if (!challenge || !state) show('direct');                // opened on its own, not from the app
+else if (!challenge || !state) { show('direct'); track('web_sign_in_viewed', { to: 'none' }); }                // opened on its own, not from the app
 else if (!BASE || !ANON) { say('error', 'Sign-in isn’t open yet. Check back soon.'); show('error'); }
 else choose();

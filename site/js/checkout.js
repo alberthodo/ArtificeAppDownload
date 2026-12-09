@@ -7,6 +7,7 @@
 // payment into the plan, and the app switches to Pro by itself.
 //
 // Settings: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (as for sign-in). The Stripe key comes from the server.
+import { track, identify } from './analytics.js';
 const BASE = String(import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
 const ANON = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
@@ -118,6 +119,7 @@ async function requote() {
 function choose(per) {
   if (per === S.period) return;
   S.period = per; S.quote = null;
+  track('checkout_period_changed', { period: per });
   S.elements && S.elements.update({ amount: S.info.prices[per].amount });
   paint(); requote();
 }
@@ -126,14 +128,17 @@ async function start() {
   if (returned === 'succeeded') {
     const si = q.get('setup_intent');
     if (cardMode && si) pay('card_done', { t, setup_intent: si }).catch(e => message('Update your card', e.message));
+    track(cardMode ? 'card_updated' : 'checkout_succeeded', { after_bank_check: true });
     doneCard();
     return;
   }
-  if (returned) showErr('The payment wasn’t completed. Try again, or use another card.');
+  if (returned) { showErr('The payment wasn’t completed. Try again, or use another card.'); track('checkout_failed', { stage: 'bank_check', reason: returned }); }
   if (!t) { message('Artifice Pro', 'This page opens from Artifice. Open Artifice and choose Pro there.'); return; }
   if (!BASE || !ANON) { message('Artifice Pro', 'Paying isn’t open yet. Check back soon.'); return; }
   try {
     S.info = await pay('info', { t });
+    identify(S.info.account, { email: S.info.email || undefined });
+    track('checkout_viewed', { mode: cardMode ? 'card' : 'checkout', period: S.period, paying: !!S.info.paying, founding: !!S.info.founding, discount_pct: S.info.discount_pct, tax: !!S.info.tax });
     if (!cardMode && S.info.paying) { message('Artifice Pro', 'You already have Pro. Manage it in Artifice, under Account › Plan › Manage billing.'); return; }
     const who = $('.ck-who b');
     if (who && S.info.email) { who.textContent = S.info.email; $('.ck-who').hidden = false; }
@@ -157,6 +162,7 @@ async function start() {
     payment.mount('#ck-payment');
     payment.on('ready', () => { payBtn.disabled = false; });
   } catch (e) {
+    track('checkout_failed', { stage: 'load', reason: e.code || 'error' });
     message(cardMode ? 'Update your card' : 'Artifice Pro', e.message || 'This page couldn’t load.');
   }
 }
@@ -176,6 +182,7 @@ form.addEventListener('submit', async e => {
   const { error: invalid } = await S.elements.submit();
   if (invalid) return;
   S.paying = true; payBtn.disabled = true;
+  track(cardMode ? 'card_update_submitted' : 'checkout_submitted', { period: S.period, country: S.address?.address?.country, total: S.quote?.total, currency: S.info?.prices?.[S.period]?.currency });
   const label = payBtn.textContent;
   payBtn.textContent = cardMode ? 'Saving…' : 'Paying…';
   const back = `${location.origin}/checkout?t=${encodeURIComponent(t)}${cardMode ? '&mode=card' : ''}`;
@@ -196,8 +203,10 @@ form.addEventListener('submit', async e => {
         if (r.error) throw r.error;
       }
     }
+    track(cardMode ? 'card_updated' : 'checkout_succeeded', { period: S.period, total: S.quote?.total, currency: S.info?.prices?.[S.period]?.currency, country: S.address?.address?.country });
     doneCard();
   } catch (x) {
+    track('checkout_failed', { stage: 'pay', reason: x.code || x.decline_code || x.type || 'error', decline: x.decline_code, period: S.period });
     showErr(x.message || 'The payment didn’t go through. Try again, or use another card.');
     payBtn.textContent = label;
   }

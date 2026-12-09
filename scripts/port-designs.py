@@ -57,7 +57,7 @@ REPLACE = {
     ('checkout.html', 'Monthly or yearly, and the success state'): '/js/checkout.js',
     ('docs-article.html', 'Docs article: phone menu'): '/js/docs-page.js',
 }
-EVERY_PAGE = ['/js/search.js', '/js/releases.js']
+EVERY_PAGE = ['/js/analytics.js', '/js/search.js', '/js/releases.js']
 
 # sample content the designs show that a real visitor must never see, even for a moment: (pattern, replacement)
 BLANK = {

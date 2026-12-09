@@ -2,6 +2,25 @@
 
 Every change to Artifice, newest first. Artifice updates itself, so you get these changes without doing anything.
 
+## Version 0.1.9 · Next update
+
+Your AI now uses Artifice by itself, setup takes two minutes, and Artifice has a Pro plan with a free trial.
+
+### New
+
+- **Your AI uses Artifice by itself.** You no longer need to type "use Artifice" or remind your AI. Claude, Claude Code and Codex ask Artifice on their own whenever you ask about your files, and leave it out when they're changing code. After a long conversation is summarised, they're reminded again.
+- **Codex gets briefed too.** Codex now gets the same automatic briefings as Claude Code. Approve Artifice once in Codex › Settings › Hooks.
+- **The right project in chat apps.** In the Claude app, Artifice picks the project your question is about, and says which one it used.
+- **A new setup.** Artifice suggests the folders your AI works in most (found from Claude, Codex, Cursor, VS Code, Windsurf and Antigravity on this computer), connects each AI app in one click, and lets you try it: ask your AI one question and see what Artifice gave it, and how many tokens it saved. Run it again any time from Settings › Set up again.
+- **Pro, a free trial, and free for students.** Everything is free for 14 days. Then choose Pro ($5.99 a month or $59 a year), or use Artifice free with a student email or a code.
+- **Why Artifice stayed quiet.** When your AI asks from a folder that isn't added, the setup says so and offers to add it. Artifice keeps this record on your computer only.
+
+### Improved
+
+- **Long documents.** When the best section is too long to hand over whole, your AI now gets its opening paragraphs, cut at a sentence, instead of only the file's name.
+- **A new look.** A new app icon, and the Artifice wordmark as on the website.
+- **Smoother while reading.** Adding several folders at once no longer makes the window flicker.
+
 ## Version 0.1.8 · Next update
 
 Artifice now reads your documents, not just code and text, and the app is redesigned around what you want to know.
