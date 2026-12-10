@@ -2,10 +2,10 @@
 // visit to the download, the sign-in and the Pro payment.
 //
 // Two levels, so nobody sees a banner before they are counted and nobody is followed without saying yes:
-//   - before any answer, and after "No thanks": cookieless. Nothing is stored in the browser; PostHog
+//   - before any answer, and after "Only necessary": cookieless. Nothing is stored in the browser; PostHog
 //     counts visitors from a daily hash on its own servers. Page views, clicks, scroll depth, heatmaps,
 //     page speed, errors and the events below all still come in.
-//   - after "Allow": PostHog may remember the visitor (returning visits, the same person across pages
+//   - after "Accept all": PostHog may remember the visitor (returning visits, the same person across pages
 //     and days) and record sessions. Recordings mask everything typed, and never run on sign-in or checkout.
 // The answer is kept in this browser; "Cookie choices" in the footer of Terms and Privacy asks again.
 //
@@ -22,11 +22,18 @@ const on = !local || sessionStorage.getItem('ph_test') === '1';
 const path = location.pathname.replace(/\/+$/, '') || '/';
 const sensitive = /^\/(sign-in|checkout|redeem)$/.test(path);   // codes, emails and payment: never recorded
 
+// One-time codes in addresses (the payment link's t, which carries the account id; sign-in's code and
+// tokens) never leave the page: blanked in every address PostHog would send, including $set ones.
+const SECRET_PARAMS = /([?&#])(t|code|token|token_hash|access_token|refresh_token)=[^&#]*/g;
+const scrub = v => (typeof v === 'string' && /^https?:\/\//.test(v) ? v.replace(SECRET_PARAMS, '$1$2=') : v);
+const scrubAll = o => { if (o) for (const k of Object.keys(o)) o[k] = scrub(o[k]); };
+const beforeSend = e => { if (e) { scrubAll(e.properties); scrubAll(e.$set); scrubAll(e.$set_once); } return e; };
+
 if (on) posthog.init(TOKEN, {
   api_host: '/a7r',
   ui_host: 'https://eu.posthog.com',
   defaults: '2026-08-29',
-  cookieless_mode: 'on_reject',        // no storage until "Allow"
+  cookieless_mode: 'on_reject',        // no storage until "Accept all"
   opt_out_capturing_by_default: true,  // ...and until then, count cookielessly instead of not at all
   person_profiles: 'identified_only',
   autocapture: true,                   // clicks, links, form submits, with the element's text
@@ -41,6 +48,10 @@ if (on) posthog.init(TOKEN, {
   persistence: 'localStorage+cookie',
   cross_subdomain_cookie: false,
   debug: local,
+  before_send: beforeSend,
+  // bots and crawlers that run scripts are kept, marked $browser_type: 'bot' (people: 'browser'), so the
+  // dashboard can count them and leave them out of visitor numbers. Without this they're dropped unseen.
+  opt_out_useragent_filter: true,
   loaded: ph => {
     ph.register({ site: 'tryartifice.com', page: path, theme: document.documentElement.dataset.theme || 'system' });
     if (local) ph.register({ environment: 'local' });
@@ -67,8 +78,8 @@ function banner() {
     @media (prefers-reduced-motion: reduce) { .ck-consent { animation: none; } }
   </style>`);
   document.body.insertAdjacentHTML('beforeend', `<section class="ck-consent" role="dialog" aria-label="Cookie choice">
-    <p><b>Can we remember your visits?</b>It helps us see which pages are useful and where the site gets in the way. Never what you type. <a href="/legal#cookies">More</a></p>
-    <div class="actions"><button class="btn sm ghost" data-consent="no">No thanks</button><button class="btn sm primary" data-consent="yes">Allow</button></div>
+    <p><b>Cookies on this site</b>We count visits anonymously to see which pages help. Accept all also lets us remember your visits and see where pages get in the way, never what you type. <a href="/legal#cookies">More</a></p>
+    <div class="actions"><button class="btn sm ghost" data-consent="no">Only necessary</button><button class="btn sm primary" data-consent="yes">Accept all</button></div>
   </section>`);
   const box = document.querySelector('.ck-consent');
   box.addEventListener('click', e => {
