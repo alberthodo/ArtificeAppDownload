@@ -6,6 +6,12 @@
   const S = new URLSearchParams(location.search).get('s') || 'activity';
   const BRAND = {{ICONS}};
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ---- the visitor's computer: Mac shows the traffic lights, Windows its own title bar and Ctrl keys ----
+  const WIN = (() => { try { const o = parent.document.documentElement.dataset.os; if (o) return o === 'windows'; } catch (_) {} return /Windows/.test(navigator.userAgent); })();
+  document.body.classList.toggle('mac-app', !WIN); document.body.classList.toggle('win-app', WIN);
+  const KEY = WIN ? 'Ctrl ' : '⌘';
+  const WB = '<span class="win-btns"><i><svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg></i><i><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor"/></svg></i><i class="x"><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9" stroke="currentColor"/></svg></i></span>';
+  const frame = title => WIN ? `<div class="winbar${title === 'Claude' ? ' cl-bar' : ''}" aria-hidden="true">${title === 'Claude' ? BRAND.Claude : '<img src="../mark.svg" alt="">'}<span>${title}</span>${WB}</div>` : '<div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -34,8 +40,8 @@
   const brand = (name, cls = 'tico brand') => `<span class="${cls}">${BRAND[name] || ''}</span>`;
 
   // ---- the window: macOS controls over the sidebar (shell.js draws the rest) ----
-  const side = (place, proj = 'acme', search = 'Search acme') => `<aside class="side" id="side"><div class="pmenu-wrap"><button class="proj"><span class="av">${esc(proj[0])}</span><span style="min-width:0"><div class="n">${esc(proj)}</div></span><span style="margin-left:auto;color:var(--ink3)">${I('updown')}</span></button></div><button class="search-btn">${I('search')}${esc(search)}<kbd>⌘K</kbd></button><nav class="nav">${['home', 'library', 'memory', 'playbooks', 'activity'].map(p => `<button class="${p === place ? 'on' : ''}">${I(p)}${p[0].toUpperCase() + p.slice(1)}</button>`).join('')}</nav><div class="grow"></div><nav class="nav"><button class="${place === 'tools' ? 'on' : ''}">${I('tools')}AI tools</button><button>${I('settings')}Settings</button></nav><div class="youwrap"><button class="you"><span class="av">ML</span><span class="nm">Maya Lind</span><span class="pl">Pro</span></button></div></aside>`;
-  const app = (place, main, proj, search) => { document.body.innerHTML = `<div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="app">${side(place, proj, search)}<main class="main" id="main"><div><div class="place wide">${main}</div></div></main></div>`; };
+  const side = (place, proj = 'acme', search = 'Search acme') => `<aside class="side" id="side"><div class="pmenu-wrap"><button class="proj"><span class="av">${esc(proj[0])}</span><span style="min-width:0"><div class="n">${esc(proj)}</div></span><span style="margin-left:auto;color:var(--ink3)">${I('updown')}</span></button></div><button class="search-btn">${I('search')}${esc(search)}<kbd>${KEY}K</kbd></button><nav class="nav">${['home', 'library', 'memory', 'playbooks', 'activity'].map(p => `<button class="${p === place ? 'on' : ''}">${I(p)}${p[0].toUpperCase() + p.slice(1)}</button>`).join('')}</nav><div class="grow"></div><nav class="nav"><button class="${place === 'tools' ? 'on' : ''}">${I('tools')}AI tools</button><button>${I('settings')}Settings</button></nav><div class="youwrap"><button class="you"><span class="av">ML</span><span class="nm">Maya Lind</span><span class="pl">Pro</span></button></div></aside>`;
+  const app = (place, main, proj, search) => { document.body.innerHTML = `${frame('Artifice')}<div class="app">${side(place, proj, search)}<main class="main" id="main"><div><div class="place wide">${main}</div></div></main></div>`; };
 
   // ---- playing ----
   const STOP = Symbol();
@@ -67,7 +73,7 @@
   const claude = {
     draw(i) {
       const ex = CL_Q[i];
-      document.body.innerHTML = `<div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="cl">
+      document.body.innerHTML = `${frame('Claude')}<div class="cl">
         <aside class="cl-side"><div class="cl-brand">${ci('side')}<b>Claude</b><span class="modes"><span class="on">${ci('chat')}</span><span>${ci('code')}</span></span></div>
           <div class="cl-nav">${ci('plus')}New</div><div class="cl-nav">${ci('search')}Search</div><div class="cl-nav">${ci('proj')}Projects</div><div class="cl-nav">${ci('art')}Artifacts</div>
           <div class="cl-h">Recents</div><div class="cl-recents">${CL_Q.map((x, k) => `<div class="cl-chat${k === i ? ' on' : ''}">${esc(x.t)}</div>`).join('')}<div class="cl-chat">Offsite agenda</div><div class="cl-chat">Interview questions for the design role</div></div>
@@ -106,7 +112,7 @@
     tot: 53, i: 0,
     draw() {
       const ex = ACT[0];
-      app('activity', `<div class="a2 has-insp" id="a2"><div class="a2head"><div><h1 class="t">Activity</h1><p class="a2status">acme${I('down')} · <span class="n-b">8</span> briefings this month · <span class="a2gold">about <span class="n-t">${this.tot + 10}</span>k tokens saved</span><button class="a2info">ⓘ</button></p></div><label class="lsearch a2field">${I('search')}<input placeholder="Search questions" aria-label="Search questions"><kbd>⌘F</kbd></label></div><div class="a2col"><div id="a2body"><section class="a2day"><h2 class="a2h">Today</h2><div class="rows">${a2row(ex.q, ex.n, ex.who + ' · ' + ex.at, 'on')}${ACT_BASE.map(r => a2row(...r)).join('')}</div></section></div></div><aside class="insp a2panel" id="a2panel">${a2panel(ex)}</aside></div>`);
+      app('activity', `<div class="a2 has-insp" id="a2"><div class="a2head"><div><h1 class="t">Activity</h1><p class="a2status">acme${I('down')} · <span class="n-b">8</span> briefings this month · <span class="a2gold">about <span class="n-t">${this.tot + 10}</span>k tokens saved</span><button class="a2info">ⓘ</button></p></div><label class="lsearch a2field">${I('search')}<input placeholder="Search questions" aria-label="Search questions"><kbd>${KEY}F</kbd></label></div><div class="a2col"><div id="a2body"><section class="a2day"><h2 class="a2h">Today</h2><div class="rows">${a2row(ex.q, ex.n, ex.who + ' · ' + ex.at, 'on')}${ACT_BASE.map(r => a2row(...r)).join('')}</div></section></div></div><aside class="insp a2panel" id="a2panel">${a2panel(ex)}</aside></div>`);
       this.tot += 10;
     },
     async loop(wait) {
@@ -129,7 +135,7 @@
   const memory = {
     i: 0,
     draw() {
-      app('memory', `<div class="m8 has-insp" id="m8"><div class="m8head"><div><h1 class="t">Memory</h1><p class="m8status"><span class="m-n">9</span> memories · <button class="m8look"><span class="dot attn"></span>1 needs a look</button></p></div><label class="lsearch m8field">${I('search')}<input placeholder="Search memories" aria-label="Search memories"><kbd>⌘F</kbd></label></div>
+      app('memory', `<div class="m8 has-insp" id="m8"><div class="m8head"><div><h1 class="t">Memory</h1><p class="m8status"><span class="m-n">9</span> memories · <button class="m8look"><span class="dot attn"></span>1 needs a look</button></p></div><label class="lsearch m8field">${I('search')}<input placeholder="Search memories" aria-label="Search memories"><kbd>${KEY}F</kbd></label></div>
         <div class="m8col"><div class="m8add"><span class="m8mk plus">${I('plus')}</span><input placeholder="What should your AI always know about acme?"></div><div class="m8body">
         <section class="m8grp"><h2 class="m8h">Engineering</h2>${MROW('m3', 'Ledger amounts are stored in cents, never as floats.', 'Claude Code · Nov 24 · ledger.rs')}<div class="slot-dep">${MROW('m4', 'Deploys go out on Tuesdays and Thursdays only.', 'You · Nov 7 · release-process.md', 'attn').replace('m8row"', 'm8row isel"')}</div>${MROW('m5', 'Invoice totals are rounded half up, once, after tax.', 'Cursor · Nov 21 · billing.md')}</section>
         <section class="m8grp"><h2 class="m8h">Finance</h2><div class="slot-new">${MROW('m8', ...NEWMEM[0])}</div>${MROW('m6', 'Trips over 3,000 euros need the finance director’s approval.', 'Claude · Monday · travel-policy.docx')}${MROW('m7', 'Do contractors follow the same expense limits?', 'Claude · Tuesday', 'que').replace('<span class="m8mk que"></span>', '<span class="m8mk que">?</span>')}</section>
@@ -168,7 +174,7 @@
   const company = {
     i: 6, n: 214,
     draw() {
-      app('activity', `<div class="a2" id="a2"><div class="a2head"><div><h1 class="t">Activity</h1><p class="a2status">All projects${I('down')} · 9 projects · <span class="n-b">${this.n}</span> briefings this month · <span class="a2gold">about <span class="n-t">1.9</span>M tokens saved</span><button class="a2info">ⓘ</button></p></div><label class="lsearch a2field">${I('search')}<input placeholder="Search questions" aria-label="Search questions"><kbd>⌘F</kbd></label></div><div class="a2col"><div id="a2body"><section class="a2day"><h2 class="a2h">Today</h2><div class="rows">${CO.slice(0, 6).map((r, k) => coRow(r, TIMES[k])).join('')}</div></section></div></div></div>`, 'All projects', 'Search all projects');
+      app('activity', `<div class="a2" id="a2"><div class="a2head"><div><h1 class="t">Activity</h1><p class="a2status">All projects${I('down')} · 9 projects · <span class="n-b">${this.n}</span> briefings this month · <span class="a2gold">about <span class="n-t">1.9</span>M tokens saved</span><button class="a2info">ⓘ</button></p></div><label class="lsearch a2field">${I('search')}<input placeholder="Search questions" aria-label="Search questions"><kbd>${KEY}F</kbd></label></div><div class="a2col"><div id="a2body"><section class="a2day"><h2 class="a2h">Today</h2><div class="rows">${CO.slice(0, 6).map((r, k) => coRow(r, TIMES[k])).join('')}</div></section></div></div></div>`, 'All projects', 'Search all projects');
       $('.side .proj .av').textContent = '9';
     },
     async loop(wait) {

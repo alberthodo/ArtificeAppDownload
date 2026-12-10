@@ -13,6 +13,8 @@ Your AI now uses Artifice by itself, setup takes two minutes, and Artifice has a
 - **The right project in chat apps.** In the Claude app, Artifice picks the project your question is about, and says which one it used.
 - **A new setup.** Artifice suggests the folders your AI works in most (found from Claude, Codex, Cursor, VS Code, Windsurf and Antigravity on this computer), connects each AI app in one click, and lets you try it: ask your AI one question and see what Artifice gave it, and how many tokens it saved. Run it again any time from Settings › Set up again.
 - **Pro, a free trial, and free for students.** Everything is free for 14 days. Then choose Pro ($5.99 a month or $59 a year), or use Artifice free with a student email or a code.
+- **Every question in its own model.** Activity shows which model answered each question, and savings are counted in that model's tokens and prices, so using several AIs no longer lumps them together. Artifice reads the model from Claude Code (in the terminal or the Claude app's Code tab) and Codex itself. The Claude app's chat, Cursor, Windsurf, Copilot and Antigravity don't tell other apps their model, so your AI names it each time it asks Artifice, a few tokens a question. A question whose model wasn't named is listed as "Model not named". Settings no longer asks which AI you use most.
+- **Always the latest models.** Artifice checks the list of AI models and their prices once a day, so new ones, like Gemini 4 Hydrogen, Carbon and Neon, GPT-6.2 and Claude Fable 5.2, are counted correctly without an update.
 - **Why Artifice stayed quiet.** When your AI asks from a folder that isn't added, the setup says so and offers to add it. Artifice keeps this record on your computer only.
 
 ### Improved
@@ -20,6 +22,12 @@ Your AI now uses Artifice by itself, setup takes two minutes, and Artifice has a
 - **Long documents.** When the best section is too long to hand over whole, your AI now gets its opening paragraphs, cut at a sentence, instead of only the file's name.
 - **A new look.** A new app icon, and the Artifice wordmark as on the website.
 - **Smoother while reading.** Adding several folders at once no longer makes the window flicker.
+- **Set up again can be closed.** Close it at any step with the × at the top, or Esc on its first screen. What you added or connected stays.
+
+### Fixed
+
+- On Windows, a small window flashed on and off every few seconds while the payment page was open. Artifice no longer opens a window in the background on Windows.
+- A payment link from Artifice could be forwarded and opened by someone else, showing your email. A link now works only in the browser that opened it first, and your email is partly hidden on the page.
 
 ## Version 0.1.8 · Next update
 

@@ -14,12 +14,23 @@ const ANON = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const set = (sel, v) => $$(sel).forEach(e => { e.textContent = v; });
 const q = new URLSearchParams(location.search);
-const t = q.get('t') || '';
+// The link is for whoever chose Pro in Artifice. The first browser to open it keeps it (the pay function
+// checks `b`, this browser's own random id), and the token leaves the address bar at once, so a copied
+// address or a forwarded link can't open their account somewhere else. A reload finds it in this tab.
+const B = (() => {
+  const fresh = () => (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join(''));
+  try { let b = localStorage.getItem('artifice.browser'); if (!b) { b = fresh(); localStorage.setItem('artifice.browser', b); } return b; } catch { return fresh(); }
+})();
+let t = q.get('t') || '';
+try { if (t) sessionStorage.setItem('artifice.pay', t); else t = sessionStorage.getItem('artifice.pay') || ''; } catch { /* private window: the address keeps nothing, a reload asks again */ }
+if (q.has('t')) { const rest = new URLSearchParams(q); rest.delete('t'); history.replaceState(history.state, '', location.pathname + (rest.toString() ? '?' + rest : '') + location.hash); }
+// the account's email, partly hidden: enough to recognise your own
+const maskEmail = e => { const [u, d] = String(e).split('@'); return d ? `${u.slice(0, Math.min(2, Math.max(1, u.length - 1)))}${'\u2022'.repeat(Math.max(3, Math.min(6, u.length - 2)))}@${d}` : e; };
 const cardMode = q.get('mode') === 'card';
 const returned = q.get('redirect_status');   // back from a bank check that left the page
 
 async function pay(action, body) {
-  const r = await fetch(`${BASE}/functions/v1/pay`, { method: 'POST', headers: { apikey: ANON, 'content-type': 'application/json' }, body: JSON.stringify({ action, ...body }) })
+  const r = await fetch(`${BASE}/functions/v1/pay`, { method: 'POST', headers: { apikey: ANON, 'content-type': 'application/json' }, body: JSON.stringify({ action, ...body, b: B }) })
     .catch(() => { throw new Error('Couldn\u2019t reach our server. Check your internet connection, then reload the page.'); });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(j.message || `HTTP ${r.status}`), { code: j.code });
@@ -141,7 +152,7 @@ async function start() {
     track('checkout_viewed', { mode: cardMode ? 'card' : 'checkout', period: S.period, paying: !!S.info.paying, founding: !!S.info.founding, discount_pct: S.info.discount_pct, tax: !!S.info.tax });
     if (!cardMode && S.info.paying) { message('Artifice Pro', 'You already have Pro. Manage it in Artifice, under Account › Plan › Manage billing.'); return; }
     const who = $('.ck-who b');
-    if (who && S.info.email) { who.textContent = S.info.email; $('.ck-who').hidden = false; }
+    if (who && S.info.email) { who.textContent = maskEmail(S.info.email); $('.ck-who').hidden = false; }
     const stripe = S.stripe = await loadStripe(S.info.publishable_key);
     const p = S.info.prices[S.period];
     S.elements = cardMode

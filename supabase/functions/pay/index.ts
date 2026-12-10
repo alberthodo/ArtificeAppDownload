@@ -3,7 +3,9 @@
 // from the buyer to Stripe and never reach this function or our site.
 //
 // The page has no Supabase sign-in: it carries the signed 30-minute link the
-// app asked for (`checkout` function), which says who is paying.
+// app asked for (`checkout` function), which says who is paying. The first
+// browser to open a link keeps it (pay_link_claims; the page sends its browser
+// id as `b`), so a forwarded link can't show or pay for someone else's account.
 //
 //   info       {t}                         → who, prices, publishable key, what this link may do
 //   quote      {t, period, address}        → subtotal, discount, tax, total for that address
@@ -43,6 +45,10 @@ Deno.serve(async (req: Request) => {
   const link = await readPayLink(body.t);
   if (!link) return out(fail("This payment link has expired. Go back to Artifice and choose Pro again.", 401, { code: "link_expired" }));
   const db = admin();
+  // the first browser to open a link keeps it: a forwarded or copied link can't open this account elsewhere
+  const mine = await claim(db, body.t, body.b).catch((e) => { console.error("claim", e); return null; });
+  if (mine === null) return out(fail("Something went wrong on our side. Try again in a moment, or email support@tryartifice.com.", 502));
+  if (!mine) return out(fail("This payment link was opened in another browser. To pay for your own account, open Artifice and choose Pro.", 403, { code: "link_other_browser" }));
   try {
     return out(await handle(db, link, body));
   } catch (e) {
@@ -50,6 +56,19 @@ Deno.serve(async (req: Request) => {
     return out(fail("Something went wrong on our side. Try again in a moment, or email support@tryartifice.com.", 502));
   }
 });
+
+/** True when this browser (`b`, kept by the page) opened this link first, or is the first to open it now. */
+async function claim(db: ReturnType<typeof admin>, t: string, b: unknown): Promise<boolean> {
+  if (typeof b !== "string" || b.length < 16 || b.length > 64) return false;
+  const sig = t.slice(t.lastIndexOf(".") + 1);
+  const link = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sig))), (x) => x.toString(16).padStart(2, "0")).join("");
+  const ins = await db.from("pay_link_claims").upsert({ link, browser: b }, { onConflict: "link", ignoreDuplicates: true });
+  if (ins.error) throw ins.error;
+  const { data, error } = await db.from("pay_link_claims").select("browser").eq("link", link).maybeSingle();
+  if (error || !data) throw error ?? new Error("claim not saved");
+  if (Math.random() < 0.02) await db.from("pay_link_claims").delete().lt("created_at", new Date(Date.now() - 2 * 864e5).toISOString());   // links live 30 minutes
+  return data.browser === b;
+}
 
 async function handle(db: ReturnType<typeof admin>, link: { uid: string; p: string }, body: any): Promise<Response> {
   const [cfg, e, u] = await Promise.all([config(db), ensureEntitlement(db, link.uid), db.auth.admin.getUserById(link.uid)]);
