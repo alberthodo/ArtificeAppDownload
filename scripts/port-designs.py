@@ -135,6 +135,8 @@ def port_assets():
                     f.write(links(text))
             else:
                 shutil.copy2(os.path.join(dirpath, name), dst)
+    # the changelog's RSS feed, at /changelog.xml where the changelog page links to it
+    shutil.copy2(os.path.join(DESIGN, 'changelog.xml'), os.path.join(ROOT, 'public', 'changelog.xml'))
 
 
 def main():

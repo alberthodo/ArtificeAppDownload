@@ -2,7 +2,7 @@
 
 Every change to Artifice, newest first. Artifice updates itself, so you get these changes without doing anything.
 
-## Version 0.1.9 · Next update
+## Version 0.1.9 · December 10, 2026
 
 Your AI now uses Artifice by itself, setup takes two minutes, and Artifice has a Pro plan with a free trial.
 
@@ -29,7 +29,7 @@ Your AI now uses Artifice by itself, setup takes two minutes, and Artifice has a
 - On Windows, a small window flashed on and off every few seconds while the payment page was open. Artifice no longer opens a window in the background on Windows.
 - A payment link from Artifice could be forwarded and opened by someone else, showing your email. A link now works only in the browser that opened it first, and your email is partly hidden on the page.
 
-## Version 0.1.8 · Next update
+## Version 0.1.8 · November 10, 2026
 
 Artifice now reads your documents, not just code and text, and the app is redesigned around what you want to know.
 
@@ -65,7 +65,7 @@ Artifice now reads your documents, not just code and text, and the app is redesi
 - A link inside a project that pointed to a file outside it could be read through it. Artifice now only reads files that are really inside the project.
 - Folders full of documents made AI tools more expensive with 0.1.7, because Artifice couldn't see the documents. It now reads them.
 
-## Version 0.1.7 · Next update
+## Version 0.1.7 · November 1, 2026
 
 Artifice now understands what your questions mean.
 

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What's new: every Artifice release | Artifice</title>
-<meta name="description" content="Every Artifice release in plain words, newest first: what's new, what improved and what's fixed. Latest: 0.1.8, which reads Word, PDF, Excel and PowerPoint.">
+<meta name="description" content="Every Artifice release in plain words, newest first: what's new, what improved and what's fixed. Latest: 0.1.9, in which your AI uses Artifice by itself, with Pro and a free trial. Before it, 0.1.8, which reads Word, PDF, Excel and PowerPoint.">
 <link rel="icon" href="/assets/mark.svg?v=ti2" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png?v=ti2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=ti2">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Artifice">
 <meta property="og:type" content="website">
 <meta property="og:title" content="What's new: every Artifice release">
-<meta property="og:description" content="Every Artifice release in plain words, newest first: what's new, what improved and what's fixed. Latest: 0.1.8, which reads Word, PDF, Excel and PowerPoint.">
+<meta property="og:description" content="Every Artifice release in plain words, newest first: what's new, what improved and what's fixed. Latest: 0.1.9, in which your AI uses Artifice by itself, with Pro and a free trial. Before it, 0.1.8, which reads Word, PDF, Excel and PowerPoint.">
 <meta property="og:image" content="https://www.tryartifice.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -105,6 +105,7 @@
   .m-mem-on { margin: 0 -10px; padding: 12px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
   .m-fname { display: block; font-size: 13px; }
   .m-fname small { display: block; font-size: 11.5px; color: var(--ink-3); }
+  .app-file.nofi { grid-template-columns: 1fr auto; }
   .m-stat { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 13px; align-items: baseline; }
   .m-stat:last-child { border-bottom: 1px solid var(--line); }
   .m-stat b { font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -218,9 +219,9 @@
     <div class="container">
       <span class="label reveal">Updated with every release</span>
       <h1 class="display reveal d1">What's new in Artifice.</h1>
-      <p class="lead reveal d2">Artifice updates itself, so every change here reaches you without you doing anything. The latest is 0.1.8, from November 10, 2026.</p>
+      <p class="lead reveal d2">Artifice updates itself, so every change here reaches you without you doing anything. The latest is 0.1.9, from December 10, 2026.</p>
       <nav class="cl-jump" aria-label="Jump to a release">
-        <a href="#v0-1-9">Coming soon</a><a href="#v0-1-8">0.1.8</a><a href="#v0-1-7">0.1.7</a><a href="#october-2026">October</a>
+        <a href="#v0-1-9">0.1.9</a><a href="#v0-1-8">0.1.8</a><a href="#v0-1-7">0.1.7</a><a href="#october-2026">October</a>
       </nav>
     </div>
   </section>
@@ -230,8 +231,8 @@
     <!-- ======================= RAIL (desktop) ======================= -->
     <nav class="cl-rail" aria-label="Releases by month">
       <div class="yr">2026</div>
-      <div class="mo">Coming soon</div>
-      <a href="#v0-1-9"><span class="v">0.1.9</span><span class="d">Soon</span></a>
+      <div class="mo">December</div>
+      <a href="#v0-1-9"><span class="v">0.1.9</span><span class="d">Dec 10</span></a>
       <div class="mo">November</div>
       <a href="#v0-1-8"><span class="v">0.1.8</span><span class="d">Nov 10</span></a>
       <a href="#v0-1-7"><span class="v">0.1.7</span><span class="d">Nov 1</span></a>
@@ -246,20 +247,117 @@
 
     <div class="cl-entries">
 
-      <!-- =================== COMING SOON =================== -->
-      <section class="cl-group" aria-labelledby="coming-soon">
-        <h2 class="cl-month" id="coming-soon">Coming soon</h2>
+      <!-- =================== DECEMBER 2026 =================== -->
+      <section class="cl-group" aria-labelledby="december-2026">
+        <h2 class="cl-month" id="december-2026">December 2026</h2>
 
-        <!-- ---------- 0.1.9 (not released yet) ---------- -->
-        <article class="cl-entry compact soon" id="v0-1-9" aria-labelledby="v0-1-9-t">
-          <div class="cl-meta"><span class="version">0.1.9</span><span class="tag">Not released yet</span></div>
-          <h3 class="h2" id="v0-1-9-t">Pro, a 14-day trial, and free for students.</h3>
-          <p class="intro">Plans are coming with <strong>Pro, at $5.99 a month or $59 a year</strong>. Everyone will start with 14 days of everything, with no card. It stays free for students and for anyone with an access code, and one plan covers up to 3 computers.</p>
-          <ul class="cl-list soon-list">
-            <li><b>Nothing is held back when a plan ends.</b> Artifice stops briefing your AI tools, and your projects, Memory and Playbooks stay readable and exportable.</li>
-            <li><b>Pay in your browser,</b> and switch between monthly and yearly, or cancel, any time.</li>
-            <li><b>The trial stays out of the way.</b> The only reminder is on Home, in its last 3 days.</li>
-          </ul>
+        <!-- ---------- 0.1.9 ---------- -->
+        <article class="cl-entry" id="v0-1-9" aria-labelledby="v0-1-9-t">
+          <div class="cl-meta">
+            <a class="version" href="#v0-1-9">0.1.9</a>
+            <time datetime="2026-12-10">December 10, 2026</time>
+            <a class="here" href="#v0-1-9" aria-label="Link to 0.1.9">#</a>
+          </div>
+          <h3 class="h2" id="v0-1-9-t">Your AI uses Artifice by itself.</h3>
+          <p class="intro">You no longer need to type “use Artifice”. Your AI asks it on its own whenever you ask about your files, setup takes two minutes, and Artifice has <strong>Pro, at $5.99 a month or $59 a year</strong>, after 14 days of everything with no card.</p>
+
+          <div class="feats">
+            <article class="card flat feat reveal">
+              <div class="shot" role="img" aria-label="Activity in Artifice: questions from Claude Code, Codex and Claude, each with the model that answered">
+                <div class="app">
+                  <div class="m-crumb">Activity</div>
+                  <div class="m-h" style="margin-bottom:10px">Today</div>
+                  <div class="app-tool"><span class="ic claude"><svg data-i="terminal" class="i"></svg></span><span class="m-fname">Where do we check the API key?<small>Claude Code · Claude Opus 5.5 · acme</small></span><span class="when">9:41</span></div>
+                  <div class="app-tool"><span class="ic"><svg data-i="terminal" class="i"></svg></span><span class="m-fname">What does the retry job do?<small>Codex · GPT-6.2 · acme</small></span><span class="when">9:12</span></div>
+                  <div class="app-tool"><span class="ic"><svg data-i="chat" class="i"></svg></span><span class="m-fname">What's our hotel limit in Geneva?<small>Claude · Claude Fable 5.2 · policies</small></span><span class="when">8:15</span></div>
+                </div>
+              </div>
+              <div class="feat-t">
+                <h4 class="h4">Your AI asks by itself.</h4>
+                <p>Claude, Claude Code and Codex ask Artifice whenever you ask about your files, and leave it out while they change code. After a long conversation is summarised, they're reminded again. Codex now gets the same briefings as Claude Code.</p>
+              </div>
+            </article>
+
+            <article class="card flat feat reveal d1">
+              <div class="shot" role="img" aria-label="The new setup: the folders you use most, ready to add">
+                <div class="app">
+                  <div class="m-crumb">Add projects · Connect AI · Try it</div>
+                  <div class="m-h">Add your projects</div>
+                  <div class="m-sub" style="margin-bottom:10px">These are the folders you use most in Claude Code and Cursor.</div>
+                  <div class="app-file"><span class="fi" style="--k:#7A2E3A"></span><span class="m-fname">acme<small>~/code/acme</small></span><span class="w">Added</span></div>
+                  <div class="app-file"><span class="fi" style="--k:#2B5797"></span><span class="m-fname">policies<small>~/Documents/policies</small></span><span class="w">Added</span></div>
+                  <div class="app-file"><span class="fi" style="--k:#8A8A8A"></span><span class="m-fname">website<small>~/code/website</small></span><span class="w">Add</span></div>
+                </div>
+              </div>
+              <div class="feat-t">
+                <h4 class="h4">Set up in two minutes.</h4>
+                <p>Artifice suggests the folders your AI works in most, connects each AI app in one click, and lets you try it: ask your AI one question and see what Artifice gave it and how many tokens it saved. Run it again from Settings › Set up again.</p>
+              </div>
+            </article>
+
+            <article class="card flat feat reveal">
+              <div class="shot" role="img" aria-label="Account, Plan in Artifice: a trial with everything on">
+                <div class="app">
+                  <div class="m-crumb">Account › Plan</div>
+                  <div class="m-h">Trial</div>
+                  <div class="m-sub">Your trial ends on December 24, in 14 days. Everything is on until then.</div>
+                  <div class="app-card" style="margin-top:14px;padding:12px">
+                    <h4>Pro</h4>
+                    <div class="m-sub" style="margin:0">$5.99 a month, or $59 a year (two months free)</div>
+                  </div>
+                  <div class="m-sub" style="margin-top:12px">Have a code? · Student?</div>
+                </div>
+              </div>
+              <div class="feat-t">
+                <h4 class="h4">Pro, a free trial, and free for students.</h4>
+                <p>Everything is free for 14 days, with no card. Then choose Pro, or use Artifice free with a student email or a code. When a plan ends, your projects, Memory and Playbooks stay readable and exportable.</p>
+              </div>
+            </article>
+
+            <article class="card flat feat reveal d1">
+              <div class="shot" role="img" aria-label="Savings in Activity, by the model that answered">
+                <div class="app">
+                  <div class="m-crumb">Activity</div>
+                  <div class="m-h" style="margin-bottom:10px">By model</div>
+                  <div class="app-file nofi"><span class="m-fname">Claude Opus 5.5<small>Claude Code</small></span><span class="w">42 questions</span></div>
+                  <div class="app-file nofi"><span class="m-fname">GPT-6.2<small>Codex</small></span><span class="w">18 questions</span></div>
+                  <div class="app-file nofi"><span class="m-fname">Model not named<small>Cursor</small></span><span class="w">3 questions</span></div>
+                </div>
+              </div>
+              <div class="feat-t">
+                <h4 class="h4">Every question in its own model.</h4>
+                <p>Savings are counted in the tokens and prices of the model that answered. Artifice reads it from Claude Code and Codex; other apps name it when they ask. The list of models and prices updates itself daily.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="cl-also">
+            <h4 class="h4" style="font-size:15px;padding-bottom:12px">Also new</h4>
+            <ul class="cl-list">
+              <li><b>The right project in chat apps.</b> In the Claude app, Artifice picks the project your question is about, and says which one it used.</li>
+              <li><b>Always the latest models.</b> New models, like Gemini 4 Hydrogen, Carbon and Neon, GPT-6.2 and Claude Fable 5.2, are counted correctly without an update.</li>
+              <li><b>Why Artifice stayed quiet.</b> When your AI asks from a folder that isn't added, the setup says so and offers to add it. This record stays on your computer.</li>
+            </ul>
+          </div>
+
+          <div class="cl-lists">
+            <div>
+              <h4>Improved</h4>
+              <ul class="cl-list">
+                <li><b>Long documents.</b> When the best section is too long to hand over whole, your AI gets its opening paragraphs, cut at a sentence, instead of only the file's name.</li>
+                <li><b>A new look,</b> with a new app icon and the Artifice wordmark, as on this site.</li>
+                <li><b>Smoother while reading.</b> Adding several folders at once no longer makes the window flicker.</li>
+                <li><b>Set up again can be closed</b> at any step with the × at the top, or Esc on its first screen. What you added or connected stays.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>No longer broken</h4>
+              <ul class="cl-list">
+                <li><b>On Windows, a small window flashed</b> every few seconds while the payment page was open. It no longer appears.</li>
+                <li><b>A forwarded payment link</b> could be opened by someone else and show your email. A link now works only in the browser that opened it first, and your email is partly hidden.</li>
+              </ul>
+            </div>
+          </div>
         </article>
       </section>
 

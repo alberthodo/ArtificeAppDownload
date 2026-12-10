@@ -6,7 +6,7 @@
     <atom:link href="https://tryartifice.com/changelog.xml" rel="self" type="application/rss+xml"/>
     <description>Every Artifice release in plain words: what's new, what improved and what's no longer broken.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 18 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 GMT</lastBuildDate>
     <image>
       <url>https://tryartifice.com/assets/mark.svg</url>
       <title>Artifice changelog</title>
@@ -14,11 +14,11 @@
     </image>
 
     <item>
-      <title>0.1.9: Pro, a 14-day trial, and free for students</title>
+      <title>0.1.9: Your AI uses Artifice by itself</title>
       <link>https://tryartifice.com/changelog.html#v0-1-9</link>
       <guid isPermaLink="true">https://tryartifice.com/changelog.html#v0-1-9</guid>
-      <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
-      <description>Plans arrive with Pro, at $5.99 a month or $59 a year. Everyone starts with 14 days of everything, with no card. Artifice is free for students with a school email (checked once a year, for non-commercial use) and for anyone with an access code. Account › Plan shows your plan, price and renewal date, and one plan works on up to 3 computers. When a plan ends, Artifice stops briefing your AI tools, and your projects, Memory and Playbooks stay readable and exportable.</description>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>You no longer need to type “use Artifice”: Claude, Claude Code and Codex ask it on their own whenever you ask about your files. A new setup suggests the folders your AI works in most and connects each AI app in one click. Activity shows which model answered each question, and savings are counted in that model's tokens and prices. Pro is $5.99 a month or $59 a year, after 14 days of everything with no card, and Artifice is free for students and with an access code. Fixed: a window flashing on Windows while the payment page was open, and payment links that could be opened by someone else.</description>
     </item>
 
     <item>
