@@ -1,0 +1,8 @@
+The two faces beside "Talk to sales" (nav in assets/site.js, pricing.html, why-artifice.html), 2026-12-09.
+
+avatar-sales-1.jpg: photo supplied by the founder.
+avatar-sales-2.jpg: photo supplied by the founder, picked from Unsplash (Unsplash License: free for
+commercial use, no attribution required). Add its unsplash.com/photos/... link here for the record.
+
+Both are 200x200 face crops (sips), shown at 28px in the nav and 22px on the pages. Styles: .faces in site.css.
+Replaces avatar-placeholder.jpg, which is no longer used.

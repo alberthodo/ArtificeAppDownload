@@ -509,3 +509,13 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 .lj[data-state="error"] .lj-note { color: var(--ox, #6B232A); }
 .lj-fine { font-size: 13.5px; color: var(--ink-3); }
 @media (max-width: 640px) { .lj-row { flex-direction: column; } .lj-row .btn { width: 100%; } }
+
+/* "Talk to sales": two overlapping faces, as on cal.com (2026-12-09). The second sits on the right, in front;
+   the first peeks out from behind it on the left, with a crescent cut out of it (a mask, not a ring) so the gap
+   shows whatever is behind: the nav as it changes on scroll and hover, or a card. */
+.faces { --s: 24px; --gap: 1.5px; display: inline-flex; flex: none; align-items: center; }
+.faces img { width: var(--s); height: var(--s); border-radius: 50%; object-fit: cover; display: block; }
+.faces img + img { margin-left: calc(var(--s) * -0.42); }
+.faces img:first-child {
+  -webkit-mask: radial-gradient(circle at calc(var(--s) * 1.08) 50%, transparent calc(var(--s) / 2 + var(--gap)), #000 calc(var(--s) / 2 + var(--gap) + 0.5px));
+          mask: radial-gradient(circle at calc(var(--s) * 1.08) 50%, transparent calc(var(--s) / 2 + var(--gap)), #000 calc(var(--s) / 2 + var(--gap) + 0.5px)); }
