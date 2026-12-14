@@ -55,7 +55,7 @@
       <nav class="nav-links" aria-label="Main">${LINKS.map(l => linkHtml(...l)).join('')}</nav>
       <div class="nav-end">
         <a class="btn ghost sm sales" href="mailto:info@tryartifice.com?subject=Artifice%20for%20my%20team"><span class="faces" aria-hidden="true"><img src="/assets/avatar-sales-2.jpg" alt=""><img src="/assets/avatar-sales-1.jpg" alt=""></span>Talk to sales</a>
-        ${page === 'download' || page === 'redeem' ? '' : `<a class="btn primary sm" href="${dlHref}" data-dl>${icon(OS.icon)}<span>${onComputer ? OS.label : 'Download'}</span></a>`}
+        ${page === 'download' || page === 'redeem' ? '' : `<a class="btn primary sm" href="${dlHref}" data-dl>${icon(OS.icon)}<span>${onComputer ? `Download<span class="dl-os"> for ${OS.short}</span>` : 'Download'}</span></a>`}
       </div>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet" data-menu>${icon('menu')}</button>
     </div>

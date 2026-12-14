@@ -17,7 +17,11 @@
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  --max: 1320px; --narrow: 760px; --read: 680px; --gut: 32px;
+  --max: 1320px; --narrow: 760px; --read: 680px;
+  /* the page's side margin, fluid (clamp, as in Utopia's fluid space): 24px on a phone (375px),
+     rising in a straight line to about 12% of the window on laptops: 80px at 768px, 114px at 1000px,
+     154px at 1280px, 188px on a 14-inch MacBook; never over 200px */
+  --gut: clamp(24px, 14.4vw - 30px, 200px);
   --r-s: 6px; --r-m: 10px; --r-l: 14px; --r-xl: 20px;
   --ease: cubic-bezier(.2,.7,.2,1);
   color-scheme: light;
@@ -354,13 +358,11 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
-  :root { --gut: 28px; }
   .display { font-size: 68px; }
   .split { grid-template-columns: 1fr; gap: 48px; }
   .grid-4 { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 860px) {
-  :root { --gut: 20px; }
   body { font-size: 16px; }
   .display { font-size: 48px; line-height: 1.02; letter-spacing: -0.032em; }
   .h1 { font-size: 36px; }
@@ -396,7 +398,7 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 .nav.still .nav-links { gap: 4px; }
 .nav.still .nav-links a { font-size: 15px; padding: 8px 14px; }
 .nav.still .nav-end .btn.sm { --h: 42px; padding: 0 18px; font-size: 14.5px; }
-@media (max-width: 860px) { .nav.still { padding-left: 10px; padding-right: 10px; } .nav.still .nav-in { height: 56px; padding: 0 8px 0 14px; } }
+@media (max-width: 860px) { .nav.still .nav-in { height: 56px; padding: 0 8px 0 14px; } }
 /* the word "Artifice" shows at the top and folds away once you scroll; nothing else moves */
 .nav.still:not(.past) .logo { gap: 10px; }
 .nav.still:not(.past) .logo .word { max-width: 120px; opacity: 1; }
@@ -420,10 +422,19 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 .nav.dl-wait .nav-end [data-dl], .nav.still.dl-wait .nav-end .btn.sm[data-dl] { max-width: 0; padding-left: 0; padding-right: 0; border-width: 0; margin-left: -8px; visibility: visible; }
 .nav.still.dl-wait .nav-end [data-dl] { transition: max-width var(--t-size) var(--glide), padding var(--t-size) var(--glide), margin var(--t-size) var(--glide), border-width var(--t-size) var(--glide), opacity var(--t-out) var(--fade), transform var(--t-size) var(--glide); }
 
-/* ---------- the nav's breakpoint ----------
-   Nav labels never wrap. The full nav (four links, Talk to sales, Download for Mac or Windows) needs about
-   1040px on one line at its normal spacing, so it shows above the site's 1080px layout breakpoint and the
-   menu button takes over at 1080px and below. site.js closes the menu above this width: keep the two in step. */
+/* ---------- the nav at each width ----------
+   Nav labels never wrap. Priority+ (the usual pattern for a nav that runs out of room): on smaller desktop
+   windows the secondary parts go first, so the bar keeps every link.
+   - 1340px and below: the download button says just "Download" (the OS is on the download page anyway) and
+     Talk to sales drops its faces.
+   - 1160px and below: Talk to sales leaves the bar (pricing and the footer still reach sales).
+   - 1080px and below (the site's layout breakpoint, tablets and phones): the menu button takes over.
+   site.js closes the menu above 1080px: keep the two in step. */
+@media (max-width: 1340px) {
+  .nav-end .dl-os, .nav-end .btn.sales .faces { display: none; }
+  .nav-end .btn.sales { padding-left: 14px; }
+}
+@media (max-width: 1160px) { .nav-end .btn.sales { display: none; } }
 @media (max-width: 1080px) {
   .nav-links, .nav-end .btn { display: none; }
   .menu-btn { display: grid; }
@@ -500,7 +511,7 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 @media (prefers-color-scheme: dark) { .thF[data-mode="auto"] .thF-orb::after { background: #efe9da; } }
 @keyframes thF-spark { 0%, 100% { opacity: .55; transform: scale(.75) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
 
-@media (max-width: 860px) { .thF { top: 84px; right: 10px; } }   /* under the right end of the nav pill */
+@media (max-width: 860px) { .thF { top: 84px; } }   /* under the nav pill; right edge follows --gut like the pill */
 .thF.instant, .thF.instant * { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .thF-shell, .thF-ic, .thF-orb, .thF-opts, .thF-opts button, .thF-cur { transition: none !important; } .thF-orb, .thF-orb::after { animation: none !important; } }
 
