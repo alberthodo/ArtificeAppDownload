@@ -29,6 +29,20 @@
   .hero .lead { margin-top: 24px; max-width: 34em; }
   .hero .actions { margin-top: 36px; }
   .hero .reassure { margin-top: 20px; }
+  /* The headline names the AI tools Artifice works with, one at a time, in a wine highlight (the wordmark's
+     wine). home.js cycles them and sets --w, the shown name's width, so the highlight
+     glides to fit each name. The name ends its line, so nothing else on the page moves. */
+  .rot { --pad: .16em; position: relative; display: inline-grid; justify-items: start; align-items: end; vertical-align: bottom;
+    width: calc(var(--w, auto) + var(--pad) * 2); padding: .02em var(--pad) .1em; margin: 0 .02em -.1em -.04em;
+    overflow: hidden; border-radius: .2em; background: var(--wine-fill); color: var(--wine-ink);
+    transition: width .55s var(--glide); }
+  .rot > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(.6em); transition: opacity .35s var(--fade) .08s, transform .6s var(--glide); }
+  .rot > span.on { opacity: 1; transform: none; }
+  .rot > span.out { opacity: 0; transform: translateY(-.6em); transition-duration: .18s, .45s; }
+  .rot:not([style*="--w"]) > span:not(.on) { display: none; }   /* before home.js measures, and without JavaScript: one name */
+  @media (max-width: 640px) { .rot { display: grid; width: calc(var(--w, max-content) + var(--pad) * 2); margin-top: .06em; } .rot + br { display: none; } }   /* phones: the name gets its own line */
+  @media (prefers-reduced-motion: reduce) { .rot, .rot > span { transition: none; } }
+
   /* the desktop: a computer screen with its wallpaper, as on cal.com */
   .stage { position: relative; margin-top: 80px; }
   .desk { position: relative; width: 100%; /* min-height + aspect-ratio would otherwise widen it past the page around 1081–1100px */ border-radius: 12px; /* same as the hero Download button (.btn.lg) */ overflow: hidden; isolation: isolate; aspect-ratio: 16 / 9.6; min-height: 640px; box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 40px 100px -40px rgba(60,30,20,.45); }
@@ -1559,8 +1573,8 @@
   <section class="hero">
     <div class="container">
       <a class="pill-link pill-swap reveal" href="/changelog#v0-1-9" aria-label="New version 0.1.9: your AI uses Artifice by itself"><b>New</b><span class="swap" aria-hidden="true"><span class="a">Version 0.1.9</span><span class="b">Your AI uses Artifice by itself</span></span></a>
-      <h1 class="display reveal d1">Get more out of your<br class="br-wide"> AI plan.</h1>
-      <p class="lead reveal d2">Extending the capabilities of your AI usage plan through Artifice.</p>
+      <h1 class="display reveal d1 hero-h"><span class="vh">Make your AI go further.</span><span aria-hidden="true">Make <span class="rot" data-rot><span class="on">your AI</span><span>Claude</span><span>Cursor</span><span>Codex</span><span>Copilot</span><span>Gemini</span><span>Windsurf</span></span><br> go further.</span></h1>
+      <p class="lead reveal d2">Artifice works beside the AI you already use, so each answer takes fewer tokens and your plan lasts longer.</p>
       <div class="actions reveal d3">
         <a class="btn primary lg" href="/download"><svg data-dl-icon></svg><span data-dl-label>Download for Mac</span></a>
       </div>

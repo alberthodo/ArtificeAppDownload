@@ -7,6 +7,7 @@
 :root {
   --bg: #FAFAF9; --surface: #FFFFFF; --sunken: #F2F2F0; --raised: #FFFFFF; --selected: #E6E6E3; --line: #E5E5E2; --line-2: #D9D9D5;
   --logo-dot: #6B1A2B;   /* wine: the first i of the wordmark */
+  --wine-fill: #6B1A2B; --wine-ink: #F4F2EE;   /* a wine highlight (the hero's tool names): the logo's wine and paper, in both themes */
   --ink: #1C1C1B; --ink-2: #5A5A57; --ink-3: #71716C; --on-ink: #FFFFFF;
   --ox: #6B232A; --gold: #8F6416; --gold-fill: #F7ECD6; --ready: #3E7B4F; --attn: #A65E12; --attn-band: #FBF0E2; --err: #B3261E;
   --cream: #F5EAD6; --gold-brand: #E6B04A;
@@ -303,6 +304,8 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 .footer .mail { margin-top: 20px; display: grid; gap: 4px; }
 .footer .mail a { text-decoration: none; color: var(--ink-2); }
 .footer-base { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; color: var(--ink-3); font-size: 13.5px; }
+.footer-base a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.footer-base a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
 /* ---------- search sheet (⌘K) ---------- */
 .search-sheet { position: fixed; inset: 0; z-index: 80; display: none; place-items: start center; padding-top: 14vh; background: rgba(20,16,12,.24); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }

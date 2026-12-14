@@ -87,7 +87,7 @@
       </div>
       <div class="footer-base">
         <span>© 2026 Artifice</span>
-        <span>This site sets no cookies and has no tracking.</span>
+        <span>No advertising. <a href="/legal#cookies" data-cookie-choices>Cookie choices</a></span>
         <div class="thF-slot"></div>
       </div>
     </div>

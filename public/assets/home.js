@@ -1072,3 +1072,51 @@
       else if (!v && on) { on = false; cancelAnimationFrame(raf); spent += performance.now() - t0; } }).observe(r8);
   })();
 })();
+
+// Hero headline: "Make ___ go further." The first name, "your AI", is what loads (and all a screen reader,
+// a page without JavaScript or reduced motion ever shows); then the tools take turns, one each, round and round.
+// Best practice for moving text (WCAG 2.2.2): it pauses while the pointer is on it, when tapped (tap again
+// to go on), while the headline is off screen and while the tab is hidden.
+// Each name's width is measured once into an array and measured again only when the headline's size
+// changes (fonts loading, a breakpoint), so a turn reads no layout: it swaps two classes and sets one width.
+(function () {
+  const rot = document.querySelector('[data-rot]');
+  if (!rot || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const words = [...rot.children], HOLD = 2200;
+  let cur = 0, widths = [], timer = 0;
+  const why = { hover: false, tapped: false, away: false, hidden: document.hidden };
+
+  const measure = () => {
+    rot.style.setProperty('--w', 'auto');     // let every name show at its natural width, in one cell
+    widths = words.map(w => w.getBoundingClientRect().width);
+    rot.style.setProperty('--w', widths[cur] + 'px');
+  };
+  const show = next => {
+    const was = words[cur];
+    was.classList.replace('on', 'out');
+    setTimeout(() => was.classList.remove('out'), 600);
+    words[next].classList.remove('out'); words[next].classList.add('on');
+    rot.style.setProperty('--w', widths[next] + 'px');
+    cur = next;
+  };
+  // the tools are words[1..]: after the last, back to the first tool ("your AI" doesn't come round again)
+  const step = () => { show(cur % (words.length - 1) + 1); schedule(); };
+  const paused = () => why.hover || why.tapped || why.away || why.hidden;
+  function schedule() { clearTimeout(timer); if (!paused()) timer = setTimeout(step, HOLD); }
+  const update = k => v => { why[k] = v; schedule(); };
+
+  rot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') update('hover')(true); });
+  rot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') update('hover')(false); });
+  rot.addEventListener('click', () => update('tapped')(!why.tapped));
+  document.addEventListener('visibilitychange', () => update('hidden')(document.hidden));
+  new IntersectionObserver(([e]) => update('away')(!e.isIntersecting)).observe(rot);
+
+  // measure once the real font is in, and again whenever the headline changes size
+  const h1 = rot.closest('h1');
+  let lastFont = '';
+  new ResizeObserver(() => {
+    const f = getComputedStyle(h1).fontSize;
+    if (f !== lastFont) { lastFont = f; measure(); }
+  }).observe(h1);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { measure(); schedule(); });
+})();
