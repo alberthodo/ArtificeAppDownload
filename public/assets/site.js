@@ -157,7 +157,7 @@
     else if (sheetEl && e.target.closest('#sheet a')) setMenu(false);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetEl && sheetEl.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-  matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  matchMedia('(min-width: 1081px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
   // the nav's Download waits while the page's own big Download button is on screen
   const ownDl = $$('main a.btn.primary.lg').find(a => /download/i.test(a.textContent + (a.getAttribute('href') || '')) && a.offsetParent && a.getBoundingClientRect().top < innerHeight);

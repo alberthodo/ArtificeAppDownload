@@ -2,6 +2,24 @@
 
 Every change to Artifice, newest first. Artifice updates itself, so you get these changes without doing anything.
 
+## Version 0.2.0 · Not released
+
+Artifice now reads databases and SQL, so your AI knows your tables, columns and how they connect.
+
+### New
+
+- **SQL files, read the way code is.** Each table, view, function and trigger in a `.sql` file is its own part, with its indexes, comments and policies kept with it. Postgres, MySQL, SQLite, SQL Server, Oracle, Snowflake and BigQuery all work.
+- **Your migrations, as they stand today.** Artifice replays a migrations folder (Supabase, Prisma, Rails, Flyway, numbered files) into each table's current shape, so your AI reads one table instead of forty migrations. Prisma, DBML and Rails schema files are read too.
+- **Database files.** SQLite files in a project show their tables, how they connect, and a few example rows, with personal details removed and sensitive columns (passwords, card numbers, salaries) hidden. Turn the rows off in Settings › this project.
+- **Your project's database, read by itself.** When a project names its database (in `.env`, Supabase, Prisma, Docker Compose, Rails, Django, .NET or Spring settings) with its password, Artifice reads its structure on its own: tables, columns, keys and how they connect, never its rows, running only read-only queries, and again once a day. It uses the password where the project keeps it and never copies it. A database without a password there is offered on Home. Stop any of them in Settings › this project.
+- **Connect any database.** Add a project now offers "Choose a folder" or "Connect a database". Paste a Postgres, MySQL or SQL Server link. Databases saved in DBeaver, DataGrip, pgAdmin, TablePlus or Azure Data Studio are suggested. Passwords you give stay on your computer, in its keychain or a file only you can read.
+- **Queries and code know their tables.** Every query, view and function, and the code that uses a table (SQL in strings, Supabase, Knex, Prisma, Drizzle, SQLAlchemy, Django, JPA and Rails), is linked to the tables and columns it reads or writes. A question about a table brings the code that uses it, and the other way round.
+- **How tables join.** When your AI's question spans several tables, its briefing says how they connect through their keys (`refunds.order_id → orders.id → customers.id`), so it writes the join without opening every table.
+- **Your AI learns what it keeps needing.** When a question keeps coming back (three times, on different days or in different conversations) and the AI kept searching past its briefing, Artifice tells the AI, and the AI saves the answer as a Memory, or the steps as a Playbook. Artifice checks every detail against your files before keeping it, refuses anything about the moment or personal data, and marks it "learned" until it has helped twice. You can undo any of it, and turn it off in Settings › your project.
+- **Playbooks your AI can use.** AI tools can now save a Playbook and follow one step by step, and a briefing offers the Playbook that fits the task.
+- **Fewer, clearer tools for AI tools.** `artifice_read` now reads a file or anything from a briefing; `artifice_remember_steps` and `artifice_follow_steps` handle Playbooks. Tools AI tools rarely used are gone from the list (they still work), so every message carries fewer tokens.
+- **For IT.** `"live_databases": false` in the policy file turns live databases off on every computer, and `"auto_learn": false` turns off learning from repeated questions.
+
 ## Version 0.1.9 · December 10, 2026
 
 Your AI now uses Artifice by itself, setup takes two minutes, and Artifice has a Pro plan with a free trial.

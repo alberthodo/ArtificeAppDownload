@@ -163,8 +163,10 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
   /* opening out: the word comes back as the island finishes widening */
   transition: max-width var(--t-word) var(--glide) var(--step), opacity var(--t-in) var(--fade) calc(var(--step) * 2); }
 .nav .logo { transition: gap var(--t-word) var(--glide) var(--step); }
+/* nav labels never wrap: below the width where they all fit on one line, the menu button takes over (see the nav breakpoint below) */
+.nav .logo, .nav-links, .nav-end { flex: none; }
 .nav-links { display: flex; gap: 2px; }
-.nav-links a { padding: 7px 12px; border-radius: 999px; font-size: 14.5px; color: var(--ink-2); text-decoration: none; transition: color .2s var(--fade), background-color .2s var(--fade), padding var(--t-size) var(--glide), font-size var(--t-size) var(--glide); }
+.nav-links a { white-space: nowrap; padding: 7px 12px; border-radius: 999px; font-size: 14.5px; color: var(--ink-2); text-decoration: none; transition: color .2s var(--fade), background-color .2s var(--fade), padding var(--t-size) var(--glide), font-size var(--t-size) var(--glide); }
 .nav-links a:hover { color: var(--ink); background: color-mix(in srgb, var(--sunken) 70%, transparent); }
 .nav-links a[aria-current="page"] { color: var(--ink); background: var(--sunken); }
 .nav-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
@@ -367,20 +369,8 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
   .section.end { padding-bottom: 96px; }
   .head { margin-bottom: 40px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 32px; }
-  .nav-links, .nav-end .btn { display: none; }
-  .menu-btn { display: grid; }
-  .nav-in { height: 56px; gap: 16px; }
+  .nav-in { height: 56px; }
   .nav.compact .nav-in { max-width: calc(100% - 4px); height: 50px; }
-  .sheet.open { display: flex; flex-direction: column; position: fixed; inset: 72px 0 0; z-index: 49; background: var(--bg); padding: 8px var(--gut) 28px; overflow-y: auto; animation: menu-in .42s var(--calm); }
-  @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
-  .menu-list a { display: flex; align-items: center; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 22px; letter-spacing: -0.012em; text-decoration: none; color: var(--ink); }
-  .menu-list a::after { content: ""; margin-left: auto; width: 7px; height: 7px; border-right: 1.5px solid var(--ink-3); border-top: 1.5px solid var(--ink-3); transform: rotate(45deg); }
-  .menu-list a[aria-current="page"] { font-weight: 600; }
-  .menu-list a[aria-current="page"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
-  .menu-list .new-dot { margin-left: 0; }
-  .menu-end { margin-top: auto; padding-top: 28px; }
-  .menu-end p { margin-top: 12px; font-size: 14px; color: var(--ink-3); text-align: center; }
-  html.menu-open { overflow: hidden; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
   .footer-base .end { margin-left: 0; }
@@ -413,7 +403,6 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 /* Talk to sales: a quiet text button beside Download (Download stays the one filled button) */
 .nav-end .btn.sales { --h: 42px; padding: 0 14px; font-size: 15px; color: var(--ink-2); border-radius: 999px; }
 .nav-end .btn.sales:hover { color: var(--ink); background: color-mix(in srgb, var(--sunken) 80%, transparent); }
-@media (max-width: 860px) { .nav-end .btn.sales { display: none; } }
 .nav-end .btn.sales { gap: 9px; padding-left: 6px; }
 .nav-end .btn.sales .who { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--sunken); border: 1px solid var(--line); color: var(--ink-2); }
 .nav-end .btn.sales .who svg { width: 15px; height: 15px; }
@@ -427,6 +416,27 @@ main :where(div, section, article, aside, header, nav, li, td, th, p, h1, h2, h3
 .nav.still .nav-end [data-dl] { transition: max-width var(--t-size) var(--glide), padding var(--t-size) var(--glide), margin var(--t-size) var(--glide), border-width var(--t-size) var(--glide), opacity var(--t-in) var(--fade) var(--step), transform var(--t-size) var(--glide), background .16s var(--ease); }
 .nav.dl-wait .nav-end [data-dl], .nav.still.dl-wait .nav-end .btn.sm[data-dl] { max-width: 0; padding-left: 0; padding-right: 0; border-width: 0; margin-left: -8px; visibility: visible; }
 .nav.still.dl-wait .nav-end [data-dl] { transition: max-width var(--t-size) var(--glide), padding var(--t-size) var(--glide), margin var(--t-size) var(--glide), border-width var(--t-size) var(--glide), opacity var(--t-out) var(--fade), transform var(--t-size) var(--glide); }
+
+/* ---------- the nav's breakpoint ----------
+   Nav labels never wrap. The full nav (four links, Talk to sales, Download for Mac or Windows) needs about
+   1040px on one line at its normal spacing, so it shows above the site's 1080px layout breakpoint and the
+   menu button takes over at 1080px and below. site.js closes the menu above this width: keep the two in step. */
+@media (max-width: 1080px) {
+  .nav-links, .nav-end .btn { display: none; }
+  .menu-btn { display: grid; }
+  .nav-in, .nav.still .nav-in { gap: 16px; }
+  .sheet.open { display: flex; flex-direction: column; position: fixed; inset: 86px 0 0; z-index: 49; background: var(--bg); padding: 8px var(--gut) 28px; overflow-y: auto; animation: menu-in .42s var(--calm); }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+  .menu-list a { display: flex; align-items: center; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 22px; letter-spacing: -0.012em; text-decoration: none; color: var(--ink); }
+  .menu-list a::after { content: ""; margin-left: auto; width: 7px; height: 7px; border-right: 1.5px solid var(--ink-3); border-top: 1.5px solid var(--ink-3); transform: rotate(45deg); }
+  .menu-list a[aria-current="page"] { font-weight: 600; }
+  .menu-list a[aria-current="page"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+  .menu-list .new-dot { margin-left: 0; }
+  .menu-end { margin-top: auto; padding-top: 28px; }
+  .menu-end p { margin-top: 12px; font-size: 14px; color: var(--ink-3); text-align: center; }
+  html.menu-open { overflow: hidden; }
+}
+
 /* more air above the pill */
 .nav.still { padding-top: 18px; }
 @media (max-width: 860px) { .nav.still { padding-top: 12px; } .sheet.open { inset: 80px 0 0; } }

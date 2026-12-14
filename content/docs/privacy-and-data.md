@@ -59,19 +59,20 @@ It never sends what's in your files or the text of the briefing. In **Settings â
 - **Signing in,** through your browser, and checking now and then that you're still signed in.
 - **Checking your plan,** now and then while Artifice is open.
 - **Checking for updates,** on GitHub, where Artifice is published.
+- **Reading a database's structure,** for a database a project names with its password (in its `.env` or settings), and for one you connect (Postgres, MySQL or SQL Server). Artifice connects from your computer straight to that database, runs only read-only queries, reads its tables, columns and how they connect, and never its rows. Nothing it reads is sent to Artifice. A password the project holds stays where it is and isn't copied; one you give stays on your computer, in its keychain or a file only you can read. Stop any of them in Settings â€º your project.
 
 ## On every computer you manage
 
-To turn usage numbers or examples off on every computer, and stop people turning them back on, install a small policy file:
+To turn usage numbers, examples or live databases off on every computer, and stop people turning them back on, install a small policy file:
 
 - **Mac:** `/Library/Application Support/Artifice/policy.json`
 - **Windows:** `%ProgramData%\Artifice\policy.json`
 - **Linux:** `/etc/artifice/policy.json`
 
 ```json
-{ "telemetry": false, "share_examples": false }
+{ "telemetry": false, "share_examples": false, "live_databases": false }
 ```
 
-Or point `ARTIFICE_POLICY_FILE` at a file of your own. For a list of addresses to allow through a firewall, write to support@tryartifice.com.
+`"live_databases": false` stops Artifice connecting to databases. Database files in a project (SQLite) are still read like any document. Or point `ARTIFICE_POLICY_FILE` at a file of your own. For a list of addresses to allow through a firewall, write to support@tryartifice.com.
 
 For the full details, see the [privacy policy](/privacy).
