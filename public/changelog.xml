@@ -6,12 +6,19 @@
     <atom:link href="https://tryartifice.com/changelog.xml" rel="self" type="application/rss+xml"/>
     <description>Every Artifice release in plain words: what's new, what improved and what's no longer broken.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 GMT</lastBuildDate>
     <image>
       <url>https://tryartifice.com/assets/mark.svg</url>
       <title>Artifice changelog</title>
       <link>https://tryartifice.com/changelog.html</link>
     </image>
+
+    <item>
+      <title>Coming in Artifice 0.9.1</title>
+      <link>https://tryartifice.com/changelog.html#v0-9-1</link>
+      <guid isPermaLink="true">https://tryartifice.com/changelog.html#v0-9-1</guid>
+      <description>See what Artifice shared with your AI and whether it needed to read or search further. Reopen recent projects from the sidebar and find files, activity and settings in one place. If your organization gives you a code, you can also set up Artifice for work.</description>
+    </item>
 
     <item>
       <title>0.1.9: Your AI uses Artifice by itself</title>

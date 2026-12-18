@@ -2,6 +2,27 @@
 
 Every change to Artifice, newest first. Artifice updates itself, so you get these changes without doing anything.
 
+## Version 0.9.1 · Next update
+
+Open a question in Activity to see which passages Artifice shared with your AI and any further searches your AI reported.
+
+### New
+
+- **Help from the first question.** Artifice can share relevant project details as soon as you ask a question in Claude Code, Codex, Gemini or Antigravity.
+- **A closer look at each answer.** Open a question in Activity to read the passages Artifice shared. When your AI reports extra reading or searches, you can see those too.
+- **Work projects.** If your organization gives you a code, enter it at sign-in or in Settings to add work projects separately from your personal ones.
+
+### Improved
+
+- **Recent projects.** Jump back into a project from the sidebar, or choose All projects to find an older one. Each project brings its files, activity and settings together.
+- **Overview.** See how often your AI answered without looking anything else up. Only answers with a confirmed outcome count toward this figure.
+- **Browsing files.** Open a file for a closer look and return to the same spot in your project.
+
+### Fixed
+
+- **Plan and billing.** Open Account & billing in Settings to find your plan and payment options again.
+- **Activity.** Questions that received project details automatically now appear alongside other requests.
+
 ## Version 0.2.0 · Not released
 
 Artifice now reads databases and SQL, so your AI knows your tables, columns and how they connect.
