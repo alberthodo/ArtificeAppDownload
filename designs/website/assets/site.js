@@ -20,8 +20,8 @@
   }
   root.dataset.os = os;
   const OS = {
-    mac: { label: 'Download for Mac', short: 'Mac', icon: 'apple', file: 'Artifice_0.1.9_aarch64.dmg' },
-    windows: { label: 'Download for Windows', short: 'Windows', icon: 'windows', file: 'Artifice_0.1.9_x64-setup.exe' },
+    mac: { label: 'Download for Mac', short: 'Mac', icon: 'apple' },
+    windows: { label: 'Download for Windows', short: 'Windows', icon: 'windows' },
     other: { label: 'Download Artifice', short: 'Mac and Windows', icon: 'download', file: null },
     phone: { label: 'Get Artifice for your computer', short: 'Mac and Windows', icon: 'download', file: null },
   }[os];
@@ -37,8 +37,12 @@
   const LINKS = [['why-artifice.html', 'Why Artifice', 'why'], ['pricing.html', 'Pricing', 'pricing'], ['docs.html', 'Docs', 'docs'], ['changelog.html', "What's new", 'changelog']];
   const dlHref = 'download.html';
   // A new release gets a small gold dot on Changelog for 14 days (gold = "Artifice helped", as in the app).
-  const LATEST = { version: '0.1.9', date: '2026-12-10' };
-  const fresh = (Date.now() - new Date(LATEST.date + 'T00:00:00Z')) / 864e5 <= 14;
+  let LATEST = {};
+  try {
+    const saved=JSON.parse(localStorage.getItem('artifice.release'));
+    if (saved && /^\d+\.\d+\.\d+$/.test(saved.version)) LATEST=saved;
+  } catch {}
+  const fresh = (Date.now() - new Date(LATEST.date)) / 864e5 <= 14;
   const linkHtml = (h, t, id) => {
     const isNew = fresh && id === 'changelog';
     return `<a href="${h}"${page === id ? ' aria-current="page"' : ''}${isNew ? ` title="New: Artifice ${LATEST.version}" aria-label="${t}, new release"` : ''}>${t}${isNew ? '<span class="new-dot" aria-hidden="true"></span>' : ''}</a>`;

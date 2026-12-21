@@ -9,6 +9,7 @@
   var last = null;
   document.querySelectorAll('[data-start]').forEach(function (a) {
     a.addEventListener('click', function () {
+      if (!a.hasAttribute('href')) return;
       last = a.href;
       var go = a.closest('.dl-go') || document.querySelector('[data-os-show~="' + os + '"] .dl-go') || document.querySelector('.dl-go');
       if (go) setTimeout(function () { go.classList.add('started'); }, 150);

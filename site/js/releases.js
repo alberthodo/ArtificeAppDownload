@@ -1,18 +1,30 @@
-// The download links on the designs name the version they were drawn with. Once a newer release is
-// out on GitHub, this points them at its installers and updates the version, sizes and date shown.
-import { latestRelease, KINDS } from './releases-data.js';
-
-const links = [...document.querySelectorAll('a[href*="/releases/download/"]')];
+import { latestRelease, myKind } from './releases-data.js';
+const status=document.getElementById('release-status');
+const links=[...document.querySelectorAll('a[data-installer]')];
 if (links.length) {
-  const drawn = (/\/download\/v([\d.]+)\//.exec(links[0].href) || [])[1];
-  latestRelease().then(rel => {
-    if (!rel.version || rel.version === drawn) return;
+  Promise.all([latestRelease(),myKind()]).then(([rel,kind]) => {
+    // Prefer an explicit CPU hint. Always leave the other architecture visible.
+    if (kind==='mac-intel' || kind==='win-arm') {
+      const intel=kind==='mac-intel';
+      const panel=document.querySelector(intel?'[data-os-show="mac"] .dl-go':'[data-os-show="windows"] .dl-go');
+      const main=panel.querySelector('.actions [data-installer]');
+      const alt=panel.querySelector('.dl-alt [data-installer]');
+      alt.dataset.installer=main.dataset.installer;
+      main.dataset.installer=kind;
+      main.textContent=intel?'Download for Intel Mac':'Download for Windows Arm';
+      panel.querySelector('.dl-file span').textContent=intel?'Intel Mac':'Windows Arm64';
+      alt.parentNode.firstChild.textContent=intel?'Mac with Apple silicon? ':'Using an x64 PC? ';
+      alt.textContent=intel?'Download for Apple silicon':'Download for x64';
+    }
+    try { localStorage.setItem('artifice.release',JSON.stringify({version:rel.version,date:rel.date})); } catch {}
+    document.querySelectorAll('[data-current-release]').forEach(el=>el.textContent='What’s new in '+rel.version);
     const mb = bytes => (bytes / 1e6).toFixed(1) + ' MB';
     for (const a of links) {
-      const kind = Object.keys(KINDS).find(k => KINDS[k].re.test(a.href));
+      const kind = a.dataset.installer;
       const f = kind && rel.files[kind];
       if (!f) continue;
       a.href = f.url;
+      a.removeAttribute('aria-disabled');
       // the size shown next to this link: in its table row, its "Intel?" line, or the file line above its button
       const row = a.closest('tr'), alt = a.closest('.dl-alt'), go = a.closest('.actions');
       const size = row ? row.querySelector('.size') : alt ? alt.querySelector('.sz') : go && go.nextElementSibling && go.nextElementSibling.classList.contains('dl-file')
@@ -20,10 +32,14 @@ if (links.length) {
       if (size) size.textContent = alt ? '(' + mb(f.bytes) + ')' : mb(f.bytes);
     }
     // the version and date in the words around them
-    const walk = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
-    for (let n; (n = walk.nextNode());) if (n.nodeValue.includes(drawn)) n.nodeValue = n.nodeValue.split(drawn).join(rel.version);
+    document.querySelectorAll('.dl-file span,.builds-meta .version').forEach(el=>{
+      if(el.textContent.endsWith('…')) el.textContent=el.textContent.replace('…',rel.version);
+    });
     const when = rel.date && new Date(rel.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     document.querySelectorAll('.builds-meta span').forEach(s => { if (when && /^Released /.test(s.textContent)) s.textContent = 'Released ' + when; });
-    document.querySelectorAll(`a[href$="#v${drawn.replace(/\./g, '-')}"]`).forEach(a => { a.href = a.href.replace(/#v[\d-]+$/, '#v' + rel.version.replace(/\./g, '-')); });
-  }).catch(() => {});   // the links as drawn still work: they point at a real release
+    document.querySelectorAll('.builds-meta a').forEach(a=>a.hash='v'+rel.version.replaceAll('.','-'));
+    if(status) status.hidden=true;
+  }).catch(()=>{
+    if(status) status.innerHTML='Downloads are temporarily unavailable. <a href="/download">Try again</a>';
+  });
 }
