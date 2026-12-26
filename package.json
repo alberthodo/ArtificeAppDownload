@@ -7,10 +7,11 @@
   "scripts": {
     "port": "python3 scripts/port-designs.py",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --config vite.admin.config.js",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "marked": "18.1.1",
     "posthog-js": "1.458.0"
   },
