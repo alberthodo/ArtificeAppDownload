@@ -1,7 +1,7 @@
 // Dedicated PKCE session, isolated from desktop sign-in. Never accept a return URL from the browser.
 import { createClient } from "@supabase/supabase-js";
-const clientID = "1f14fb30-eebc-4c54-be88-70b68dbd23be";
-const callback = "https://127.0.0.1:8443/api/callback";
+const clientID = "ad8e96d9-98ab-44e6-9b16-2a12aaba7fdd";
+const callback = "https://admin.tryartifice.com/api/callback";
 const box = document.querySelector("section");
 const query = new URLSearchParams(location.search);
 const pending = "artifice-admin-pending";
@@ -110,7 +110,7 @@ async function consent() {
   document.querySelector("h1").textContent = "Allow workspace access?";
   text("Signed in as " + result.user.email);
   text(
-    "Allow Artifice Admin staging to verify your identity and email address for workspace access?",
+    "Allow Artifice Admin to verify your identity and email address for workspace access?",
   );
   button(
     "Allow access",
