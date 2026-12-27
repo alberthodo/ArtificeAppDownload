@@ -21,7 +21,7 @@ jobs:
   verify:
     if: >-
       github.repository == 'alberthodo/ArtificeAppDownload' &&
-      ((github.event_name == 'release' && !github.event.release.draft && !github.event.release.prerelease && startsWith(github.event.release.tag_name,'v'))
+      ((github.event_name == 'release' && github.event.release.tag_name != 'v0.9.2+feeds' && !github.event.release.draft && !github.event.release.prerelease && startsWith(github.event.release.tag_name,'v'))
       || (github.event_name != 'release' && github.ref == 'refs/heads/main'))
     strategy:
       fail-fast: false

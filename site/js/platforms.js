@@ -17,7 +17,8 @@ export function asset(rel,name) {
   const hits=rel.assets.filter(a=>a.name===name);
   const file=hits[0];
   if (hits.length!==1 || file.state!=='uploaded' || !(file.size>0) ||
-      file.browser_download_url!==RELEASES_URL+'/download/'+rel.tag_name+'/'+name)
+      (file.browser_download_url!==RELEASES_URL+'/download/'+rel.tag_name+'/'+name &&
+        !(rel.tag_name===compatibilityTag && file.browser_download_url===RELEASES_URL+'/download/'+encodeURIComponent(compatibilityTag)+'/'+name)))
     throw Error('Missing or invalid '+name);
   return file;
 }
@@ -25,6 +26,16 @@ export async function requestRelease(path) {
   const r=await fetch(api+path,{cache:'no-store',signal:AbortSignal.timeout(12000),headers:{Accept:'application/vnd.github+json'}});
   if (!r.ok) throw Error('Release request failed');
   return r.json();
+}
+// Only the desktop updater's legacy feed needs a separate Latest tag.
+export const compatibilityTag='v0.9.2+feeds';
+export async function canonicalRelease(rel,read=requestRelease) {
+  if(rel?.tag_name!==compatibilityTag)return rel;
+  if(rel.draft||rel.prerelease||!rel.published_at)throw Error('Invalid feed snapshot');
+  const original=await read('tags/v0.9.2');
+  valid(original);
+  if(original.tag_name!=='v0.9.2')throw Error('Invalid source tag');
+  return original;
 }
 export async function resolvePlatform(rel,os,read=requestRelease) {
   valid(rel);
@@ -53,6 +64,7 @@ export async function resolvePlatform(rel,os,read=requestRelease) {
   return {version,files,source};
 }
 export async function resolveRelease(rel,read=requestRelease) {
+  rel=await canonicalRelease(rel,read);
   valid(rel);
   const files={},versions={},missing=[];
   await Promise.all(Object.keys(kinds).map(async os=>{

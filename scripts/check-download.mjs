@@ -20,8 +20,10 @@ async function get(address){
   assert(res.ok,address+' returned '+res.status);
   return res;
 }
-import {asset,resolvePlatform,requestRelease,api} from '../site/js/platforms.js';
+import {asset,canonicalRelease,resolvePlatform,requestRelease,api} from '../site/js/platforms.js';
 export async function feeds(rel,getFile=get,read=requestRelease){
+  const snapshot=rel;
+  rel=await canonicalRelease(snapshot,read);
   const seen=new Map();
   async function load(release,name){
     const a=asset(release,name),address=a.browser_download_url;
@@ -38,7 +40,7 @@ export async function feeds(rel,getFile=get,read=requestRelease){
     return seen.get(address);
   }
   async function manifest(name){
-    const body=await load(rel,name);
+    const body=await load(snapshot,name);
     const current=await getFile('https://github.com/'+repo+'/releases/latest/download/'+name);
     assert(body.equals(Buffer.from(await current.arrayBuffer())),name+' is stale');
     return JSON.parse(body);
@@ -73,8 +75,15 @@ export async function feeds(rel,getFile=get,read=requestRelease){
   if(versions.darwin===versions.windows)assert.equal(legacy.version,versions.windows);
   const common=tag===rel.tag_name?rel:await read('tags/'+tag);
   assert.equal(common.tag_name,tag);
-  assert.equal(asset(common,'latest.json').digest,asset(rel,'latest.json').digest);
+  assert.equal(asset(common,'latest.json').digest,asset(snapshot,'latest.json').digest);
   await verify(legacy,common,['darwin','windows']);
+  if(snapshot!==rel){
+    for(const a of rel.assets.filter(a=>a.name!=='latest.json' && !a.name.startsWith('previous-'))){
+      assert.equal(asset(snapshot,a.name).digest,a.digest,'Snapshot mismatch '+a.name);
+    }
+    const managed=JSON.parse(await load(rel,'latest.json'));
+    await verify(managed,rel,['darwin']);
+  }
   return versions;
 }
 async function verifyFixtures(){
@@ -114,7 +123,7 @@ async function verifyFixtures(){
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
 const browser=await chromium.launch({channel:'chrome'});
-async function check(rel,good,cpu,old,versions={darwin:rel?.tag_name?.slice(1),windows:rel?.tag_name?.slice(1)}){
+async function check(rel,good,cpu,old,versions={darwin:rel?.tag_name?.slice(1),windows:rel?.tag_name?.slice(1)},canonical){
   const page=await browser.newPage();
   try{
     if(cpu)await page.addInitScript(cpu=>{
@@ -123,7 +132,7 @@ async function check(rel,good,cpu,old,versions={darwin:rel?.tag_name?.slice(1),w
     },cpu);
     if(url)await page.route(api+'**',route=>{
       const address=route.request().url();
-      const response=address===endpoint?rel:old&&address===api+'tags/'+old.tag_name?old:null;
+      const response=address===endpoint?rel:canonical&&address===api+'tags/'+canonical.tag_name?canonical:old&&address===api+'tags/'+old.tag_name?old:null;
       return response?route.fulfill({json:response}):route.abort();
     });
     await page.goto(url||'https://www.tryartifice.com/download',{waitUntil:'domcontentloaded'});
@@ -174,13 +183,18 @@ try{
       next.assets.push({...feed(next),label:'Fallback v0.9.1'});
       const current=os==='windows'?{darwin:'0.9.2'}:{windows:'0.9.2'};
       await check(next,true,null,older,{...current,[os]:'0.9.1'});
+      if(os==='windows'){
+        const snapshot={...next,tag_name:'v0.9.2+feeds'};
+        await check(snapshot,true,null,older,{...current,windows:'0.9.1'},next);
+        await check(snapshot,false,null,older);
+      }
       await check(next,true,null,null,current);
       older.assets.at(-1).digest='sha256:'+'b'.repeat(64);
       await check(next,true,null,older,current);
       next.assets.at(-1).label='Fallback v0.9.3';
       await check(next,true,null,older,current);
     }
-    console.log('PASS 20 browser scenarios');
+    console.log('PASS 22 browser scenarios');
   }else{
     const rel=await (await get(endpoint)).json();
     assert.equal(rel.tag_name,process.env.EXPECTED_TAG);

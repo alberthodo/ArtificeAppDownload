@@ -21,11 +21,18 @@ function checkSignature(data,value){
   assert(comment.startsWith('trusted comment: '));
   assert(verify(null,Buffer.concat([sig.subarray(10),Buffer.from(comment.slice(17))]),pub,Buffer.from(global,'base64')));
 }
-const tag=process.env.TAG||'latest';
+const alias='v0.9.2+feeds';
+const tag=process.env.TAG===alias?'v0.9.2':process.env.TAG||'latest';
 assert(tag==='latest'||/^v\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(tag));
 const response=await fetch('https://api.github.com/repos/'+repo+'/releases/'+(tag==='latest'?tag:'tags/'+tag),{headers:process.env.GH_TOKEN?{authorization:'Bearer '+process.env.GH_TOKEN}:{}});
 assert(response.ok,'Release lookup failed '+response.status);
-const rel=await response.json();
+let rel=await response.json();
+if(tag==='latest'&&rel.tag_name===alias){
+  assert(!rel.draft&&!rel.prerelease&&rel.published_at);
+  const source=await fetch('https://api.github.com/repos/'+repo+'/releases/tags/v0.9.2');
+  assert(source.ok);rel=await source.json();
+  assert.equal(rel.tag_name,'v0.9.2');
+}
 assert(!rel.draft&&!rel.prerelease&&rel.published_at&&/^v\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(rel.tag_name));
 assert(tag==='latest'||rel.tag_name===tag);
 const version=rel.tag_name.slice(1);
@@ -72,6 +79,7 @@ const run=(cmd,...args)=>execFileSync(cmd,args,{timeout:120000,stdio:'inherit'})
 try{
   const feed=JSON.parse(await file(leaf));
   assert.equal(feed.version,version);
+  const pinned=mac&&version==='0.9.2'? JSON.parse(await file('latest.json')):null;
   const files=[];
   for(const arch of ['arm64','x64']){
     const cpu=arch==='arm64'&&mac?'aarch64':arch;
@@ -82,6 +90,10 @@ try{
     const platform=(mac?'darwin':'windows')+'-'+(arch==='arm64'?'aarch64':'x86_64');
     for(const alias of [platform,platform+(mac?'-app':'-nsis')])
       assert.deepEqual(feed.platforms[alias],{url:prefix+update,signature});
+    if(pinned?.version===version){
+      for(const alias of [platform,platform+'-app'])
+        assert.deepEqual(pinned.platforms[alias],{url:prefix+update,signature});
+    }
     checkSignature(archive,signature);
     const path=join(temp,name);
     writeFileSync(path,data);
@@ -93,9 +105,9 @@ try{
       process.env.CATALOG_INSTALLER=path;
       run('pwsh','-NoProfile','-NonInteractive','-Command',"$s=Get-AuthenticodeSignature -LiteralPath $env:CATALOG_INSTALLER; if($s.Status -ne 'Valid' -or !$s.TimeStamperCertificate -or $s.SignerCertificate.GetNameInfo('SimpleName',$false) -ne 'Ingenium Art LLC'){exit 1}");
     }
-    // Older managed Macs require the shared manifest. The split 0.9.2 release
-    // is deliberately IT-only. Legacy Windows is inventory only.
-    const manual=mac?version==='0.9.2':version==='0.9.1';
+    // Old managed Macs read the versioned shared feed. Never enable a
+    // 0.9.2 assignment for them until that URL offers the verified archive.
+    const manual=mac?!!pinned&&pinned.version!==version:version==='0.9.1';
     files.push({arch,digest:sha(data),size:data.length,updater:manual?null:sha(archive)});
   }
   output('package',JSON.stringify({platform:os,version,files}));
