@@ -1,0 +1,11 @@
+import {sign} from 'node:crypto';
+import assert from 'node:assert/strict';
+const origin='https://admin.tryartifice.com';
+const key=process.env.ADMIN_CATALOG_SIGNING_KEY;
+const item=JSON.parse(process.env.VERIFIED_PAIR);
+assert(['macOS','Windows'].includes(item.platform)&&item.files.length===2);
+const message=JSON.stringify({...item,audience:'admin.tryartifice.com/catalog/v1',issued:Date.now()});
+const signature=sign(null,Buffer.from(message),key).toString('base64');
+const r=await fetch(origin+'/api/release-sync',{method:'POST',redirect:'error',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({message,signature}),signal:AbortSignal.timeout(30000)});
+assert(r.ok,'Catalog rejected submission '+r.status);
+console.log(item.version,item.platform,'added',(await r.json()).added);

@@ -1,0 +1,70 @@
+name: Sync Admin release catalog
+on:
+  release:
+    types: [published, edited]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published version with leading v, or latest
+        default: latest
+        required: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: >-
+      github.repository == 'alberthodo/ArtificeAppDownload' &&
+      ((github.event_name == 'release' && !github.event.release.draft && !github.event.release.prerelease && startsWith(github.event.release.tag_name,'v'))
+      || (github.event_name != 'release' && github.ref == 'refs/heads/main'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macOS
+            host: macos-15
+          - platform: Windows
+            host: windows-latest
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 18
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name || 'latest' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Check the published platform inventory
+        id: probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/catalog-check.mjs ${{ matrix.platform }} probe
+      - uses: actions/cache/restore@v4
+        if: steps.probe.outputs.identity && github.event_name == 'schedule'
+        id: sent
+        with:
+          lookup-only: true
+          path: catalog-sent
+          key: catalog-v1-${{ steps.probe.outputs.identity }}
+      - name: Verify installers and signed updater packages
+        if: steps.probe.outputs.identity && steps.sent.outputs.cache-hit != 'true'
+        id: verified
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IDENTITY: ${{ steps.probe.outputs.identity }}
+        run: node scripts/catalog-check.mjs ${{ matrix.platform }}
+      - name: Submit verified metadata only
+        if: steps.verified.outputs.package
+        env:
+          VERIFIED_PAIR: ${{ steps.verified.outputs.package }}
+          ADMIN_CATALOG_SIGNING_KEY: ${{ secrets.ADMIN_CATALOG_SIGNING_KEY }}
+        run: node scripts/catalog-submit.mjs
+      - if: steps.verified.outputs.package && github.ref == 'refs/heads/main'
+        run: node -e "require('fs').writeFileSync('catalog-sent','verified')"
+      - uses: actions/cache/save@v4
+        if: steps.verified.outputs.package && github.ref == 'refs/heads/main'
+        with:
+          path: catalog-sent
+          key: catalog-v1-${{ steps.probe.outputs.identity }}
