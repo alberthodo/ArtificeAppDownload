@@ -6,6 +6,11 @@ on:
     - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
+      platform:
+        type: choice
+        description: Verify a single platform or both
+        options: [both, macOS, Windows]
+        default: both
       tag:
         description: Published version with leading v, or latest
         default: latest
@@ -23,7 +28,7 @@ jobs:
       matrix:
         include:
           - platform: macOS
-            host: macos-15
+            host: macos-latest
           - platform: Windows
             host: windows-latest
     runs-on: ${{ matrix.host }}
@@ -32,12 +37,14 @@ jobs:
       TAG: ${{ inputs.tag || github.event.release.tag_name || 'latest' }}
     steps:
       - uses: actions/checkout@v4
+        if: inputs.platform == '' || inputs.platform == 'both' || inputs.platform == matrix.platform
         with:
           ref: main
           persist-credentials: false
           sparse-checkout: scripts
       - name: Check the published platform inventory
         id: probe
+        if: inputs.platform == '' || inputs.platform == 'both' || inputs.platform == matrix.platform
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/catalog-check.mjs ${{ matrix.platform }} probe
