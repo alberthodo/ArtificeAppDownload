@@ -22,7 +22,13 @@ if (links.length) {
     for (const a of links) {
       const kind = a.dataset.installer;
       const f = kind && rel.files[kind];
-      if (!f) continue;
+      if (!f) {
+        a.removeAttribute('href');
+        a.setAttribute('aria-disabled','true');
+        a.textContent='Unavailable';
+        continue;
+      }
+      a.dataset.version=f.version;
       a.href = f.url;
       a.removeAttribute('aria-disabled');
       // the size shown next to this link: in its table row, its "Intel?" line, or the file line above its button
@@ -31,14 +37,26 @@ if (links.length) {
         ? [...go.nextElementSibling.children].find(s => /MB$/.test(s.textContent.trim())) : null;
       if (size) size.textContent = alt ? '(' + mb(f.bytes) + ')' : mb(f.bytes);
     }
-    // the version and date in the words around them
-    document.querySelectorAll('.dl-file span,.builds-meta .version').forEach(el=>{
-      if(el.textContent.endsWith('…')) el.textContent=el.textContent.replace('…',rel.version);
+    for(const [panel,os] of [['mac','darwin'],['windows','windows']]){
+      const el=document.querySelector('[data-os-show="'+panel+'"] .dl-file span:last-child');
+      if(el) el.textContent=rel.versions[os]?'Version '+rel.versions[os]:'Unavailable';
+    }
+    const {darwin,windows}=rel.versions;
+    const same=darwin && darwin===windows;
+    const label=document.querySelector('.builds-meta .version');
+    if(label) label.textContent=same?darwin:[darwin&&'Mac '+darwin,windows&&'Windows '+windows].filter(Boolean).join(' · ');
+    const when=new Date(rel.date).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+    document.querySelectorAll('.builds-meta span').forEach(s=>{
+      if(/^Released /.test(s.textContent)) s.textContent=same?'Released '+when:'';
     });
-    const when = rel.date && new Date(rel.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-    document.querySelectorAll('.builds-meta span').forEach(s => { if (when && /^Released /.test(s.textContent)) s.textContent = 'Released ' + when; });
-    document.querySelectorAll('.builds-meta a').forEach(a=>a.hash='v'+rel.version.replaceAll('.','-'));
-    if(status) status.hidden=true;
+    document.querySelectorAll('.builds-meta a[href="/changelog"]').forEach(a=>{
+      a.hash='v'+rel.version.replaceAll('.','-');
+      a.textContent='What’s new in '+rel.version;
+    });
+    if(status){
+      status.hidden=!rel.missing.length;
+      if(rel.missing.length) status.textContent=rel.missing.join(' and ')+' downloads are temporarily unavailable. Please retry shortly.';
+    }
   }).catch(()=>{
     if(status) status.innerHTML='Downloads are temporarily unavailable. <a href="/download">Try again</a>';
   });

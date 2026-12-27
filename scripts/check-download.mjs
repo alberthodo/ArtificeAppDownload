@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 // Pass a local preview URL for fixture tests. Without one verify the public release.
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
@@ -19,42 +20,62 @@ async function get(address){
   assert(res.ok,address+' returned '+res.status);
   return res;
 }
-async function feeds(rel,getFile=get){
-  const v=rel.tag_name.slice(1), prefix=base(rel.tag_name);
-  const files=new Map(rel.assets.map(a=>[a.name,a]));
-  const buffers={};
-  for(const name of [...Object.values(kinds).map(s=>'Artifice_'+v+'_'+s),'Artifice_aarch64.app.tar.gz','Artifice_x64.app.tar.gz','latest.json','latest-windows.json','latest-darwin.json']){
-    const asset=files.get(name);
-    assert.equal(asset?.browser_download_url,prefix+name);
-    const hash=createHash('sha256'),parts=[];
-    const response=await getFile(prefix+name);
-    for await(const chunk of response.body){
-      hash.update(chunk);
-      if(name.endsWith('.json'))parts.push(chunk);
+import {asset,resolvePlatform,requestRelease,api} from '../site/js/platforms.js';
+export async function feeds(rel,getFile=get,read=requestRelease){
+  const seen=new Map();
+  async function load(release,name){
+    const a=asset(release,name),address=a.browser_download_url;
+    if(!seen.has(address)){
+      const hash=createHash('sha256'),parts=[];
+      const res=await getFile(address);
+      for await(const chunk of res.body){
+        hash.update(chunk);
+        if(/\.(json|sig)$/.test(name))parts.push(chunk);
+      }
+      assert.equal('sha256:'+hash.digest('hex'),a.digest,name);
+      seen.set(address,Buffer.concat(parts));
     }
-    assert.equal('sha256:'+hash.digest('hex'),asset.digest,name);
-    if(name.endsWith('.json')){
-      const body=Buffer.concat(parts);
-      const current=await getFile('https://github.com/'+repo+'/releases/latest/download/'+name);
-      assert(body.equals(Buffer.from(await current.arrayBuffer())),name+' is stale');
-      buffers[name]=JSON.parse(body);
-      assert.equal(buffers[name].version,v);
-    }
+    return seen.get(address);
   }
-  const all=buffers['latest.json'].platforms;
-  for(const os of ['darwin','windows']){
-    const group=buffers['latest-'+os+'.json'].platforms;
-    for(const arch of ['x86_64','aarch64']){
-      const key=os+'-'+arch,arm=arch==='aarch64',mac=os==='darwin';
-      const file=mac?'Artifice_'+(arm?'aarch64':'x64')+'.app.tar.gz':'Artifice_'+v+'_'+(arm?'arm64':'x64')+'-setup.exe';
-      const sig=(await (await getFile(prefix+file+'.sig')).text()).trim();
-      assert(sig.length>80);
-      for(const k of [key,key+(mac?'-app':'-nsis')]){
-        assert.deepEqual(group[k],{url:prefix+file,signature:sig});
-        assert.deepEqual(all[k],group[k]);
+  async function manifest(name){
+    const body=await load(rel,name);
+    const current=await getFile('https://github.com/'+repo+'/releases/latest/download/'+name);
+    assert(body.equals(Buffer.from(await current.arrayBuffer())),name+' is stale');
+    return JSON.parse(body);
+  }
+  async function verify(doc,source,systems){
+    const v=source.tag_name.slice(1),prefix=base(source.tag_name),expected={};
+    assert.equal(doc.version,v);
+    for(const os of systems){
+      const platform=await resolvePlatform(source,os,read);
+      assert.equal(platform.version,v);
+      for(const f of Object.values(platform.files))await load(source,f.url.split('/').pop());
+      for(const arch of ['x86_64','aarch64']){
+        const key=os+'-'+arch,arm=arch==='aarch64',mac=os==='darwin';
+        const file=mac?'Artifice_'+(arm?'aarch64':'x64')+'.app.tar.gz':'Artifice_'+v+'_'+(arm?'arm64':'x64')+'-setup.exe';
+        await load(source,file);
+        const signature=(await load(source,file+'.sig')).toString().trim();
+        assert(signature.length>80);
+        expected[key]=expected[key+(mac?'-app':'-nsis')]={url:prefix+file,signature};
       }
     }
+    assert.deepEqual(doc.platforms,expected);
   }
+  const versions={};
+  for(const os of ['darwin','windows']){
+    const {source,version}=await resolvePlatform(rel,os,read);
+    versions[os]=version;
+    await verify(await manifest('latest-'+os+'.json'),source,[os]);
+  }
+  const legacy=await manifest('latest.json'),tag='v'+legacy.version;
+  assert(/^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(tag));
+  for(const v of Object.values(versions))assert(legacy.version.localeCompare(v,'en',{numeric:true})<=0);
+  if(versions.darwin===versions.windows)assert.equal(legacy.version,versions.windows);
+  const common=tag===rel.tag_name?rel:await read('tags/'+tag);
+  assert.equal(common.tag_name,tag);
+  assert.equal(asset(common,'latest.json').digest,asset(rel,'latest.json').digest);
+  await verify(legacy,common,['darwin','windows']);
+  return versions;
 }
 async function verifyFixtures(){
   const tag='v0.9.1',rel=fixture(tag), data=new Map(), all={};
@@ -63,7 +84,7 @@ async function verifyFixtures(){
     const address=base(tag)+name;
     data.set(address,body);
     if(name.endsWith('.json')) data.set(current+name,body);
-    rel.assets.push({name,browser_download_url:address,digest:'sha256:'+createHash('sha256').update(body).digest('hex')});
+    rel.assets.push({name,state:'uploaded',size:body.length,browser_download_url:address,digest:'sha256:'+createHash('sha256').update(body).digest('hex')});
   }
   rel.assets=[];
   for(const os of ['darwin','windows']){
@@ -91,18 +112,23 @@ async function verifyFixtures(){
   }
   console.log('PASS 4 public verification scenarios');
 }
+if(import.meta.url===pathToFileURL(process.argv[1]).href){
 const browser=await chromium.launch({channel:'chrome'});
-async function check(rel,good,cpu){
+async function check(rel,good,cpu,old,versions={darwin:rel?.tag_name?.slice(1),windows:rel?.tag_name?.slice(1)}){
   const page=await browser.newPage();
   try{
     if(cpu)await page.addInitScript(cpu=>{
       Object.defineProperty(navigator,'userAgent',{value:cpu==='x86'?'Macintosh':'Windows'});
       Object.defineProperty(navigator,'userAgentData',{value:{getHighEntropyValues:async()=>({architecture:cpu})}});
     },cpu);
-    if(url)await page.route(endpoint,route=>rel?route.fulfill({json:rel}):route.abort());
+    if(url)await page.route(api+'**',route=>{
+      const address=route.request().url();
+      const response=address===endpoint?rel:old&&address===api+'tags/'+old.tag_name?old:null;
+      return response?route.fulfill({json:response}):route.abort();
+    });
     await page.goto(url||'https://www.tryartifice.com/download',{waitUntil:'domcontentloaded'});
     const links=page.locator('a[data-installer]');
-    await page.waitForFunction(()=>document.querySelector('#release-status:is([hidden])')||document.querySelector('#release-status a'),null,{timeout:15000});
+    await page.waitForFunction(()=>document.querySelector('#release-status:is([hidden])')||document.querySelector('#release-status a')||document.querySelector('[data-installer][data-version]'),null,{timeout:15000});
     assert.equal(await links.count(),10);
     if(!good){
       assert.equal(await page.locator('a[data-start][href]').count(),0);
@@ -115,13 +141,16 @@ async function check(rel,good,cpu){
       assert.equal(await page.locator('[data-os-show="'+selector+'"] .actions [data-start]').first().getAttribute('data-installer'),cpu==='x86'?'mac-intel':'win-arm');
     }
     const seen=new Set();
-    for(const [k,href] of await links.evaluateAll(list=>list.map(a=>[a.dataset.installer,a.href]))){
-      assert.equal(href,base(tag)+'Artifice_'+tag.slice(1)+'_'+kinds[k]);
+    for(const [k,href] of await links.evaluateAll(list=>list.map(a=>[a.dataset.installer,a.getAttribute('href')]))){
+      const v=versions[k.startsWith('mac')?'darwin':'windows'];
+      assert.equal(href,v?base('v'+v)+'Artifice_'+v+'_'+kinds[k]:null);
       seen.add(k);
     }
     assert.equal(seen.size,4);
-    assert.equal(await page.locator('.builds-meta .version').textContent(),tag.slice(1));
-    assert(!(await page.locator('main').textContent()).includes('… MB'));
+    const {darwin,windows}=versions;
+    const label=darwin===windows?darwin:[darwin&&'Mac '+darwin,windows&&'Windows '+windows].filter(Boolean).join(' · ');
+    assert.equal(await page.locator('.builds-meta .version').textContent(),label);
+    if(darwin&&windows)assert(!(await page.locator('main').textContent()).includes('… MB'));
   }finally{await page.close()}
 }
 try{
@@ -129,17 +158,35 @@ try{
     await verifyFixtures();
     for(const v of ['v0.1.9','v0.9.1','v0.10.0'])await check(fixture(v),true);
     for(const change of [r=>r.assets.pop(),r=>r.assets.push(r.assets[1]),r=>r.assets[0].browser_download_url='https://example.org/old',r=>r.draft=true,r=>r.prerelease=true]){
-      const r=fixture('v0.9.1');change(r);await check(r,false);
+      const r=fixture('v0.9.1');change(r);
+      if(r.draft||r.prerelease)await check(r,false);
+      else await check(r,true,null,null,r.assets.length===3?{darwin:'0.9.1'}:{windows:'0.9.1'});
     }
     await check(fixture('v0.9.1.1'),false);
     await check(null,false);
     for(const cpu of ['x86','arm'])await check(fixture('v0.9.1'),true,cpu);
-    console.log('PASS 12 download scenarios');
+    for(const os of ['darwin','windows']){
+      const older=fixture('v0.9.1'),next=fixture('v0.9.2');
+      const name='latest-'+os+'.json',digest='sha256:'+'a'.repeat(64);
+      const feed=r=>({name,digest,size:123,state:'uploaded',browser_download_url:base(r.tag_name)+name});
+      older.assets.push(feed(older));
+      next.assets=next.assets.filter(a=>a.name.endsWith(os==='windows'?'.dmg':'.exe'));
+      next.assets.push({...feed(next),label:'Fallback v0.9.1'});
+      const current=os==='windows'?{darwin:'0.9.2'}:{windows:'0.9.2'};
+      await check(next,true,null,older,{...current,[os]:'0.9.1'});
+      await check(next,true,null,null,current);
+      older.assets.at(-1).digest='sha256:'+'b'.repeat(64);
+      await check(next,true,null,older,current);
+      next.assets.at(-1).label='Fallback v0.9.3';
+      await check(next,true,null,older,current);
+    }
+    console.log('PASS 20 browser scenarios');
   }else{
     const rel=await (await get(endpoint)).json();
     assert.equal(rel.tag_name,process.env.EXPECTED_TAG);
-    await check(rel,true);
-    await feeds(rel);
+    const versions=await feeds(rel);
+    await check(rel,true,null,null,versions);
     console.log('PASS public downloads and feeds',rel.tag_name);
   }
 }finally{await browser.close()}
+}
